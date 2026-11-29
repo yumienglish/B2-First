@@ -239,6 +239,17 @@ function yaHome(){
   else done();
 }
 
+// Nút bài tuần đang mở (tuần mới nhất đã mở theo ngày): còn câu sai chưa sửa → "Fix wrong answers"; xong hết → Review
+function thisWeekBtn(d){
+  const wk = d.states.filter(x => x.w === OPEN_WEEK); if (!wk.length) return '';
+  const fix = wk.find(x => x.s.phase === 'review' || x.s.phase === 'retry');
+  const todo = fix || wk.find(x => x.s.phase !== 'done');
+  const nd = wk.filter(x => x.s.phase === 'done').length;
+  const sub = wk.length > 1 ? `<div class="twks">${nd}/${wk.length} done this week</div>` : '';
+  if (!todo) return `<a class="btn twk twdone" href="?w=${OPEN_WEEK}&b=1">✅ This week done – Review</a>${sub}`;
+  const nm = `${todo.L.kind} · ${todo.L.title}`;
+  return `<a class="btn orange twk" href="?w=${todo.w}&b=${todo.b}">${fix ? '🔁 Fix wrong answers: ' : '▶ This week: '}${esc(nm)}</a>${sub}`;
+}
 function renderHome(){
   migrateB2();
   document.title = 'B2 First Adventure 🚀';
@@ -247,18 +258,19 @@ function renderHome(){
   const first = (typeof YA !== 'undefined' && YA && YA.me()) ? YA.me().name : String(me.name || '').trim().split(/\s+/).pop(); // đăng nhập → nguyên nickname
   const d = gameData(), { stars, words, done } = d; // fun.js
   const lv = 1 + Math.floor(stars / 6), xp = stars % 6;
+  // bài tập lên đầu: nút to "This week" ngay dưới lời chào → bản đồ → game (thẻ đang khoá thì ẩn) → huy hiệu thu gọn
   $('#app').innerHTML = `<section class="card hi">
       <img class="hmas" src="img/ui/mascot-1.webp" alt="">
       ${me.av ? `<div class="hiav">${avHtml(me.av, 'av big')}</div>` : ''}
       <h2>Hi ${first ? esc(first) : 'superstar'}! 🌟</h2>
+      ${thisWeekBtn(d)}
       <p class="hiline">${hiLine()}</p>
       ${rankHtml(stars)}
-      ${stars ? '' : '<p class="muted small" style="margin:10px 0 0">Your first stars are waiting for you! ⭐</p>'}
     </section>
-    ${reviewCard(d)}
-    ${revengeCard()}
-    ${sideQuestCard()}
     ${mapHtml(d)}
+    ${revengeCard()}
+    ${reviewCard(d)}
+    ${sideQuestCard()}
     ${badgesHtml(d)}`;
   afterHome();
   yaHome();
@@ -460,7 +472,8 @@ const fixBox = (e, it) => `<div class="fix" data-fix="${e.id}-${it.n}"></div>`;
 
 const exNo = e => LESSON.ex.indexOf(e) + 1;
 // Ô Grammar: mặc định ở đầu bài; grammarAfter: N = đặt sau bài tập thứ N (vd. sau phần nghe mở đầu)
-const gramBox = () => `<details class="gram" open><summary>📘 Grammar: ${esc(LESSON.title)}</summary><div class="gbody">${LESSON.grammarImg ? aiImg(LESSON.grammarImg) : ''}${LESSON.grammar}</div></details>`;
+// gập mặc định (bấm mới mở) – học sinh không phải đọc hết mới tới câu 1
+const gramBox = () => `<details class="gram"><summary>📘 Grammar: ${esc(LESSON.title)}</summary><div class="gbody">${LESSON.grammarImg ? aiImg(LESSON.grammarImg) : ''}${LESSON.grammar}</div></details>`;
 function exHead(e){
   const ws = [];
   JSON.stringify(e.examples || []).concat(JSON.stringify(e.items || [])).replace(/\(\(([^)]*)\)\)/g, (_, inner) => {
@@ -559,7 +572,12 @@ document.addEventListener('pointermove', ev => {
   }
   ev.preventDefault();
   DRAG.ghost.style.left = ev.clientX + 'px'; DRAG.ghost.style.top = ev.clientY + 'px';
-  DRAG.vy = ev.clientY < 80 ? -14 : ev.clientY > window.innerHeight - 80 ? 14 : 0;
+  // tự cuộn ở mép màn hình; chưa kéo ra khỏi khung từ thì không cuộn. Điện thoại: khung từ là dải dính trên đầu → vùng cuộn lên tính từ mép dưới dải
+  const side = DRAG.chip.closest('.dz-side'), sr = side && side.getBoundingClientRect();
+  const inSide = sr && ev.clientX >= sr.left && ev.clientX <= sr.right && ev.clientY >= sr.top && ev.clientY <= sr.bottom;
+  if (!inSide) DRAG.out = true;
+  const strip = sr && sr.width > window.innerWidth * .8; // dải ngang: kéo ngược lên vùng dải = cuộn lên
+  DRAG.vy = !DRAG.out ? 0 : (strip ? inSide : ev.clientY < 80) ? -14 : ev.clientY > window.innerHeight - 80 ? 14 : 0;
   const over = (document.elementFromPoint(ev.clientX, ev.clientY) || document.body).closest('.slot');
   $$('.slot.over').forEach(s => { if (s !== over) s.classList.remove('over'); });
   if (over && !over.disabled && qOf(over.dataset.k).e.id === DRAG.chip.dataset.ex) over.classList.add('over');
@@ -622,12 +640,13 @@ function paintAfterWords(){
   const box = $('#afterWords'); if (!box) return;
   const ws = (LESSON.newWordsAfter || []).filter(k => VOCAB[k]);
   box.innerHTML = S.phase === 'done' && ws.length ? `<h3 class="aw">🔓 More new words from your answers</h3><div class="vgrid">${ws.map(vRow).join('')}</div>` : '';
+  const n = $('#nwN'); if (n) n.textContent = (LESSON.newWords || []).filter(k => VOCAB[k]).length + (S.phase === 'done' ? ws.length : 0);
 }
 function buildLesson(){
   document.title = 'B2 ' + LESSON.kind + ' · ' + LESSON.title;
   $('#heroSub').textContent = SQ_ID ? `🎬 Side quest · ${LESSON.title}` : `Week ${WEEK_NO} · ${LESSON.kind} · ${LESSON.code}: ${LESSON.title}`;
   buildQS(); buildRecs();
-  const allWords = (LESSON.newWords || []).filter(k => VOCAB[k]);
+  const allWords = (LESSON.newWords || []).filter(k => VOCAB[k]), hasAfter = (LESSON.newWordsAfter || []).some(k => VOCAB[k]);
   $('#app').innerHTML = `
     <section class="card start" id="start">
       <h2>👋 Hi! What’s your name?</h2>
@@ -644,17 +663,15 @@ function buildLesson(){
       <div class="topbar" id="topbar" hidden></div>
       <div id="summaryBox"></div>
       <div class="card who" id="whoBar"></div>
-      <section class="card guide">
+      ${LESSON.video || allWords.length || hasAfter || (LESSON.grammar && !LESSON.grammarAfter) ? `<section class="card guide">
         ${LESSON.video ? sqVideo(LESSON) : ''}
-        ${allWords.length ? `<h2>📒 New words</h2>
-        <div class="note">${LESSON.copy === false ? '📖 Học kĩ các từ này trước khi làm bài nha! Chạm vào từ để nghe đọc.' : '✍️ Chép từ mới vào vở nha! Chạm vào từ màu vàng để xem nghĩa.'}</div>
+        ${allWords.length || hasAfter ? `<details class="nw"><summary><span>📒 New words (<span id="nwN">${allWords.length}</span>)</span></summary>
+        <div class="note">${LESSON.copy === false ? '📖 Learn these words before you start. Tap a word to hear it.<small class="tr">Học kĩ các từ này trước khi làm bài. Chạm vào từ để nghe đọc.</small>' : '✍️ Copy the new words into your notebook. Tap a word to hear it.<small class="tr">Chép từ mới vào vở nha! Chạm vào từ để nghe và xem nghĩa.</small>'}</div>
         ${LESSON.wordsImg ? aiImg(LESSON.wordsImg) : ''}
         <div class="vgrid">${allWords.map(vRow).join('')}</div>
-        <div id="afterWords"></div>`
-        : `<h2>📘 ${esc(LESSON.title)}</h2>
-        <div class="note">💡 Chưa biết từ nào thì chạm vào từ màu vàng để xem nghĩa.</div>`}
+        <div id="afterWords"></div></details>` : ''}
         ${LESSON.grammar && !LESSON.grammarAfter ? gramBox() : ''}
-      </section>
+      </section>` : ''}
       ${LESSON.ex.map((e, i) => `${LESSON.grammarAfter && i === LESSON.grammarAfter ? `<section class="card gramcard">${gramBox()}</section>` : ''}${e.part ? `<h2 class="part">${e.part}</h2>` : ''}<section class="card ex${e.stack ? ' stack' : ''}${e.trans ? ' trans' : ''}" id="ex${e.id}">${exHead(e)}${e.drag || e.side
         ? `<div class="dz${e.sents ? ' dzs' : ''}${e.side ? ' dzw' : ''}"><div class="dz-work">${exBody(e)}</div><aside class="dz-side">${e.drag ? bankOf(e) : sideBox(e)}</aside></div>` : exBody(e)}</section>`).join('')}
     </div>`;
@@ -792,11 +809,11 @@ const sameAns = (k) => JSON.stringify(S.a[k] ?? null) === JSON.stringify(S.r1.it
 // Gợi ý ngữ pháp, không có đáp án (chỉ hiện lúc làm lại)
 function hintFor(k){
   const q = qOf(k), r = S.r1.items[k];
-  if (!r.ans) return 'Em chưa làm câu này.';
+  if (!r.ans) return 'You left this one empty.<small class="tr">Em chưa làm câu này.</small>';
   if (q.tok.kind === 'noun') return NOUN_HINT[nounCheck(r.ans, q.tok.sg, q.tok.pl).why] || NOUN_HINT.word;
-  if (q.tok.kind === 'ch' && q.tok.need > 1 && (r.v || []).length !== q.tok.need) return `Nhớ chọn đủ <b>${q.tok.need}</b> từ. ` + (q.h || '');
-  if (q.tok.kind === 'gap' && q.e.only && !q.e.only.includes(nrm(r.ans))) return 'Chỉ gõ 1 trong các từ: <b>' + q.e.only.join(', ') + '</b>. ' + (q.h || '');
-  return q.h || 'Đọc lại ô Grammar ở đầu bài rồi thử lại.';
+  if (q.tok.kind === 'ch' && q.tok.need > 1 && (r.v || []).length !== q.tok.need) return `Choose <b>${q.tok.need}</b> words. ` + (q.h || '');
+  if (q.tok.kind === 'gap' && q.e.only && !q.e.only.includes(nrm(r.ans))) return 'Use only: <b>' + q.e.only.join(', ') + '</b>. ' + (q.h || '');
+  return q.h || 'Open the 📘 Grammar box and try again.<small class="tr">Đọc lại ô Grammar rồi thử lại.</small>';
 }
 function focusWrong(on){
   document.body.classList.toggle('retrying', !!on);
@@ -817,11 +834,11 @@ function renderTop(){
   if (S.phase !== 'review' && S.phase !== 'retry'){ tb.hidden = true; stick(); return; }
   tb.hidden = false; requestAnimationFrame(stick);
   if (S.phase === 'review'){
-    tb.innerHTML = `<div class="tt">Lần 1: ${S.r1.score}/${S.r1.total} · ❌ Sai ${wrongKeys().length} câu</div><button class="btn orange" type="button" id="retryBtn">✏️ Làm lại câu sai</button>`;
+    tb.innerHTML = `<div class="tt">Try 1: ${S.r1.score}/${S.r1.total} · ❌ ${wrongKeys().length} wrong</div><button class="btn orange" type="button" id="retryBtn">🔁 Fix wrong answers<small class="tr">Làm lại câu sai</small></button>`;
     $('#retryBtn').onclick = startRetry;
   } else {
     // nút nộp lần 2 đặt bên TRÁI (khác chỗ nút "Làm lại câu sai" vừa bấm bên phải)
-    tb.innerHTML = `<button class="btn orange" type="button" id="submit2Btn">Nộp lần 2 ✔</button><div class="tt" id="topT"></div>`;
+    tb.innerHTML = `<button class="btn orange" type="button" id="submit2Btn">Submit again ✔<small class="tr">Nộp lần 2</small></button><div class="tt" id="topT"></div>`;
     $('#submit2Btn').onclick = onSubmit;
     topProgress();
   }
@@ -829,13 +846,14 @@ function renderTop(){
 function topProgress(){
   const el = $('#topT'); if (!el) return;
   const w = wrongKeys(), fixed = fixedCount();
-  el.textContent = `✏️ Đã sửa ${fixed}/${w.length} câu`;
+  el.innerHTML = `✏️ Fixed ${fixed}/${w.length}<small class="tr">Đã sửa ${fixed}/${w.length} câu</small>`;
   const b = $('#submit2Btn'); if (b) b.classList.toggle('dim', !fixed); // chưa sửa câu nào: nút mờ
 }
 // số câu sai em đã sửa (khác câu trả lời lần 1)
 function fixedCount(){ return wrongKeys().filter(k => !sameAns(k)).length; }
 function startRetry(){
   S.phase = 'retry'; S.retryAt = new Date().toISOString(); save();
+  $$('details.gram, details.nw').forEach(d => { d.open = false; }); // ô Grammar chỉ còn 1 dòng gập (gợi ý có thể nhắc tới nó)
   paintAll(); window.scrollTo({ top: 0 });
 }
 
@@ -945,7 +963,9 @@ function renderSummary(){
     ${R.score < R.total ? '<div class="big">Let’s review the answers below 👇</div>' : ''}</div></div>`;
   updateStatus();
 }
-function paintAll(){ paintAfterWords(); paintMarks(); paintChoices(); paintTicks(); paintRec(); focusWrong(S.phase === 'retry'); renderTop(); renderSummary(); renderWho(); progress(); }
+function paintAll(){
+  ['work', 'review', 'retry', 'done'].forEach(p => document.body.classList.toggle('ph-' + p, S.phase === p)); // CSS ẩn ô New words / Grammar sau khi nộp
+  paintAfterWords(); paintMarks(); paintChoices(); paintTicks(); paintRec(); focusWrong(S.phase === 'retry'); renderTop(); renderSummary(); renderWho(); progress(); }
 
 /* ============ CHỐNG NỘP NHẦM + LINK LÀM LẠI CỦA CÔ ============ */
 // Còn trống quá tỉ lệ này thì không cho nộp lần 1; làm chưa đủ số phút này thì chưa cho nộp.
@@ -968,81 +988,83 @@ function modal(msg, yes, no){
     m.hidden = false; n.focus();
   });
 }
-/* ============ CÂU CHỌC / KHEN CỦA CÔ (tiếng Việt, chọn ngẫu nhiên, không lặp câu vừa dùng) ============ */
-const TEASE = {
+/* ============ CÂU CHỌC / KHEN CỦA CÔ (tiếng Anh + dòng dịch tiếng Việt nhỏ, chọn ngẫu nhiên, không lặp câu vừa dùng) ============ */
+const TEASE = { // [câu tiếng Anh, dòng dịch tiếng Việt nhỏ]
   empty: [ // nộp khi còn trống > 25%
-    'Mới làm có <b>{x}/{n}</b> câu mà đã đòi nộp? Bài này đâu phải để ngắm đâu em 😏',
-    'Còn <b>{e} câu</b> trống trơn kìa. Em định để cô làm hộ à? 🙄',
-    'Bỏ trống nhiều thế này thì cô chấm bằng niềm tin à? Làm tiếp đi nào! 💪',
-    'Ơ kìa, mới khởi động thôi mà! Còn <b>{e} câu</b> đang chờ em đấy 👀'],
+    ['Only <b>{x}/{n}</b> done and you want to submit? This isn’t just for looking at 😏', 'Mới làm có {x}/{n} câu mà đã đòi nộp? Bài này đâu phải để ngắm đâu em 😏'],
+    ['<b>{e}</b> questions are still empty. Want me to do them for you? 🙄', 'Còn {e} câu trống trơn kìa. Em định để cô làm hộ à? 🙄'],
+    ['So many blanks – should I mark it with hope? Keep going! 💪', 'Bỏ trống nhiều thế này thì cô chấm bằng niềm tin à? Làm tiếp đi nào! 💪'],
+    ['Hey, you’ve only just warmed up! <b>{e}</b> questions are waiting 👀', 'Ơ kìa, mới khởi động thôi mà! Còn {e} câu đang chờ em đấy 👀']],
   early: [ // nộp khi chưa đủ 3 phút
-    'Mới <b>{m} phút</b> đã xong {n} câu? Thần tốc thế này chắc em là người ngoài hành tinh 👽 Soát lại thêm <b>{r} phút</b> nữa nhé!',
-    'Nhanh thế! Em làm bài hay đang thi speedrun vậy? 😏 Đọc lại kĩ thêm <b>{r} phút</b> rồi hẵng nộp.',
-    'Đọc kĩ đề lại đi người đẹp! 😌 Còn <b>{r} phút</b> nữa mới được nộp.',
-    'Từ từ thôi, còn trẻ mà vội thế em? 😂 Còn <b>{r} phút</b> nữa mới được nộp.'],
+    ['{n} questions in <b>{m} min</b>? Are you an alien? 👽 Check again for <b>{r} more min</b>!', 'Mới {m} phút đã xong {n} câu? Thần tốc thế này chắc em là người ngoài hành tinh 👽 Soát lại thêm {r} phút nữa nhé!'],
+    ['So fast! Homework or a speedrun? 😏 Read it again for <b>{r} more min</b>.', 'Nhanh thế! Em làm bài hay đang thi speedrun vậy? 😏 Đọc lại kĩ thêm {r} phút rồi hẵng nộp.'],
+    ['Read the questions again, superstar! 😌 <b>{r} more min</b> before you can submit.', 'Đọc kĩ đề lại đi người đẹp! 😌 Còn {r} phút nữa mới được nộp.'],
+    ['Slow down, what’s the rush? 😂 <b>{r} more min</b> before you can submit.', 'Từ từ thôi, còn trẻ mà vội thế em? 😂 Còn {r} phút nữa mới được nộp.']],
   away: [ // quay lại trang sau hơn 5 lần rời trang
-    'Người yêu nhắn tin hả em? 😏',
-    'Cô thấy hết đó nha! 👀',
-    'Search Google nhiều lần quá rồi đó em! 🔍',
-    'Đi đâu về vậy em? 🙃',
-    'Tự làm bài đi chứ người đẹp! 😌'],
+    ['Texting someone? 😏', 'Người yêu nhắn tin hả em? 😏'],
+    ['I can see you! 👀', 'Cô thấy hết đó nha! 👀'],
+    ['Too much Googling! 🔍', 'Search Google nhiều lần quá rồi đó em! 🔍'],
+    ['Where did you go? 🙃', 'Đi đâu về vậy em? 🙃'],
+    ['Do it yourself, superstar! 😌', 'Tự làm bài đi chứ người đẹp! 😌']],
   low1: [ // điểm lần 1 dưới 70%
-    '{s}/{t}… Điểm này mà khoe với bố mẹ thì hơi run tay đấy 😬 Làm lại câu sai cho cô xem nào!',
-    'Hmm, {s}/{t}. Cô tin em làm được hơn thế nhiều. Hay em đang giấu nghề? 🤔',
-    'Sai tận {w} câu luôn hả? Xem lại ô Grammar rồi phục thù đi em ⚔️',
-    'Điểm này chưa xứng với em đâu. Chứng minh là cô đánh giá sai đi! 😤'],
+    ['{s}/{t}… Scary to show your parents 😬 Fix the wrong ones for me!', '{s}/{t}… Điểm này mà khoe với bố mẹ thì hơi run tay đấy 😬 Làm lại câu sai cho cô xem nào!'],
+    ['Hmm, {s}/{t}. I know you can do much better. Hiding your skills? 🤔', 'Hmm, {s}/{t}. Cô tin em làm được hơn thế nhiều. Hay em đang giấu nghề? 🤔'],
+    ['{w} wrong? Check the Grammar box and take revenge ⚔️', 'Sai tận {w} câu luôn hả? Xem lại ô Grammar rồi phục thù đi em ⚔️'],
+    ['This score isn’t really you. Prove me wrong! 😤', 'Điểm này chưa xứng với em đâu. Chứng minh là cô đánh giá sai đi! 😤']],
   fixAll: [ // lần 2: sửa đúng hết
-    'Sửa sạch bách luôn, đỉnh nóc kịch trần bay phấp phới! 🚀',
-    '10 điểm không có nhưng! Em slay quá trời luôn 💅',
-    'U là trời, keo lỳ ghê! Cô xin phép tự hào về em nha 🥹🏆',
-    'Out trình rồi đó em ơi, xịn xò hết nước chấm! 🔥'],
+    ['All fixed – sky-high! 🚀', 'Sửa sạch bách luôn, đỉnh nóc kịch trần bay phấp phới! 🚀'],
+    ['Perfect, no buts! You slay 💅', '10 điểm không có nhưng! Em slay quá trời luôn 💅'],
+    ['Wow, you never give up! So proud of you 🥹🏆', 'U là trời, keo lỳ ghê! Cô xin phép tự hào về em nha 🥹🏆'],
+    ['Next level – totally awesome! 🔥', 'Out trình rồi đó em ơi, xịn xò hết nước chấm! 🔥']],
   fixSome: [ // lần 2: sửa đúng một phần
-    'Gỡ được {f} câu rồi, căng đét! Mấy câu còn lại để cô cân trên lớp nha 💪',
-    'Có cố gắng là có điểm cộng nha, {f} câu lên xanh rồi đó, real luôn! 🌱',
-    'Không bỏ cuộc là chân ái! {f} câu đã được giải cứu 🦸',
-    'Đang lên level đó nha, tuần sau phải flex nhiều hơn nữa! 📈'],
+    ['{f} fixed – nice! We’ll sort out the rest in class 💪', 'Gỡ được {f} câu rồi, căng đét! Mấy câu còn lại để cô cân trên lớp nha 💪'],
+    ['Effort counts: {f} turned green, for real! 🌱', 'Có cố gắng là có điểm cộng nha, {f} câu lên xanh rồi đó, real luôn! 🌱'],
+    ['Never give up! {f} questions rescued 🦸', 'Không bỏ cuộc là chân ái! {f} câu đã được giải cứu 🦸'],
+    ['Levelling up – flex even more next week! 📈', 'Đang lên level đó nha, tuần sau phải flex nhiều hơn nữa! 📈']],
   fixNone: [ // lần 2: chưa sửa đúng câu nào
-    'Chưa ăn được câu nào nhưng dám thử lại là chill rồi. Xem đáp án bên dưới để hiểu vì sao nha 👇',
-    'Hơi ét o ét xíu, nhưng em đã không bỏ cuộc 💪 Đọc kĩ đáp án rồi tuần sau làm lại cho cô xem!'],
+    ['None fixed yet, but trying again is cool. Check the answers below 👇', 'Chưa ăn được câu nào nhưng dám thử lại là chill rồi. Xem đáp án bên dưới để hiểu vì sao nha 👇'],
+    ['A bit SOS, but you didn’t give up 💪 Read the answers and show me next week!', 'Hơi ét o ét xíu, nhưng em đã không bỏ cuộc 💪 Đọc kĩ đáp án rồi tuần sau làm lại cho cô xem!']],
   nofix: [ // bấm Nộp lần 2 khi chưa sửa câu nào
-    'Gửi cô 2 bản giống nhau làm giề? 🙄',
-    'Ủa có sửa đâu rồi nộp lần 2 chi? 😏',
-    'Em vừa sinh ra 1 cặp song sinh với điểm số y nguyên 👯'],
+    ['Why send me two identical copies? 🙄', 'Gửi cô 2 bản giống nhau làm giề? 🙄'],
+    ['You didn’t change anything – why submit again? 😏', 'Ủa có sửa đâu rồi nộp lần 2 chi? 😏'],
+    ['You just made twins with the same score 👯', 'Em vừa sinh ra 1 cặp song sinh với điểm số y nguyên 👯']],
 };
 function tease(kind, vars = {}){
   const list = TEASE[kind], last = lsGet('b2-tease') || {};
   let i; do { i = Math.floor(Math.random() * list.length); } while (list.length > 1 && i === last[kind]);
   last[kind] = i; lsSet('b2-tease', last);
-  return list[i].replace(/\{(\w)\}/g, (_, k) => vars[k] !== undefined ? vars[k] : '');
+  const fill = s => s.replace(/\{(\w)\}/g, (_, k) => vars[k] !== undefined ? vars[k] : '');
+  return fill(list[i][0]) + `<small class="tr">${fill(list[i][1])}</small>`;
 }
 // dòng nhắc nổi ở đầu màn hình, tự tắt
-function toast(html, ms = 4000){
+function toast(html, ms = 4000, bottom){ // bottom: góc dưới, không chặn bấm (huy hiệu mới)
   let t = $('#toast');
   if (!t){ document.body.insertAdjacentHTML('beforeend', '<div class="toast" id="toast" role="status" hidden></div>'); t = $('#toast'); }
-  t.innerHTML = html; t.hidden = false; t.classList.remove('show'); void t.offsetWidth; t.classList.add('show');
+  t.innerHTML = html; t.hidden = false; t.classList.toggle('bot', !!bottom); t.classList.remove('show'); void t.offsetWidth; t.classList.add('show');
   clearTimeout(toast.tm); toast.tm = setTimeout(() => { t.hidden = true; }, ms);
 }
 // Lần 1: chặn khi làm quá ít / quá nhanh, rồi hỏi lại
 async function guard1(left, total){
   if (modalOpen()) return false;
   if (left > total * MAX_EMPTY){
-    await modal(`📝 ${tease('empty', { x: total - left, n: total, e: left })}`, '', 'Dạ, em làm tiếp 😅');
+    await modal(`📝 ${tease('empty', { x: total - left, n: total, e: left })}`, '', 'OK, keep working 😅');
     return false;
   }
   const mins = S.startedAt ? (Date.now() - new Date(S.startedAt)) / 60000 : MIN_MINUTES;
   if (mins < MIN_MINUTES){
-    await modal(`⏱️ ${tease('early', { m: Math.max(1, Math.floor(mins)), n: total, r: Math.ceil(MIN_MINUTES - mins) })}`, '', 'Dạ, em soát lại 🧐');
+    await modal(`⏱️ ${tease('early', { m: Math.max(1, Math.floor(mins)), n: total, r: Math.ceil(MIN_MINUTES - mins) })}`, '', 'OK, I’ll check 🧐');
     return false;
   }
-  const go = await modal(left ? `Em còn <b>${left} câu</b> chưa làm.<br>Em chắc chắn muốn nộp bài cho cô?` : 'Em đã kiểm tra kĩ chưa?<br>Nộp bài cho cô nhé?', 'Nộp bài', 'Làm tiếp ✏️');
+  const go = await modal(left ? `<b>${left}</b> question${left > 1 ? 's are' : ' is'} still empty.<br>Submit to your teacher anyway?<small class="tr">Em còn ${left} câu chưa làm. Em chắc chắn muốn nộp bài cho cô?</small>`
+    : 'Checked everything?<br>Submit to your teacher?<small class="tr">Em đã kiểm tra kĩ chưa? Nộp bài cho cô nhé?</small>', 'Submit', 'Keep working ✏️');
   return go && S.phase === 'work';
 }
 // Lần 2: phải sửa ít nhất 1 câu sai
 async function guard2(){
   if (modalOpen()) return false;
   const w = wrongKeys().length, c = fixedCount();
-  if (!c){ await modal(`✏️ ${tease('nofix')}<br><small>Sửa các câu sai rồi mới nộp lần 2 nhé!</small>`, '', 'Dạ, em sửa bài 😅'); return false; }
-  const go = await modal(`Em đã sửa <b>${c}/${w}</b> câu sai.<br>Nộp lần 2 cho cô nhé? Nộp xong sẽ hiện đáp án, không sửa được nữa.`, 'Nộp lần 2', 'Sửa tiếp ✏️');
+  if (!c){ await modal(`✏️ ${tease('nofix')}<br>Fix the wrong answers first, then submit again.<small class="tr">Sửa các câu sai rồi mới nộp lần 2 nhé!</small>`, '', 'OK, I’ll fix them 😅'); return false; }
+  const go = await modal(`You fixed <b>${c}/${w}</b>.<br>Submit try 2? Then you’ll see the answers.<small class="tr">Em đã sửa ${c}/${w} câu sai. Nộp lần 2 cho cô nhé? Nộp xong sẽ hiện đáp án, không sửa được nữa.</small>`, 'Submit again', 'Keep fixing ✏️');
   return go && S.phase === 'retry';
 }
 // ?lamlai=MÃ: xoá bài đã nộp (giữ tên, lớp) của bài đang mở. Trả về true nếu vừa xoá.
@@ -1059,7 +1081,8 @@ function applyRedo(key){
   save(); return true;
 }
 const redoTitle = () => S.redo ? ' – LÀM LẠI' + (S.redo > 1 ? ' lần ' + S.redo : '') : '';
-const REDO_MSG = '<div class="okmsg">✅ Cô đã cho em làm lại bài. Bấm <b>Start</b> để bắt đầu nhé!</div>';
+const REDO_MSG = '<div class="okmsg">✅ Your teacher let you redo this lesson. Tap <b>Start</b> to begin!<small class="tr">Cô đã cho em làm lại bài. Bấm Start để bắt đầu nhé!</small></div>';
+const REDO_MSG_EN = '✅ Your teacher let you redo this lesson.<small class="tr">Cô đã cho em làm lại bài.</small>';
 
 /* ============ NỘP BÀI ============ */
 async function onSubmit(){
@@ -1101,10 +1124,10 @@ function updateStatus(){
   const allSent = S.sent1 && (!S.r2 || S.sent2);
   const st = allSent && sendState !== 'sending' ? 'ok' : sendState;
   el.className = 'status ' + (st || '');
-  if (st === 'ok') el.innerHTML = S.phase === 'retry' || S.phase === 'review' ? '' : '✅ Cô đã nhận được bài!';
+  if (st === 'ok') el.innerHTML = S.phase === 'retry' || S.phase === 'review' ? '' : '✅ Your teacher got your work!<small class="tr">Cô đã nhận được bài!</small>';
   else if (!st) el.innerHTML = '';
-  else if (st === 'sending') el.innerHTML = '⏳ Đang gửi bài…';
-  else el.innerHTML = `⚠️ Chưa gửi được bài${sendErr ? ` (${esc(sendErr)})` : ''}. Em kiểm tra mạng rồi bấm: <button class="btn sm" type="button" id="resendBtn">Gửi lại</button>`;
+  else if (st === 'sending') el.innerHTML = '⏳ Sending…<small class="tr">Đang gửi bài…</small>';
+  else el.innerHTML = `⚠️ Not sent yet${sendErr ? ` (${esc(sendErr)})` : ''}. Check your internet, then tap: <button class="btn sm" type="button" id="resendBtn">Send again</button><small class="tr">Chưa gửi được bài. Em kiểm tra mạng rồi bấm Send again.</small>`;
   const rb = $('#resendBtn'); if (rb) rb.onclick = send;
 }
 const secsBetween = (a, b) => a && b ? Math.max(0, Math.round((new Date(b) - new Date(a)) / 1000)) : null;
@@ -1195,7 +1218,7 @@ function goAway(){ if (muteAway || away || REC || !tracking()) return; away = tr
 function comeBack(){
   if (document.hidden || !document.hasFocus()) return;
   const was = away; away = false;
-  if (was && tracking() && (S.leaves || 0) > 5) toast(`🕵️ ${tease('away')} <small>(rời trang ${S.leaves} lần)</small>`);
+  if (was && tracking() && (S.leaves || 0) > 5) toast(`🕵️ ${tease('away')}<small class="tr">(left the page ${S.leaves}× · rời trang ${S.leaves} lần)</small>`);
 }
 document.addEventListener('visibilitychange', () => document.hidden ? goAway() : comeBack());
 window.addEventListener('blur', goAway);
@@ -1218,9 +1241,10 @@ function boot(){
   const own = new Set(LESSON.ex.map(e => e.id));
   if (Object.keys(S.a || {}).some(k => !own.has(k.replace(/-.*$/, '')))){ migrateB2(); S = blank(); save(); }
   buildLesson();
-  if (redone) $('#startErr').insertAdjacentHTML('beforebegin', REDO_MSG);
   $('#submitBtn').addEventListener('click', onSubmit);
   if (S.startedAt && S.name) showWork();
+  else if (YA && YA.me() && yaChar()) onStart(); // đã đăng nhập + có nhân vật: bỏ màn "Tap Start", vào thẳng bài
+  if (redone){ if ($('#start').hidden) toast(REDO_MSG_EN); else $('#startErr').insertAdjacentHTML('beforebegin', REDO_MSG); }
   paintAll();
   if (S.r1 && (!S.sent1 || (S.r2 && !S.sent2))) send(); // lần trước chưa gửi được → gửi lại
 }

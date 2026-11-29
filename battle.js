@@ -162,21 +162,41 @@ function bossQuestions(B){
 const bossOpen = B => OPEN_WEEK >= B.after || (PREVIEW && QP.get('boss') === B.id);
 
 /* ---------- Hiển thị 1 câu trong trận ---------- */
+// Bài "chia động từ trong khung" (box, không kéo thả): tìm động từ gốc của đáp án trong khung → gợi ý (show) như bài gốc
+function boxBase(e, alt){
+  if (!e.box || e.drag || e.sents || !alt) return '';
+  const a = ' ' + nrm(alt).replace(/'/g, ' ') + ' ';
+  let best = '';
+  e.box.forEach(w0 => {
+    const w = plain(unv(w0.replace(/^~/, ''))).toLowerCase(), parts = w.split(' ');
+    const f = parts[0], stem = f.length > 3 && /e$/.test(f) ? f.slice(0, -1) : /[^aeiou]y$/.test(f) ? f.slice(0, -1) : f;
+    const re = new RegExp('\\s' + stem.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '[a-z]{0,4}\\s');
+    if (re.test(a) && parts.slice(1).every(p => a.includes(' ' + p + ' ')) && w.length > best.length) best = w;
+  });
+  return best;
+}
 function battleSentence(q){
   if (q.it.vi) return `<div class="tvi">${esc(q.it.vi)}</div>${q.it.ph ? `<div class="tph">💬 ${q.it.ph}</div>` : ''}<span class="bblank">_______</span>`;
   let i = -1;
-  let s = String(q.it.t).replace(TOK, m0 => {
-    i++; const tk = parseTok([...m0.matchAll(TOK)][0]);
-    if (i === q.ti) return '\u0001';
-    return tk.kind === 'ch' ? unv(tk.opts[tk.correct[0]]) : tk.kind === 'gap' ? tk.alts[0] : tk.sg;
+  // chỗ trống khác: điền đáp án + bỏ gợi ý (ngoặc) đi kèm; chỗ đang hỏi: giữ gợi ý (ngoặc) + động từ gốc trong khung
+  let s = String(q.it.t).replace(/(\(\([^)]*\)\)|\[\[[^\]]*\]\])(\s*\(([^()]*)\))?/g, (m0, t0, par, parIn) => {
+    i++; const tk = parseTok([...t0.matchAll(TOK)][0]);
+    if (i === q.ti){
+      const base = tk.kind === 'gap' ? boxBase(q.e, tk.alts[0]) : '', pin = plain(parIn || '');
+      const hint = [pin, base && !pin.toLowerCase().includes(base) ? base : ''].filter(Boolean).join(' ');
+      return '\u0001' + (hint ? '\u0002' + hint + '\u0003' : '');
+    }
+    const fill = tk.kind === 'ch' ? unv(tk.opts[tk.correct[0]]) : tk.kind === 'gap' ? tk.alts[0] : tk.sg;
+    return fill + (par && tk.kind === 'ch' ? par : '');
   });
-  s = plain(s);
-  if (q.e.type === 'text'){
+  s = plain(s).replace(/\s+([’'](?:re|s|m|ll|ve|d|t)\b)/g, '$1'); // "we ’re" → "we’re"
+  // đoạn văn / câu có nhiều chỗ trống: chỉ lấy câu chứa chỗ đang hỏi
+  if (q.e.type === 'text' || toks(q.it.t).length > 1){
     const ss = s.split(/(?<=[.!?:’])\s+/), j = ss.findIndex(x => x.includes('\u0001'));
     if (j >= 0) s = (j > 0 && ss[j].trim().startsWith('\u0001') ? ss[j - 1] + ' ' : '') + ss[j];
   }
-  const only = s.replace('\u0001', '').trim() === '';
-  let html = only ? '' : esc(s).replace('\u0001', '<span class="bblank">_______</span>');
+  const only = s.replace(/\u0002[^\u0003]*\u0003/, '').replace('\u0001', '').trim() === '';
+  let html = only ? '' : esc(s).replace('\u0001', '<span class="bblank">_______</span>').replace(/\u0002([^\u0003]*)\u0003/, ' <em class="bv">($1)</em>');
   if (q.it.v) html += ` <em class="bv">(${esc(plain(q.it.v))})</em>`;
   if (q.base) html += ` <b class="bbase">${esc(q.base)}</b>`;
   if (q.first) html = `<div class="bfirst">${esc(q.first)}</div><div class="bkey">${esc(q.key)}</div>` + html;
@@ -417,7 +437,9 @@ function startBattle(cfg){
   const totalW = qs.reduce((s, q) => s + (q.ult ? 2 : 1), 0);
   const B = { i: 0, ehp: 100, php: 100, combo: 0, maxCombo: 0, res: [], lost: 0, ki: 0, shield: false, supers: 0, blocks: 0, busy: false, startedAt: new Date().toISOString(), over: false };
   window.__BT = B; // để kiểm thử tự động
-  const pname = String(me.name || 'You').trim().split(/\s+/).pop();
+  // đăng nhập → nickname (không lấy chữ cuối của họ tên thật)
+  const yme = window.YumiAuth && YumiAuth.me && YumiAuth.me();
+  const pname = yme && yme.name ? yme.name : String(me.name || 'You').trim().split(/\s+/).pop();
   const ov = document.createElement('div'); ov.className = 'bt'; ov.id = 'bt';
   ov.innerHTML = `
     <div class="ar" id="btAr">
@@ -477,17 +499,19 @@ function startBattle(cfg){
   document.addEventListener('keydown', onKey);
   $('#btSnd').onclick = () => { lsSet(SND_KEY, !soundOn()); $('#btSnd').textContent = soundOn() ? '🔊' : '🔇'; if (soundOn()){ loadSfx(); if (!B.done) startMusic(); } else stopMusic(); paintSnd(); };
   ov.querySelector('.bt-x').onclick = () => { if (B.done || confirmQuit()) close(); };
-  function confirmQuit(){ return window.confirm('Thoát trận? Kết quả trận này sẽ không được tính.'); }
+  function confirmQuit(){ return window.confirm('Quit the fight? This fight won’t count.\n(Thoát trận? Kết quả trận này sẽ không được tính.)'); }
   const lockUI = on => $$('#btQ .bt-opt, #btQ .bt-in, #btQ button').forEach(x => { if (on) x.disabled = true; else if (!B.cur.lock) x.disabled = false; });
 
   function show(){
     const q = qs[B.i], A = battleAnswers(q); B.cur = { q, A, lock: false };
     $('#btCount').textContent = `${B.i + 1} / ${qs.length}`;
+    const sent = battleSentence(q);
+    // Revenge: chỉ câu + nút chọn; hướng dẫn chỉ hiện (1 dòng) khi câu gõ chữ không có gợi ý nào. Boss: giữ hướng dẫn từng Part.
+    const how = cfg.mode === 'boss' ? plain(q.e.how || '') : A.type === 'opt' || /class="bv"/.test(sent) ? '' : q.it.vi ? 'Translate into English.' : plain(q.e.how || '').split(/(?<=\.)\s/)[0];
     $('#btQ').innerHTML = `
-      ${q.ult ? '<div class="bt-ulttag">⚡ ULTIMATE QUESTION · ×2 damage</div>' : ''}
-      <div class="bt-how">${esc(plain(q.e.how || ''))}${q.L ? ` <span class="bt-src">· ${esc(q.L.kind)} ${esc(q.L.code)}</span>` : ''}</div>
-      ${q.e.box && !q.e.drag ? `<div class="bt-box">${q.e.box.map(w => w.startsWith('~') ? '' : `<span>${esc(plain(unv(w)))}</span>`).join('')}</div>` : ''}
-      <div class="bt-sent">${battleSentence(q)}</div>
+      ${q.ult ? '<div class="bt-ulttag">⚡ ULTIMATE · ×2 damage</div>' : ''}
+      ${how ? `<div class="bt-how${cfg.mode === 'boss' ? '' : ' short'}">${esc(how)}</div>` : ''}
+      <div class="bt-sent">${sent}</div>
       ${A.type === 'opt'
         ? `<div class="bt-opts${A.opts.some(o => o.label.length > 40) ? ' long' : ''}">${A.opts.map((o, i) => `<button class="bt-opt" type="button" data-i="${i}">${esc(o.label)}</button>`).join('')}</div>`
         : `<form class="bt-type" autocomplete="off"><input class="bt-in" type="text" autocapitalize="off" spellcheck="false" placeholder="Type your answer…"><button class="btn orange" type="submit">ATTACK ⚔️</button></form>`}
@@ -609,13 +633,14 @@ function startRevenge(){
       batSave(st);
       sendBattle(`B2 First Revenge – ${today()}`, 'B2 Revenge', out);
       const left = revengePool().length;
-      return { msg: `${out.res.filter(r => r.ok).length} mistakes defeated${gain ? ' · +1 ⭐' : ''}. ${left ? `Còn <b>${left}</b> câu sai đang chờ em báo thù.` : 'Không còn câu sai nào. Đỉnh! 🏆'}`, again: left ? startRevenge : null };
+      return { msg: `${out.res.filter(r => r.ok).length} mistakes defeated${gain ? ' · +1 ⭐' : ''}. ${left ? `<b>${left}</b> mistakes still waiting.<small class="tr">Còn ${left} câu sai đang chờ em báo thù.</small>` : 'No mistakes left. Awesome! 🏆'}`, again: left ? startRevenge : null };
     } });
 }
 function revengeCard(){
   const n = revengePool().length, st = batState();
+  if (!n) return ''; // chưa có câu sai để báo thù → ẩn thẻ
   return `<section class="card rvg${n ? '' : ' off'}"><img class="rvgi" src="img/ui/enemy-1.webp" alt="👻" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'rvge',textContent:'👻'}))">
-    <div class="qrt"><b>Revenge mode</b><span>${n ? `<b>${n}</b> old mistake${n > 1 ? 's' : ''} waiting for revenge ⚔️` : 'Không có câu sai nào để báo thù. Làm bài xong sẽ mở!'}</span>
+    <div class="qrt"><b>Revenge mode</b><span>${n ? `<b>${n}</b> old mistake${n > 1 ? 's' : ''} waiting for revenge ⚔️` : 'No mistakes to fight yet.'}</span>
     ${st.fights ? `<small>Defeated ${Object.keys(st.beaten).length} mistakes · ${st.wins} wins</small>` : ''}</div>
     <button class="btn orange" id="rvgBtn" type="button"${n ? '' : ' disabled'}>Fight ⚔️</button></section>`;
 }
@@ -630,7 +655,7 @@ function startBoss(B){
       if (out.win && !rec.starred){ rec.starred = true; st.stars += 3; }
       st.boss[B.id] = rec; batSave(st);
       if (first && !PREVIEW) sendBattle(`B2 First Boss – ${B.name}`, 'B2 Boss', out);
-      return { msg: `${PREVIEW ? '👀 Xem trước – không gửi cô. ' : first ? '📩 Cô đã nhận kết quả trận đầu tiên của em. ' : 'Trận luyện tập (không gửi cô). '}${out.win && rec.starred ? '+3 ⭐ · ' : ''}Best: ${rec.best}/${out.total}`, again: () => startBoss(B) };
+      return { msg: `${PREVIEW ? '👀 Preview – not sent. ' : first ? '📩 Your teacher got your first fight. ' : 'Practice fight (not sent). '}${out.win && rec.starred ? '+3 ⭐ · ' : ''}Best: ${rec.best}/${out.total}`, again: () => startBoss(B) };
     } });
 }
 // ô Boss trên bản đồ: trả về các hàng cần chèn sau tuần B.after

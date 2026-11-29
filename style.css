@@ -910,3 +910,65 @@ body.rk-5 .av,body.rk-6 .av{animation:rkglow 2s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.ar-bg,.ftr[data-pose="idle"] img{animation:none}}
 .bt-btns{display:flex;gap:6px;margin-top:4px}
 .bth-mid .bt-btns button{width:32px;height:32px;font-size:14px;margin:0;border-radius:50%;border:2px solid #2b3466;background:rgba(11,15,30,.7);color:#fff;cursor:pointer}
+
+/* ===== 29/11: bài tập lên đầu, bớt chữ, tiếng Anh + dòng dịch nhỏ ===== */
+/* dòng dịch tiếng Việt nhỏ, mờ dưới câu tiếng Anh */
+.tr{display:block;font-size:.78em;font-weight:600;opacity:.72;line-height:1.35;margin-top:3px;text-transform:none;letter-spacing:0}
+.btn .tr{font-size:11.5px;font-family:Nunito,system-ui,sans-serif;margin-top:1px}
+.toast .tr{font-size:13px}
+/* trang chủ: nút bài tuần này */
+.twk{display:block;max-width:440px;margin:14px auto 4px;font-size:19px;line-height:1.3;padding:15px 18px;text-decoration:none;text-align:center;border-radius:16px;text-transform:none;letter-spacing:.02em;animation:twkpulse 2.2s ease-in-out infinite}
+.twk.twdone{animation:none;background:linear-gradient(90deg,#1fae6a,#12a8c4);box-shadow:0 3px 0 #0b6f57}
+.twks{font-size:13.5px;color:var(--nx-muted);font-weight:700;margin-bottom:4px}
+@keyframes twkpulse{0%,100%{box-shadow:0 3px 0 #c9661f,0 0 0 0 rgba(255,46,136,.5)}50%{box-shadow:0 3px 0 #c9661f,0 0 0 8px rgba(255,46,136,0)}}
+@media (prefers-reduced-motion:reduce){.twk{animation:none}}
+.hi .hiline{font-size:15px;margin:8px 0 6px}
+/* bản đồ: avatar cạnh nút (không đè nhãn chặng trước), nhãn Missed */
+.st .me{top:28px;left:calc(50% + 44px);right:auto}
+.st .me.l{left:auto;right:calc(50% + 44px)}
+.st .sst.miss{color:#ff9fc8!important;font-weight:800}
+/* New words + Grammar gập mặc định */
+details.nw,details.gram{border-radius:14px}
+details.nw>summary,details.gram>summary{list-style:none;cursor:pointer;font-weight:800;font-size:18px;padding:10px 12px;min-height:44px;display:flex;align-items:center;gap:6px}
+details.nw>summary::-webkit-details-marker,details.gram>summary::-webkit-details-marker{display:none}
+details.nw>summary::after,details.gram>summary::after{content:'▸';margin-left:auto;transition:transform .2s}
+details.nw[open]>summary::after,details.gram[open]>summary::after{transform:rotate(90deg)}
+details.nw{border:2px solid var(--nx-line,#b9e0e4)}
+details.nw[open]{padding:0 10px 10px}
+details.nw+.gram{margin-top:10px}
+.guide{padding:10px 12px}
+/* sau khi nộp: ẩn ô New words / Grammar (gợi ý dưới từng câu đã đủ); làm lại: chỉ còn 1 dòng Grammar gập */
+body.ph-review .guide,body.ph-review .gramcard{display:none}
+body.ph-retry .guide .nw,body.ph-retry .guide .sqvid,body.ph-retry .guide>.note{display:none}
+body.ph-retry .guide:not(:has(.gram)){display:none}
+body.ph-done .gram,body.ph-done .gramcard,body.ph-done .guide .sqvid,body.ph-done .guide>.note{display:none}
+/* huy hiệu thu gọn 1 dòng */
+details.badges{padding:10px 14px}
+details.badges>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;font-family:Rajdhani,Nunito,sans-serif;font-weight:700;font-size:19px;text-transform:uppercase;letter-spacing:.05em;color:#fff;min-height:40px}
+details.badges>summary::-webkit-details-marker{display:none}
+details.badges>summary::after{content:'▸';margin-left:auto;transition:transform .2s}
+details.badges[open]>summary::after{transform:rotate(90deg)}
+.bmini{display:inline-flex;gap:2px}
+.bmini .bi{width:26px;height:26px;object-fit:contain}
+details.badges .bgrid{margin-top:10px;grid-template-columns:repeat(4,1fr);gap:6px}
+details.badges .bdg{padding:6px 4px}
+details.badges .bdg .bi{width:46px;height:46px}
+details.badges .bdg b{font-size:12.5px} details.badges .bdg small{font-size:11px}
+/* toast góc dưới: không chặn bấm */
+.toast.bot{top:auto;bottom:22px;pointer-events:none;font-size:15.5px;padding:10px 16px}
+/* Revenge: câu ngắn, hướng dẫn 1 dòng */
+.bt-how.short{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bt-sent .bv{color:#ffc83d;font-style:normal;font-weight:800}
+/* điện thoại: khung từ thành dải ngang dính trên đầu, bài đọc rộng hết màn hình */
+@media (max-width:600px){
+  .dz,.dz.dzs,.dz.dzw{display:flex;flex-direction:column;gap:8px}
+  .dz-side{order:-1;position:sticky;top:var(--stick,12px);z-index:6;max-height:none;overflow:visible;width:100%}
+  .dz-side .bank{padding:6px 8px;margin:0}
+  .dz-side .bank-h{font-size:12.5px;margin-bottom:5px}
+  .dz:not(.dzs) .dz-side .chips{flex-direction:row;flex-wrap:wrap;align-items:center;gap:5px;max-height:32vh;overflow-y:auto}
+  .dz:not(.dzs) .dz-side .chip{font-size:15px;padding:4px 10px;min-height:40px;flex-wrap:nowrap}
+  .dz.dzs .dz-side .chips{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:8px;scroll-snap-type:x proximity;padding-bottom:4px}
+  .dz.dzs .dz-side .schip{flex:0 0 80%;scroll-snap-align:start;max-height:96px;overflow:hidden}
+  .sidebox .wordbox{flex-direction:row;flex-wrap:wrap;gap:0 12px;padding:6px 10px;line-height:1.6;max-height:30vh;overflow-y:auto}
+  .dz .ptext .para{line-height:2.2}
+}
