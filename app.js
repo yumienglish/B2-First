@@ -63,7 +63,8 @@ document.addEventListener('click', e => {
   if (b){ e.preventDefault(); e.stopPropagation(); showPop(b); return; }
   if (!e.target.closest('#pop')) hidePop();
 }, true);
-window.addEventListener('resize', hidePop);
+let popW = window.innerWidth;
+window.addEventListener('resize', () => { if (window.innerWidth !== popW){ popW = window.innerWidth; hidePop(); } });
 
 /* ============ CHỖ LÀM BÀI TRONG CÂU ============ */
 // ((a/*b)) chọn · [[x|y]] gõ chữ · [[N:sg/pl]] gõ "a/an + số ít" hoặc "số + số nhiều"
@@ -530,22 +531,37 @@ function paintSlots(){
 }
 function setSlot(k, v){
   if (!slotOpen(k)) return;
-  if (v) QS.forEach(q => { if (q.k !== k && q.e === qOf(k).e && S.a[q.k] === v && slotOpen(q.k)) S.a[q.k] = ''; }); // 1 thẻ chỉ ở 1 chỗ
+  const moved = [];
+  if (v) QS.forEach(q => { if (q.k !== k && q.e === qOf(k).e && S.a[q.k] === v && slotOpen(q.k)){ S.a[q.k] = ''; moved.push(q); } }); // 1 thẻ chỉ ở 1 chỗ
   S.a[k] = v || '';
   const el = $(`.slot[data-k="${k}"]`); if (el) el.classList.remove('bad', 'ok');
   save(); paintSlots(); progress(); if (S.phase === 'retry') topProgress();
   if (v && el){ sfx('pop'); el.classList.remove('popin'); void el.offsetWidth; el.classList.add('popin'); }
+  moved.forEach(q => {
+    const w = qOf(k).e.sents ? 'Sentence' : 'Word';
+    toast(`↪️ ${w} ${esc(v)} moved from gap ${esc(q.label)}${trv(`Câu ${esc(v)} đã chuyển khỏi chỗ trống ${esc(q.label)} – chỗ đó giờ trống.`)}`, 3000);
+    const o = $(`.slot[data-k="${q.k}"]`); if (o){ o.classList.remove('flash'); void o.offsetWidth; o.classList.add('flash'); }
+  });
 }
 // chạm vào chỗ trống (chưa chọn thẻ) → bảng chọn
 function openPicker(slot){
   const q = qOf(slot.dataset.k), e = q.e, cur = String(S.a[q.k] || '');
-  const used = new Set(QS.filter(x => x.e === e && x.k !== q.k).map(x => String(S.a[x.k] || '')));
+  const usedAt = {}; QS.forEach(x => { if (x.e === e && x.k !== q.k && S.a[x.k]) usedAt[String(S.a[x.k])] = x.label; });
   const p = $('#pop');
-  p.innerHTML = `<div class="pk-h">Choose ${e.sents ? 'a sentence' : 'a word'}:</div><div class="pks">${chipsOf(e).map(c =>
-    `<button type="button" class="pk${c.w === cur ? ' on' : ''}${used.has(c.w) ? ' used' : ''}${e.sents ? ' spk' : ''}" data-w="${esc(c.w)}">${e.sents ? `<b class="cl">${c.w}</b> ${esc(plain(c.s))}` : esc(c.w)}</button>`).join('')}</div>
+  const sheet = window.innerWidth <= 700;
+  p.classList.toggle('sheet', sheet);
+  p.innerHTML = `<div class="pk-h">Gap ${esc(q.label)} · Choose ${e.sents ? 'a sentence' : 'a word'}:${sheet ? '<button type="button" class="pk-x" aria-label="Close">✕</button>' : ''}</div><div class="pks">${chipsOf(e).map(c =>
+    `<button type="button" class="pk${c.w === cur ? ' on' : ''}${usedAt[c.w] ? ' used' : ''}${e.sents ? ' spk' : ''}" data-w="${esc(c.w)}">${e.sents ? `<b class="cl">${c.w}</b><span>${esc(plain(c.s))}${usedAt[c.w] ? `<small class="pku">in gap ${esc(usedAt[c.w])}</small>` : ''}</span>` : esc(c.w)}</button>`).join('')}</div>
     ${cur ? '<button type="button" class="pk clr" data-w="">✖ Clear</button>' : ''}`;
-  placePop(p, slot.getBoundingClientRect(), e.sents ? 420 : 300);
-  p.onclick = ev => { const b = ev.target.closest('.pk'); if (!b) return; setSlot(q.k, b.dataset.w); hidePop(); };
+  if (sheet){
+    p.hidden = false; p.style.left = p.style.top = p.style.width = ''; p.scrollTop = 0;
+    const r = slot.getBoundingClientRect(), room = window.innerHeight - p.offsetHeight;
+    if (r.bottom > room - 8 || r.top < 70) window.scrollBy({ top: r.top - Math.max(70, Math.min(room - r.height - 16, window.innerHeight * .28)) });
+  } else placePop(p, slot.getBoundingClientRect(), e.sents ? 420 : 300);
+  p.onclick = ev => {
+    if (ev.target.closest('.pk-x')){ hidePop(); return; }
+    const b = ev.target.closest('.pk'); if (!b) return; setSlot(q.k, b.dataset.w); hidePop();
+  };
 }
 // kéo thả bằng pointer (chuột + cảm ứng). Câu A–G trên điện thoại: kéo bằng nút ⠿
 let DRAG = null, dragAt = 0;

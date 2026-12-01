@@ -143,7 +143,7 @@ function revengePool(){
     questionsOf(L).forEach(q => {
       const r1 = s.r1.items[q.k]; if (!r1 || r1.ok) return;
       const id = `w${w}-${i + 1}:${q.k}`; if (st.beaten[id]) return;
-      if (q.e.type === 'speak') return;
+      if (q.e.type === 'speak' || q.e.track || (q.e.sents && !q.e.drag)) return;
       pool.push(Object.assign(q, { id, w, ult: !!(s.r2 && s.r2.items[q.k] && !s.r2.items[q.k].ok) }));
     });
   }));
@@ -652,10 +652,11 @@ function startBoss(B){
       const st = batState(), rec = st.boss[B.id] || {};
       const first = !rec.done;
       rec.done = true; rec.best = Math.max(rec.best || 0, out.right); rec.win = rec.win || out.win; rec.at = rec.at || new Date().toISOString();
-      if (out.win && !rec.starred){ rec.starred = true; st.stars += 3; }
+      const gotStars = out.win && !rec.starred;
+      if (gotStars){ rec.starred = true; st.stars += 3; }
       st.boss[B.id] = rec; batSave(st);
       if (first && !PREVIEW) sendBattle(`B2 First Boss – ${B.name}`, 'B2 Boss', out);
-      return { msg: `${PREVIEW ? '👀 Preview – not sent. ' : first ? '📩 Your teacher got your first fight. ' : 'Practice fight (not sent). '}${out.win && rec.starred ? '+3 ⭐ · ' : ''}Best: ${rec.best}/${out.total}`, again: () => startBoss(B) };
+      return { msg: `${PREVIEW ? '👀 Preview – not sent. ' : first ? '📩 Your teacher got your first fight. ' : 'Practice fight (not sent). '}${gotStars ? '+3 ⭐ · ' : ''}Best: ${rec.best}/${out.total}`, again: () => startBoss(B) };
     } });
 }
 // ô Boss trên bản đồ: trả về các hàng cần chèn sau tuần B.after

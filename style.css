@@ -959,16 +959,31 @@ details.badges .bdg b{font-size:12.5px} details.badges .bdg small{font-size:11px
 /* Revenge: câu ngắn, hướng dẫn 1 dòng */
 .bt-how.short{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bt-sent .bv{color:#ffc83d;font-style:normal;font-weight:800}
-/* điện thoại: khung từ thành dải ngang dính trên đầu, bài đọc rộng hết màn hình */
+.slot.flash{animation:slotflash 1.2s ease 2}
+@keyframes slotflash{0%,100%{box-shadow:none}50%{box-shadow:0 0 0 4px rgba(255,46,136,.55);background:#ffe3ef}}
+.pk .pku{display:block;font-size:12px;font-weight:800;color:var(--accent,#ff7a2e);margin-top:2px}
+.pk.spk>span{flex:1;min-width:0}
+.pk-h{display:flex;align-items:center;gap:8px}
+.pk-x{margin-left:auto;flex:none;width:40px;height:40px;border-radius:50%;border:2px solid #c9d1e0;background:#fff;font-size:18px;cursor:pointer}
+/* điện thoại: Reading Part 6 bỏ dải cắt cụt 96px → dùng khay chọn cuộn dưới màn hình; khi done vẫn hiện danh sách câu để xem lại */
+@media (max-width:700px){
+  .dz.dzs{display:block}
+  body:not(.ph-done) .dz.dzs .dz-side{display:none}
+  body.ph-done .dz.dzs .dz-side{position:static;margin-top:12px}
+  body.ph-done .dz.dzs .dz-side .chips{flex-direction:column;overflow:visible}
+  body.ph-done .dz.dzs .dz-side .schip{flex:none;max-height:none;overflow:visible}
+  .dz.dzs .ptext .para{line-height:1.8}
+  .pop.sheet{position:fixed;left:0!important;right:0;bottom:0;top:auto!important;width:auto!important;max-height:62vh;overflow-y:auto;overscroll-behavior:contain;border-radius:18px 18px 0 0;border-width:2px 0 0;z-index:300;padding:10px 12px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.35)}
+  .pop.sheet .pk-h{position:sticky;top:-10px;background:#fff;padding:6px 0;margin:-6px 0 6px;z-index:1}
+  .pop.sheet .pk.spk{min-height:44px}
+}
 @media (max-width:600px){
-  .dz,.dz.dzs,.dz.dzw{display:flex;flex-direction:column;gap:8px}
-  .dz-side{order:-1;position:sticky;top:var(--stick,12px);z-index:6;max-height:none;overflow:visible;width:100%}
+  .dz,.dz.dzw{display:flex;flex-direction:column;gap:8px}
+  .dz:not(.dzs) .dz-side{order:-1;position:sticky;top:var(--stick,12px);z-index:6;max-height:none;overflow:visible;width:100%}
   .dz-side .bank{padding:6px 8px;margin:0}
   .dz-side .bank-h{font-size:12.5px;margin-bottom:5px}
   .dz:not(.dzs) .dz-side .chips{flex-direction:row;flex-wrap:wrap;align-items:center;gap:5px;max-height:32vh;overflow-y:auto}
   .dz:not(.dzs) .dz-side .chip{font-size:15px;padding:4px 10px;min-height:40px;flex-wrap:nowrap}
-  .dz.dzs .dz-side .chips{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:8px;scroll-snap-type:x proximity;padding-bottom:4px}
-  .dz.dzs .dz-side .schip{flex:0 0 80%;scroll-snap-align:start;max-height:96px;overflow:hidden}
   .sidebox .wordbox{flex-direction:row;flex-wrap:wrap;gap:0 12px;padding:6px 10px;line-height:1.6;max-height:30vh;overflow-y:auto}
-  .dz .ptext .para{line-height:2.2}
+  .dz:not(.dzs) .ptext .para{line-height:2.2}
 }
