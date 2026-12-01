@@ -20,11 +20,11 @@
      box = khung từ (~ = từ đã dùng ở ví dụ) · only = chỉ chấp nhận từ trong khung · sents = câu A–G (Reading Part 6)
      track = audio trong audio/ · img = ảnh trong img/ · tip = mẹo làm bài
    ===================================================================== */
-// tuần 2 = Grammar Unit 2 (mở 24/11)
+// tuần 2 = Grammar Unit 2 (mở 24/11) · tuần 3 = Grammar Unit 3 + Vocabulary Unit 27 (mở 1/12)
 /* ---- MỞ TUẦN ----
    OPEN_WEEK_SET = tuần mở tay (như trước đây). OPEN_DATES = ngày TỰ MỞ từng tuần (0h giờ Việt Nam), VD { 3: '2026-12-01', 4: '2026-12-08' }:
    đến ngày đó tuần tự mở, không cần sửa số. Chỉ tự mở khi tuần đó đã có bài. Tuần chưa mở vẫn xem trước được bằng ?preview. */
-const OPEN_WEEK_SET = 2;
+const OPEN_WEEK_SET = 3;
 const OPEN_DATES = {};
 
 // Máy chủ nhận bài (Code.gs dùng chung với các trang BTVN khác)
@@ -234,6 +234,73 @@ const VOCAB = {
   'live on':        { w: 'live on', ipa: '/ˈlɪv ɒn/', vi: 'chỉ ăn (một loại thức ăn) để sống' },
   'get round to':   { w: 'get round to', ipa: '/ˌɡet ˈraʊnd tuː/', vi: 'cuối cùng cũng làm (việc định làm)' },
   'go for':         { w: 'go for', ipa: '/ˈɡəʊ fɔː/', vi: 'đi (dạo / chạy…); chọn' },
+  /* Unit 3 – Present perfect and past simple */
+  'rainbow':        { w: 'rainbow', ipa: '/ˈreɪnbəʊ/', vi: 'cầu vồng' },
+  'desert island':  { w: 'desert island', ipa: '/ˌdezət ˈaɪlənd/', vi: 'hoang đảo (đảo không người ở)' },
+  'coaching':       { w: 'coaching', ipa: '/ˈkəʊtʃɪŋ/', vi: 'việc huấn luyện (thể thao)' },
+  'invitation':     { w: 'invitation', ipa: '/ˌɪnvɪˈteɪʃn/', vi: 'lời mời, thiệp mời' },
+  'patiently':      { w: 'patiently', ipa: '/ˈpeɪʃntli/', vi: 'một cách kiên nhẫn' },
+  'turn':           { w: 'turn', ipa: '/tɜːn/', vi: 'lượt (It’s our turn = đến lượt chúng tôi)' },
+  'get away with':  { w: 'get away with', ipa: '/ˌɡet əˈweɪ wɪð/', vi: 'làm gì đó mà vẫn ổn, không bị sao' },
+  'expensive tastes': { w: 'expensive tastes', ipa: '/ɪkˈspensɪv teɪsts/', vi: 'thích những thứ đắt tiền' },
+  'anticipate':     { w: 'anticipate', ipa: '/ænˈtɪsɪpeɪt/', vi: 'lường trước, đoán trước' },
+  'swimsuits':      { w: 'swimsuits', ipa: '/ˈswɪmsuːts/', vi: 'đồ bơi' },
+  'collar':         { w: 'collar', ipa: '/ˈkɒlə/', vi: 'cổ áo' },
+  'fabric':         { w: 'fabric', ipa: '/ˈfæbrɪk/', vi: 'vải' },
+  'compulsory':     { w: 'compulsory', ipa: '/kəmˈpʌlsəri/', vi: 'bắt buộc (theo luật)' },
+  'helmet':         { w: 'helmet', ipa: '/ˈhelmɪt/', vi: 'mũ bảo hiểm' },
+  'madness':        { w: 'madness', ipa: '/ˈmædnəs/', vi: 'sự điên rồ' },
+  'a musical':      { w: 'musical', ipa: '/ˈmjuːzɪkl/', vi: 'vở nhạc kịch' },
+  'stunning':       { w: 'stunning', ipa: '/ˈstʌnɪŋ/', vi: 'lộng lẫy, đẹp tuyệt vời' },
+  'awards ceremonies': { w: 'awards ceremonies', ipa: '/əˈwɔːdz ˈserəməniz/', vi: 'lễ trao giải' },
+  'structured':     { w: 'structured', ipa: '/ˈstrʌktʃəd/', vi: 'có kế hoạch, sắp xếp rõ ràng' },
+  'hopeless':       { w: 'hopeless', ipa: '/ˈhəʊpləs/', vi: 'rất dở (hopeless at sth = rất kém việc gì)' },
+  'publicist':      { w: 'publicist', ipa: '/ˈpʌblɪsɪst/', vi: 'người lo quảng bá, truyền thông cho ai' },
+  'advert':         { w: 'advert', ipa: '/ˈædvɜːt/', vi: 'quảng cáo' },
+  'charity':        { w: 'charity', ipa: '/ˈtʃærəti/', vi: 'tổ chức từ thiện' },
+  'raise money':    { w: 'raise money', ipa: '/ˌreɪz ˈmʌni/', vi: 'quyên góp, gây quỹ' },
+  'stylish':        { w: 'stylish', ipa: '/ˈstaɪlɪʃ/', vi: 'sành điệu, hợp thời trang' },
+  'conscious':      { w: 'conscious', ipa: '/ˈkɒnʃəs/', vi: 'để ý, bận tâm (conscious of = để ý tới)' },
+  'horrendously':   { w: 'horrendously', ipa: '/həˈrendəsli/', vi: 'cực kỳ, khủng khiếp' },
+  'put off':        { w: 'put off', ipa: '/ˌpʊt ˈɒf/', vi: 'làm ai mất hứng, khiến ai không thích' },
+  'self-promotion': { w: 'self-promotion', ipa: '/ˌself prəˈməʊʃn/', vi: 'tự quảng bá bản thân' },
+  'out of character': { w: 'out of character', ipa: '/ˌaʊt əv ˈkærəktə/', vi: 'khác hẳn tính cách thường ngày' },
+  'line of business': { w: 'line of business', ipa: '/ˌlaɪn əv ˈbɪznəs/', vi: 'ngành nghề kinh doanh' },
+  /* Unit 27 – Sound waves */
+  'choir':          { w: 'choir', ipa: '/ˈkwaɪə/', vi: 'dàn hợp xướng' },
+  'composer':       { w: 'composer', ipa: '/kəmˈpəʊzə/', vi: 'nhà soạn nhạc' },
+  'conductor':      { w: 'conductor', ipa: '/kənˈdʌktə/', vi: 'nhạc trưởng' },
+  'orchestra':      { w: 'orchestra', ipa: '/ˈɔːkɪstrə/', vi: 'dàn nhạc' },
+  'lyrics':         { w: 'lyrics', ipa: '/ˈlɪrɪks/', vi: 'lời bài hát' },
+  'rhythm':         { w: 'rhythm', ipa: '/ˈrɪðəm/', vi: 'nhịp điệu' },
+  'beat':           { w: 'beat', ipa: '/biːt/', vi: 'nhịp, phách (của bản nhạc)' },
+  'album':          { w: 'album', ipa: '/ˈælbəm/', vi: 'album (tập hợp các bài hát)' },
+  'tracks (songs)': { w: 'tracks', ipa: '/træks/', vi: 'các bài hát (trong một album)' },
+  'cover version':  { w: 'cover version', ipa: '/ˈkʌvə ˌvɜːʃn/', vi: 'bản cover (hát lại bài của người khác)' },
+  'harmonies':      { w: 'harmonies', ipa: '/ˈhɑːməniz/', vi: 'hoà âm, các bè hát hoà cùng nhau' },
+  'catchy':         { w: 'catchy', ipa: '/ˈkætʃi/', vi: '(giai điệu) bắt tai, dễ nhớ' },
+  'sing in tune':   { w: 'sing in tune', ipa: '/ˌsɪŋ ɪn ˈtjuːn/', vi: 'hát đúng tông, đúng giai điệu' },
+  'legendary':      { w: 'legendary', ipa: '/ˈledʒəndri/', vi: 'huyền thoại, lừng danh' },
+  'arrangements':   { w: 'arrangements', ipa: '/əˈreɪndʒmənts/', vi: 'bản phối (cách phối lại bài nhạc)' },
+  'repertoire':     { w: 'repertoire', ipa: '/ˈrepətwɑː/', vi: 'các tiết mục (ca sĩ / ban nhạc có thể biểu diễn)' },
+  'inspiration':    { w: 'inspiration', ipa: '/ˌɪnspəˈreɪʃn/', vi: 'nguồn cảm hứng' },
+  'chamber songs':  { w: 'chamber songs', ipa: '/ˈtʃeɪmbə sɒŋz/', vi: 'ca khúc thính phòng' },
+  'exquisitely':    { w: 'exquisitely', ipa: '/ɪkˈskwɪzɪtli/', vi: 'một cách tinh tế, tuyệt đẹp' },
+  'bang':           { w: 'bang', ipa: '/bæŋ/', vi: 'tiếng nổ / tiếng đập mạnh' },
+  'bark':           { w: 'bark', ipa: '/bɑːk/', vi: '(chó) sủa; tiếng sủa' },
+  'smash':          { w: 'smash', ipa: '/smæʃ/', vi: 'vỡ tan tành; tiếng vỡ loảng xoảng' },
+  'sneeze':         { w: 'sneeze', ipa: '/sniːz/', vi: 'hắt hơi' },
+  'snore':          { w: 'snore', ipa: '/snɔː/', vi: 'ngáy (khi ngủ)' },
+  'splash':         { w: 'splash', ipa: '/splæʃ/', vi: 'tiếng nước bắn tung toé' },
+  'cracks':         { w: 'cracks', ipa: '/kræks/', vi: 'khe nứt, kẽ hở' },
+  'slammed':        { w: 'slammed', ipa: '/slæmd/', vi: 'đóng sầm (cửa)' },
+  'vase':           { w: 'vase', ipa: '/vɑːz/', vi: 'bình hoa, lọ hoa' },
+  'pond':           { w: 'pond', ipa: '/pɒnd/', vi: 'cái ao' },
+  'self-discipline': { w: 'self-discipline', ipa: '/ˌselfˈdɪsəplɪn/', vi: 'tính kỷ luật tự giác' },
+  'devote':         { w: 'devote', ipa: '/dɪˈvəʊt/', vi: 'dành (thời gian, công sức) cho' },
+  'reliable':       { w: 'reliable', ipa: '/rɪˈlaɪəbl/', vi: 'đáng tin cậy' },
+  'excel':          { w: 'excel', ipa: '/ɪkˈsel/', vi: 'giỏi, xuất sắc (excel in sth)' },
+  'capable':        { w: 'capable', ipa: '/ˈkeɪpəbl/', vi: 'có năng lực, giỏi' },
 };
 
 /* ---------- BÀI HỌC THEO TUẦN ---------- */
@@ -699,6 +766,307 @@ const LESSONS = {
             h: ['Mạo từ trước “balanced diet”.', 'Liên từ: “Mặc dù… nhưng…”.', '“far … little” = quá ít.', 'Chủ ngữ giả cho “is easier than you think to…”.', 'fit something … your day = sắp xếp vào.', '“at … time” = bất cứ lúc nào.'] },
           { t: 'Remember that your feet were made for walking, so use them [[whenever|when|if]] you get the chance. Walk around town, ignore lifts and {{escalators}}, and build up your leg {{muscles}} by climbing stairs. Next, get out and have fun. For example, kicking a ball about is a great way to spend time together [[as]] a family, or with friends.',
             h: ['“… you get the chance” = mỗi khi có cơ hội.', 'together … a family = cùng nhau như một gia đình.'] },
+        ] },
+    ],
+  }],
+  /* ===================== TUẦN 3 – Grammar Unit 3 ===================== */
+  3: [{
+    kind: 'Grammar', icon: '📘', code: 'Unit 3', title: 'Present perfect and past simple',
+    copy: false,
+    newWords: ['rainbow', 'desert island', 'coaching', 'invitation', 'patiently', 'anticipate', 'fabric', 'compulsory', 'helmet',
+      'stunning', 'awards ceremonies', 'hopeless', 'publicist', 'advert', 'raise money', 'stylish', 'conscious', 'put off'],
+    // Ô Grammar đặt SAU 2 bài nghe mở đầu (grammarAfter: 2). Ví dụ KHÔNG trùng câu / động từ trong bài tập.
+    grammarAfter: 2,
+    grammar: `
+      <h4>1. Hiện tại hoàn thành (Present perfect simple)</h4>
+      <p class="fml">(+) have / has + V3 &nbsp;·&nbsp; (−) haven’t / hasn’t + V3 &nbsp;·&nbsp; (?) Have / Has … + V3?</p>
+      <ul>
+        <li>Kéo dài từ quá khứ <b>tới bây giờ</b> (<i>for, since, How long…?</i>): <i>We<b>’ve known</b> each other since 2019.</i></li>
+        <li>Trải nghiệm tới giờ, không nói lúc nào (<i>ever, never, before</i>): <i>Have you ever <b>visited</b> Hue?</i></li>
+        <li>Vừa mới xảy ra / kết quả còn ở hiện tại (<i>just, already</i>): <i>Oh no! I<b>’ve lost</b> my keys.</i></li>
+        <li>Chưa xong (<i>still, yet</i> + phủ định): <i>I <b>still</b> haven’t cleaned my room. · I haven’t cleaned it <b>yet</b>.</i></li>
+        <li>Khoảng thời gian <b>chưa kết thúc</b> (<i>today, this week</i>): <i>It<b>’s rained</b> a lot this week.</i></li>
+        <li>Sau so sánh nhất: <i>It’s the funniest film I<b>’ve ever watched</b>.</i></li>
+        <li>Vị trí: <i>ever, never, already, just</i> đứng giữa <b>have</b> và V3 · <i>before, yet</i> đứng cuối câu · <i>still</i> đứng trước <b>haven’t</b>.</li>
+      </ul>
+      <h4>2. Quá khứ đơn (Past simple): thời điểm ĐÃ KẾT THÚC</h4>
+      <ul>
+        <li>Có mốc thời gian quá khứ (<i>yesterday, last year, ago, in 2020, When…?</i>): <i>I <b>lost</b> my keys yesterday.</i></li>
+        <li>So sánh: <i>She<b>’s taught</b> here for five years.</i> (vẫn đang dạy) ≠ <i>She <b>taught</b> here for five years.</i> (giờ không dạy nữa)</li>
+        <li>Hỏi <b>How long</b> (còn kéo dài) → hiện tại hoàn thành · Hỏi <b>When</b> → quá khứ đơn.</li>
+      </ul>
+      <h4>3. Hiện tại hoàn thành tiếp diễn (Present perfect continuous)</h4>
+      <p class="fml">have / has been + V-ing</p>
+      <ul>
+        <li>Nhấn mạnh <b>quá trình, bao lâu</b>: <i>I<b>’ve been cooking</b> all morning.</i> (nên bếp mới bừa bộn)</li>
+        <li>Nhấn mạnh <b>kết quả, bao nhiêu lần / cái</b> → dạng thường: <i>I<b>’ve cooked</b> three dishes.</i></li>
+        <li>⚠ Động từ trạng thái (<i>know, believe, belong…</i>) không dùng -ing: <i>I<b>’ve known</b> him for years.</i> (không nói <s>have been knowing</s>)</li>
+        <li>⚠ Không dùng hiện tại với <i>for / since</i>: <i>She<b>’s been teaching</b> here since May.</i> (không nói <s>She is teaching here since May</s>)</li>
+      </ul>`,
+    ex: [
+      /* Bài 1 (Context listening 1–2; bỏ bước đoán theo tranh) – nghe ý chính */
+      { id: 'l2', type: 'list', stack: true, track: 'u3-listening', ai: 'u3-neighbours',
+        title: 'Listening: Mike and Lucy',
+        how: 'Listen to Mike and Lucy. Choose the correct answers.',
+        items: [
+          { t: 'How do Mike and Lucy know each other? ((*A. They live next door to each other./B. They work in the same office./C. They were at school together.))', h: 'Nghe đoạn cuối: Lucy nói về việc sống ở đâu từ tháng Sáu.' },
+          { t: 'What is Lucy’s problem? ((A. Her computer isn’t working, so she can’t write her essay./*B. Mike plays the saxophone and she can’t concentrate on her work./C. Mike never helps her with her history homework.))', h: 'Lucy nói: “you can help me by not…”.' },
+        ] },
+
+      /* Bài 2 (Context listening 3) – nghe lại, điền đúng lời người nói */
+      { id: 'l3', type: 'list', track: 'u3-listening',
+        title: 'Listen again: Mike and Lucy’s exact words',
+        how: 'Listen again and complete Mike and Lucy’s exact words. Stop the recording when you need to.',
+        examples: [ 'Mike: “I [[finished]] at lunchtime today.”' ],
+        items: [
+          { t: 'Mike: “I [[have been|’ve been]] at the gym this afternoon.”', h: 'Anh ấy vừa từ phòng gym về, “this afternoon” chưa hết.' },
+          { t: 'Lucy: “I still [[haven’t finished|have not finished]] it.”', h: '“still” + phủ định: việc chưa xong tới giờ.' },
+          { t: 'Lucy: “I [[started]] it last week.”', h: '“last week” = thời điểm đã kết thúc.' },
+          { t: 'Mike: “I never [[enjoyed]] studying history at school.”', h: 'Thời đi học đã qua rồi.' },
+          { t: 'Lucy: “I [[have lived|’ve lived]] next door since June.”', h: '“since June” và cô ấy vẫn sống ở đó.' },
+          { t: 'Mike: “I [[have lived|’ve lived]] here for two years.”', h: '“for two years” và anh ấy vẫn sống ở đây.' },
+          { t: 'Mike: “[[Nobody’s ever complained|Nobody has ever complained]] before.”', h: 'Từ trước tới giờ chưa ai phàn nàn. Có “ever”.' },
+        ] },
+
+      /* Bài 3 (Grammar ex 2) – hiện tại hoàn thành hay quá khứ đơn */
+      { id: 'g2', type: 'list',
+        title: 'Present perfect or past simple?',
+        how: 'Fill in the gaps with the present perfect or past simple form of the verbs in brackets.',
+        examples: [ 'This is only the second time I [[have ever flown|’ve ever flown]] (ever fly) in an aeroplane.' ],
+        items: [
+          { t: 'The child [[slept]] (sleep) from seven till seven without waking once.', h: 'Đêm qua, đã kết thúc. Động từ bất quy tắc.' },
+          { t: 'Gabriella [[has grown|’s grown]] (grow) five centimetres since last month.', h: '“since” + vẫn tính tới bây giờ. V3 bất quy tắc.' },
+          { t: 'I [[sent]] (send) Ed three emails last week but he [[hasn’t replied|has not replied]] (not reply) to any of them yet.',
+            h: ['“last week” = đã kết thúc.', '“yet” + phủ định: tới giờ vẫn chưa.'] },
+          { t: '[[Did you learn]] (you / learn) to play chess when you were a child?', h: '“when you were a child” = thời điểm đã qua. Câu hỏi.' },
+          { t: 'I [[bought]] (buy) this bicycle five years ago and I [[have used|’ve used|’ve been using|have been using]] (use) it every day since then.',
+            h: ['“ago” → thời điểm đã qua. Bất quy tắc.', '“since then” → kéo dài tới bây giờ.'] },
+          { t: 'How long [[have you had]] (you / have) that bad {{cough}}?', h: '“How long” + vẫn còn ho. Câu hỏi.' },
+          { t: 'The train [[has just arrived|’s just arrived]] (just arrive), so hurry and you might catch it.', h: 'Vừa mới xảy ra. Nhớ vị trí của “just”.' },
+          { t: 'I [[have never seen|’ve never seen]] (never see) such a beautiful {{rainbow}} before.', h: 'Trải nghiệm tới giờ, có “before” cuối câu. Nhớ vị trí của “never”.' },
+          { t: 'I [[dreamt|dreamed]] (dream) about a beautiful {{desert island}} last night.', h: '“last night” = đã kết thúc.' },
+          { t: 'On Sunday we [[met]] (meet) outside the cinema as usual.', h: 'Một ngày cụ thể đã qua. Bất quy tắc.' },
+          { t: 'When [[did you get]] (you / get) that jacket? I [[haven’t noticed|have not noticed]] (not notice) it before.',
+            h: ['Hỏi “When” → thời điểm đã qua.', 'Tới giờ chưa để ý, có “before” cuối câu.'] },
+        ] },
+
+      /* Bài 4 (Grammar ex 3) – lỗi của thí sinh thật: chọn dạng đúng */
+      { id: 'g3', type: 'list',
+        title: 'Choose the correct verb forms',
+        how: 'These sentences were written by Cambridge First candidates. Choose the correct verb forms.',
+        items: [
+          { t: 'I think that my friend Andrew ((has worked/*has been working)) too hard recently and needs a rest.', h: 'Nhấn mạnh quá trình (nên giờ mới cần nghỉ).' },
+          { t: 'I ((have been working/*worked)) with children when I was at university.', h: '“when I was at university” = đã qua.' },
+          { t: 'How many times ((*have you eaten/have you been eating)) Japanese food?', h: '“How many times” → hỏi số lần.' },
+          { t: 'Since I left school in the summer I ((*have been doing/have done)) a holiday job.', h: 'Việc làm thêm kéo dài từ hè tới giờ, vẫn đang làm.' },
+          { t: 'Two years ago I ((*did/have done)) a course in {{coaching}} basketball.', h: '“ago” → thời điểm đã qua.' },
+          { t: 'I am so happy to receive your {{invitation}}. I ((have waited/*have been waiting)) for it for ages!', h: 'Nhấn mạnh việc chờ đợi kéo dài “for ages”.' },
+        ] },
+
+      /* Bài 5 (Grammar ex 4) – thư của Richard: tự nghĩ động từ phù hợp */
+      { id: 'g4', type: 'text',
+        title: 'Hi from Richard in Spain',
+        how: 'Fill in the gaps with suitable verbs in the present perfect or the past simple.',
+        paras: [
+          { t: '<span class="exv">I’ve been</span> here in Spain for two weeks now and I’m having a great time. When I [[arrived|landed]] at the airport I [[felt|was|got]] very lonely. But I [[have already made|’ve already made|’ve already met|have already met|’ve already found|have already found]] (already) some friends and I’m staying with a very nice family. They [[took|drove]] me to the seaside last weekend and we [[went|swam]] in the sea. I really [[enjoyed|loved|liked]] it.',
+            h: ['Tới sân bay lúc nào? Đã qua. Một động từ “đến nơi”.', 'Cảm thấy thế nào lúc đó (đã qua).', 'Có “already”: tới giờ đã có bạn. Động từ đi với “friends”.', '“last weekend” = đã qua. Gia đình đưa / chở cậu ấy đi.', 'Đã qua. Làm gì “in the sea”?', 'Đã qua. Cảm xúc về chuyến đi.'] },
+          { t: 'I [[have learnt|’ve learnt|’ve learned|have learned|’ve picked up|have picked up]] some Spanish but I [[haven’t been|have not been|haven’t gone|have not gone]] (not) to any language classes yet – they start next week.',
+            h: ['Tới giờ đã biết thêm chút tiếng Tây Ban Nha.', '“yet” + phủ định; đi tới lớp học.'] },
+          { t: 'It’s now midnight and I need to go to bed as I [[have had|’ve had]] a very busy day. I [[went]] shopping this morning and I [[played]] football this afternoon.',
+            h: ['Hôm nay (vừa hết) – kết quả: mệt, cần ngủ.', 'Bây giờ là nửa đêm → “this morning” đã kết thúc.', '“this afternoon” cũng đã kết thúc.'] },
+        ] },
+
+      /* Bài 6 (Grammar ex 5) – hội thoại ở câu lạc bộ tennis */
+      { id: 'g5', type: 'text',
+        title: 'At the sports club',
+        how: 'Read the conversation. Choose the correct verb forms.',
+        paras: [
+          { t: '<b>Anna:</b> Excuse me. <span class="exv">We’ve been waiting</span> to play tennis since 10.30. It must be our {{turn}} now.' },
+          { t: '<b>Tim:</b> I don’t think so.' },
+          { t: '<b>Anna:</b> ((We’ve stood/*We’ve been standing)) here {{patiently}} watching you and it’s time for you to stop. How long ((have you played/*have you been playing))?',
+            h: ['Nhấn mạnh việc đứng chờ kéo dài.', 'Hỏi “How long” → quá trình.'] },
+          { t: '<b>Tim:</b> Since about 9.30. ((*We’ve played/We’ve been playing)) two matches so far this morning and ((*we haven’t finished/we haven’t been finishing)) the third yet. You’ll have to wait or do something else.',
+            h: ['Có con số: “two matches” → kết quả.', '“yet” + chưa xong.'] },
+          { t: '<b>Anna:</b> But ((you’ve played/*you’ve been playing)) for more than two hours and it’s our turn now.', h: '“for more than two hours” → nhấn mạnh thời gian kéo dài.' },
+          { t: '<b>Tim:</b> I said you’ll have to wait.' },
+          { t: '<b>Anna:</b> We’re tired of waiting and we haven’t got anything to do. ((*We’ve read/We’ve been reading)) the magazines we brought with us.', h: 'Đọc xong hết rồi (nên không còn gì làm) → kết quả.' },
+          { t: '<b>Tim:</b> Why don’t you do something else? ((*Have you tried/Have you been trying)) the swimming pool?', h: 'Hỏi trải nghiệm: đã thử bao giờ chưa.' },
+          { t: '<b>Anna:</b> We don’t want to swim, we want to play tennis.' },
+          { t: '<b>Tim:</b> Well, I always play on a Saturday morning. Anyway, ((*we’ve already started/we’ve already been starting)) the third match.', h: '“start” là việc xảy ra trong chốc lát, đã xong.' },
+          { t: '<b>Anna:</b> Oh well, it looks like we’ve got no choice, but ((*we’ve booked/we’ve been booking)) for next Saturday so you’ll be unlucky then.', h: 'Đặt sân xong rồi → kết quả.' },
+        ] },
+
+      /* Bài 7 – Exam practice: Reading and Use of English Part 7 (A–D) */
+      { id: 'rue7', type: 'list', part: 'Exam practice', ai: 'u3-clothes',
+        title: 'Reading and Use of English Part 7: Me and my clothes',
+        how: 'Read the article about four people and their clothes. For questions 1–10, choose from the people (A–D). The people may be chosen more than once.',
+        tip: 'There is at least one answer for each person. If one person has no answers, check again.',
+        sents: [
+          '<strong>Paula, a clothes designer</strong><br>When you’re young you can {{get away with}} cheap clothes, though I think I had {{expensive tastes}} even then. In fact I’ve always spent a lot on clothes and I’ve always loved what they can do for you but I never {{anticipate|anticipated}} making money from them. At one point when I didn’t have a job my husband said, ‘Surely you must be able to make something’. That was the kick I needed to get me started. I’m mad about {{swimsuits}}. Because I make my own clothes, I’m always thinking about changing a {{collar}} on something or changing a {{fabric}}, but because I don’t make swimsuits they’re free from all that. I have several. People take one on holiday and think that’s enough, yet they wouldn’t dream of wearing the same trousers day after day. I don’t understand that.',
+          '<strong>Len, a businessman</strong><br>I’ve enjoyed motorbikes since I was 16. But for a long time I didn’t own one; I rode my brother’s instead. Then about two years ago I bought one. I thought: if I don’t get one now, I never will. I always walked to work every morning until I got the motorbike, but now I ride there most days. I bought a leather jacket as a solution to the problem of needing to wear a suit to work and wanting to come in by bike. It would be impossible to be changing all the time. When I was younger I rode a bike several times without a {{helmet}}. That was in parts of the United States where it wasn’t {{compulsory}}, but it’s {{madness}}. There’s enough risk on a bike without adding more.',
+          '<strong>Marion, a singer</strong><br>When I was in {{a musical}} I wore wonderful skirts made by a designer but they were incredibly heavy, and during the first performance I fell over twice on stage dancing in them. That hasn’t happened to me again because I know now that you need much lighter clothes to dance in. A little while after that, I was singing at a friend’s wedding so I asked the same designer to make a really {{stunning}} dress for me. I’ve worn it just a few times since then – to {{awards ceremonies}} – but I feel great in it. My career’s never been {{structured}}. Perhaps it should have been but I’m {{hopeless}} at pushing myself. I went to the United States when a film I was in, <i>Enchanted April</i>, was really big but I never dreamed of hiring a {{publicist}} or anything. I suppose one measure of success was when I did my first TV {{advert}} and I went into the sort of shop I’d always been scared to go into before and bought something without looking at the price. That just wasn’t like me.',
+          '<strong>Tom, chief executive of a charity</strong><br>I worked as a lawyer until I was in my forties but I’ve been director of a {{charity}} for ten years now. I’m out two or three nights a week at dinners to {{raise money}}. It goes with a job like this and it’s fun too. I wear a suit and tie to most events. They’re a kind of uniform, which is helpful because I’m not naturally a {{stylish}} dresser. I like to feel comfortable and fit in, and this way I’m not {{conscious}} of my appearance. If I was, I’d probably be {{horrendously}} shy. One of my big mistakes in my early days was to make a speech that was too serious. People said afterwards that it was very powerful but that wasn’t what I’d intended. If you’re too serious in my kind of business it {{put off|puts people off}}.',
+        ],
+        items: [
+          { t: 'Which person thinks people don’t give enough importance to one kind of clothing? ((*A/B/C/D))', h: 'Ai nói người ta đi nghỉ chỉ mang MỘT bộ đồ bơi?' },
+          { t: 'Which person learned something after an experience with some clothing? ((A/B/*C/D))', h: 'Ai bị ngã trên sân khấu và giờ đã biết cần mặc gì?' },
+          { t: 'Which person made a decision to buy something they had always wanted? ((A/*B/C/D))', h: '“if I don’t get one now, I never will”.' },
+          { t: 'Which person is happy with the social requirements of their job? ((A/B/C/*D))', h: 'Ai phải đi ăn tối nhiều buổi vì công việc và thấy vui?' },
+          { t: 'Which person admits not giving importance to {{self-promotion}}? ((A/B/*C/D))', h: 'Ai chưa bao giờ nghĩ tới việc thuê người quảng bá cho mình?' },
+          { t: 'Which person chooses clothes so as not to draw attention to themselves? ((A/B/C/*D))', h: 'Ai mặc vest như đồng phục để “fit in”?' },
+          { t: 'Which person did something {{out of character}}? ((A/B/*C/D))', h: '“That just wasn’t like me.”' },
+          { t: 'Which person never expected to go into their present {{line of business}}? ((*A/B/C/D))', h: 'Ai chưa bao giờ nghĩ sẽ kiếm tiền từ quần áo?' },
+          { t: 'Which person mentions circumstances in which it is important to keep a sense of humour? ((A/B/C/*D))', h: 'Ai từng mắc lỗi vì bài phát biểu quá nghiêm túc?' },
+          { t: 'Which person no longer does something which they now consider foolish? ((A/*B/C/D))', h: 'Ai từng đi xe không đội mũ bảo hiểm và giờ cho đó là điên rồ?' },
+        ] },
+
+      /* Bài 8 – Grammar focus task (từ bài đọc) */
+      { id: 'gft', type: 'list', side: true,
+        title: 'Grammar focus: from the article',
+        how: 'Complete these extracts from the article with the present perfect or past simple form of the verbs in the box.',
+        box: ['anticipate', 'be', 'be', 'buy', 'enjoy', 'fall', 'get', 'happen', 'own', '~spend', 'walk', 'wear', 'work'],
+        items: [
+          { t: '<span class="exv">I’ve always spent</span> (always) a lot on clothes but I never [[anticipated]] making money from them.', h: 'Chuyện trong quá khứ, giờ cô ấy đã làm nghề này.' },
+          { t: 'I [[have enjoyed|’ve enjoyed]] motorbikes since I was 16. But for a long time I [[didn’t own|did not own]] (not) one. Then about two years ago I [[bought]] one.',
+            h: ['“since I was 16” → tới bây giờ.', 'Khoảng thời gian đã qua (giờ anh ấy có xe rồi).', '“ago” → đã qua.'] },
+          { t: 'I always [[walked]] to work every morning until I [[got]] the motorbike, but now I ride there most days.', h: ['Thói quen cũ, giờ không còn.', 'Mốc đã qua.'] },
+          { t: 'During the first performance, I [[fell]] over twice on stage dancing in them. That [[hasn’t happened|has not happened]] (not) to me again.',
+            h: ['Một buổi diễn đã qua. Bất quy tắc.', 'Từ đó tới giờ chưa xảy ra lại.'] },
+          { t: 'I [[have worn|’ve worn]] it just a few times since then.', h: '“since then” → tới bây giờ. V3 bất quy tắc.' },
+          { t: 'I [[worked]] as a lawyer until I [[was]] in my forties but I [[have been|’ve been]] director of a charity for ten years now.',
+            h: ['Công việc cũ, đã kết thúc.', 'Tuổi lúc đó (đã qua).', '“for ten years now” → vẫn đang làm.'] },
+        ] },
+    ],
+  }, {
+  /* ===================== TUẦN 3 · bài 2 – Vocabulary Unit 27 ===================== */
+    kind: 'Vocabulary', icon: '🎵', code: 'Unit 27', title: 'Sound waves',
+    // chép vở: 14 từ chính + 6 từ là đáp án (hiện sau khi nộp) = 20 từ
+    newWords: ['choir', 'conductor', 'orchestra', 'rhythm', 'beat', 'tune', 'catchy', 'sing in tune',
+      'bang', 'bark', 'smash', 'sneeze', 'snore', 'splash'],
+    newWordsAfter: ['composer', 'lyrics', 'album', 'tracks (songs)', 'cover version', 'harmonies'],
+    ex: [
+      /* Bài 1 (1.1) – từ khác nhóm */
+      { id: 's11', type: 'list',
+        title: 'Odd one out',
+        how: 'Which is the odd one out in each group? Tap it.',
+        items: [
+          { t: '((choir/*composer/conductor/guitarist/orchestra))', h: 'Bốn từ là người / nhóm BIỂU DIỄN nhạc. Một từ là người VIẾT nhạc.' },
+          { t: '((beat/lyrics/rhythm/*chapter/tune))', h: 'Bốn từ nói về bài hát, một từ nói về sách.' },
+        ] },
+
+      /* Bài 2 (1.3) – nghe, điền lời của người phụ nữ (bỏ 1.2) */
+      { id: 's13', type: 'list', track: 'u27-music',
+        title: 'Listening: a musical life',
+        how: 'Listen to a woman talking about music. Complete her sentences with her exact words.',
+        examples: [ 'I’ve always been able to [[sing in tune]].' ],
+        items: [
+          { t: 'The rest of us [[have always counted it among|’ve always counted it among]] our hobbies.', h: 'Nghe câu thứ 2: “…always counted it…”. 5 từ.' },
+          { t: 'I [[got to quite a high standard|got to a high standard]] in cello and violin.', h: 'Đạt tới trình độ khá cao. Bắt đầu bằng “got to…”.' },
+          { t: 'When I was at school, I [[sang solo]] in the school choir.', h: 'Hát một mình (không cùng cả dàn). 2 từ.' },
+          { t: 'I [[sometimes make a special trip|make a special trip]] with a friend.', h: 'Thỉnh thoảng cô ấy cất công đi xem hoà nhạc. Có từ “trip”.' },
+          { t: 'I’ve [[always got something playing|got something playing]] in the car, or else I have [[my headphones on|headphones on]].',
+            h: ['Trong xe lúc nào cũng có nhạc đang phát.', 'Hoặc là đeo tai nghe.'] },
+        ] },
+
+      /* Bài 3 (2.1) – loại nhạc ↔ bài review */
+      { id: 's21', type: 'list', ai: 'u27-band',
+        title: 'Music reviews',
+        how: 'Read the music reviews (A–D). Which review is about each type of music?',
+        sents: [
+          'Having produced an <strong>album</strong> of African rumba tunes, the group have turned to Cuba for {{inspiration}}. But instead of using the original <strong>lyrics</strong>, they’ve added their own. The rhythm and lead guitars and the variety of {{arrangements}} effectively maintain interest. A brilliant addition to their {{repertoire}}.',
+          'This album is built around the work of {{legendary}} <strong>composers</strong> Andersson and Ulvaeus, whose songs defined much of 20th century music. Yet their <strong>fans</strong> may be surprised by these arrangements. <strong>Old favourites</strong> with catchy tunes from the 1970s and 1980s are effortlessly transformed into the band’s own <strong>distinctive style</strong> with some very pleasing <strong>harmonies</strong>. Buy this one for your collection!',
+          'This is much better than their first album, and nothing here is a <strong>cover version</strong>. Some of the <strong>tracks</strong> feature heavy metal guitar solos, and the drums are alive with rhythm. A marvellous album that gets better with every listening.',
+          'This is an album of Argentinian {{chamber songs}}, written in the early 1900s, and {{exquisitely}} accompanied by violins. There’s everything here, from a beautiful <strong>duet</strong> to a passionate tango. It’s all superbly recorded and packaged with an imagination and care that do the designers credit. Fantastic.',
+        ],
+        items: [
+          { t: 'rock ((A/B/*C/D))', h: 'Review nào nói về guitar heavy metal và trống?' },
+          { t: 'pop ((A/*B/C/D))', h: 'Review nào nói về các bài hit những năm 1970–1980?' },
+          { t: 'classical ((A/B/C/*D))', h: 'Review nào nói về đàn violin và nhạc thính phòng?' },
+          { t: 'world music ((*A/B/C/D))', h: 'Review nào nói về nhạc châu Phi và Cuba?' },
+        ] },
+
+      /* Bài 4 (2.2) – từ in đậm ↔ định nghĩa (kéo thả) */
+      { id: 's22', type: 'list', drag: true,
+        only: ['harmonies', 'album', 'composers', 'tracks', 'cover version', 'distinctive style', 'fans', 'old favourites', 'lyrics'],
+        title: 'Music words',
+        how: 'Look at the words in bold in the reviews. Which word matches each definition?',
+        box: ['~duet', 'album', 'composers', 'cover version', 'distinctive style', 'fans', 'harmonies', 'lyrics', 'old favourites', 'tracks'],
+        examples: [ 'a song sung by two people → [[duet]]' ],
+        items: [
+          { t: 'a combination of voices singing together in tune → [[harmonies]]', h: 'Nhiều giọng hát hoà vào nhau (review B).' },
+          { t: 'a collection of recordings → [[album]]', h: 'Từ xuất hiện ngay câu đầu review A.' },
+          { t: 'people who write music → [[composers]]', h: 'Andersson và Ulvaeus là những người này (review B).' },
+          { t: 'individual recorded songs → [[tracks]]', h: 'Từng bài trong album (review C).' },
+          { t: 'a re-recording of another musician’s song → [[cover version]]', h: 'Hát lại bài của người khác (review C).' },
+          { t: 'the special way someone does something → [[distinctive style]]', h: 'Cách làm riêng, rất đặc trưng (review B).' },
+          { t: 'people who are really keen on a particular singer or group → [[fans]]', h: 'Người hâm mộ (review B).' },
+          { t: 'familiar songs that everyone likes → [[old favourites]]', h: 'Những bài cũ ai cũng thích (review B).' },
+          { t: 'the words written for a song → [[lyrics]]', h: 'Lời của bài hát (review A).' },
+        ] },
+
+      /* Bài 5 (3.1) – nghe 4 người nói về 4 loại nhạc */
+      { id: 's31', type: 'list', track: 'u27-styles',
+        title: 'Listening: four kinds of music',
+        how: 'Listen to four people describing different kinds of music. Which type is each person describing?',
+        items: [
+          { t: 'Speaker 1 ((jazz/folk/*rock ’n’ roll/country and western))', h: 'Elvis Presley, nhảy, những năm 1950.' },
+          { t: 'Speaker 2 ((*jazz/folk/rock ’n’ roll/country and western))', h: 'Saxophone, New Orleans.' },
+          { t: 'Speaker 3 ((jazz/folk/rock ’n’ roll/*country and western))', h: 'Texas, Johnny Cash, bài hát kể chuyện.' },
+          { t: 'Speaker 4 ((jazz/*folk/rock ’n’ roll/country and western))', h: 'Bài hát truyền thống của các vùng, khán giả hát theo.' },
+        ] },
+
+      /* Bài 6 (4.1) – nghe âm thanh (kéo thả) */
+      { id: 's41', type: 'list', drag: true, track: 'u27-sounds',
+        only: ['bang', 'smash', 'sneeze', 'snore', 'splash', 'tap', 'whistle'],
+        title: 'What’s that sound?',
+        how: 'Listen to eight sounds. Which word is each sound?',
+        box: ['bang', '~bark', 'smash', 'sneeze', 'snore', 'splash', 'tap', 'whistle'],
+        examples: [ 'Sound 1 → [[bark]]' ],
+        items: [
+          { t: 'Sound 2 → [[whistle]]', h: 'Tiếng huýt sáo.' },
+          { t: 'Sound 3 → [[tap]]', h: 'Tiếng gõ nhẹ, nhiều lần.' },
+          { t: 'Sound 4 → [[sneeze]]', h: '“Achoo!”' },
+          { t: 'Sound 5 → [[snore]]', h: 'Tiếng của người đang ngủ say.' },
+          { t: 'Sound 6 → [[bang]]', h: 'Một tiếng nổ / đập rất to.' },
+          { t: 'Sound 7 → [[splash]]', h: 'Tiếng nước.' },
+          { t: 'Sound 8 → [[smash]]', h: 'Tiếng đồ vỡ.' },
+        ] },
+
+      /* Bài 7 (4.2) – ghép nửa câu 1–8 với A–H (kéo thả) */
+      { id: 's42', type: 'list', drag: true,
+        title: 'Sounds in sentences',
+        how: 'Make sentences: match the beginnings with the endings (A–H).',
+        sents: [
+          'it whistled through the {{cracks}} in the old front door.',
+          'that I started to sneeze almost as soon as I arrived.',
+          'with a loud bang that made everybody jump.',
+          'and barked out instructions to the students.',
+          'and I heard my dad tapping his foot to the beat.',
+          'because my brother snored so much.',
+          'there was an impressive splash.',
+          'and it made a terrible noise as it smashed.',
+        ],
+        examples: [ 'It was really difficult to sleep → [[F]]' ],
+        items: [
+          { t: 'There was so much dust in the house → [[B]]', h: 'Bụi nhiều thì người ta hay làm gì?' },
+          { t: 'As Peter fell head first into the {{pond}} → [[G]]', h: 'Rơi xuống nước thì có tiếng gì?' },
+          { t: 'I knocked over the enormous {{vase}} → [[H]]', h: 'Bình hoa rơi xuống thì sao?' },
+          { t: 'The sports instructor was very strict → [[D]]', h: 'Người nghiêm khắc ra lệnh như thế nào?' },
+          { t: 'When the wind blew → [[A]]', h: 'Gió thổi qua khe cửa.' },
+          { t: 'The tune was very {{catchy}} → [[E]]', h: 'Nhạc bắt tai thì người nghe gõ chân theo.' },
+          { t: 'The door {{slammed}} shut → [[C]]', h: 'Cửa đóng sầm thì phát ra tiếng gì?' },
+        ] },
+
+      /* Bài 8 – Exam practice: Reading and Use of English Part 2 (không lấy Writing) */
+      { id: 'rue2', type: 'text', part: 'Exam practice',
+        title: 'Reading and Use of English Part 2: Music and its effect on children',
+        how: 'Read the text and think of the word which best fits each gap. Use only ONE word in each gap. There is an example at the beginning (0).',
+        tip: 'Read the whole text first. Then look at the words just before and after each gap.',
+        paras: [
+          { t: 'For all children, music provides an obvious opportunity for both self-expression <span class="exv">and</span> creativity. But researchers have now also shown that a strong musical education provides so [[much]] more. For example, music develops {{self-discipline}}: the child who {{devote|devotes}} time to practising [[each|every]] day is known to develop similar habits [[in]] relation to other subjects as well. Organisational skills increase and the child learns [[what]] is needed to be ‘good’ at something. In addition, band or choir members learn the importance of being a {{reliable}} member of a group and becoming a true team player, and [[not]] necessarily always ‘the star’.',
+            h: ['“so … more” = nhiều hơn rất nhiều (không đếm được).', 'Ngày nào cũng tập: “… day”.', 'Cụm cố định: “… relation to” = liên quan tới.', 'Đứa trẻ học được ĐIỀU cần có để giỏi = “the thing that”.', 'Không nhất thiết lúc nào cũng là ngôi sao: từ phủ định.'] },
+          { t: 'Scientists have also discovered that learning to read music or play a musical instrument develops higher thinking skills. Any child [[who|that]] is skilled at music also {{excel|excels}} in problem-solving, evaluation and analysis. The part of the brain used to read music is the same [[as]] the area used in mathematical thinking. This explains [[why]] so many {{capable}} musicians are also good at maths.',
+            h: ['Đại từ quan hệ chỉ người.', '“the same … ” = giống như.', 'Giải thích LÝ DO.'] },
         ] },
     ],
   }],

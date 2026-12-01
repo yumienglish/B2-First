@@ -63,3 +63,22 @@ Six small weather scenes in a 3×2 grid: a stormy sea with huge waves crashing a
 ```
 A traveller and a local guide standing next to a small van in the wild landscape of Patagonia: dramatic jagged mountain peaks, blue glaciers, wide grassy plains and a turquoise lake. A puma is half-hidden behind a large boulder, watching them. Birds of prey fly in a brilliant blue sky. Feeling of adventure and excitement.
 ```
+
+---
+
+## Tuần 3 – Grammar: Present perfect and past simple · Vocabulary: Sound waves
+
+### 9. `u3-neighbours.png` – Grammar Exercise 1 (nghe: Mike và Lucy)
+```
+Two young neighbours in their twenties meeting in an apartment building lift: a young woman holding a heavy bag of books and a laptop looks tired and annoyed, a cheerful young man in gym clothes holds the lift door open. Behind him, through an open apartment door, a saxophone stands on a stand. Evening, warm indoor light.
+```
+
+### 10. `u3-clothes.png` – Grammar Exercise 7 (Reading Part 7: Me and my clothes)
+```
+Four adults side by side, each with their favourite clothes: a fashion designer woman holding colourful swimsuits and fabric samples; a businessman in a leather jacket next to his motorbike holding a helmet; a singer in a stunning long evening dress on a small stage; a calm older man in a dark suit and tie at a charity dinner table. Friendly, stylish mood.
+```
+
+### 11. `u27-band.png` – Vocabulary Exercise 3 (Music reviews)
+```
+A collage of four music scenes in four soft-coloured panels: a rock band with electric guitars and drums on a stage; a pop band singing in harmony with microphones and colourful lights; a small classical group with violins and a singer in an elegant room; a world-music group playing guitars and drums with African and Cuban colourful patterns. Musical notes floating between the panels.
+```
