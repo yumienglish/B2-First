@@ -1151,10 +1151,21 @@ const secsBetween = (a, b) => a && b ? Math.max(0, Math.round((new Date(b) - new
 const makeSid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 const base = () => ({ app: 'btvn', unit: SQ_ID ? 'B2 Side quest' : 'B2 ' + LESSON.kind, title: (SQ_ID ? `B2 First Side quest: ${LESSON.title}` : `B2 First ${LESSON.kind} ${LESSON.code} ${LESSON.title} – Week ${WEEK_NO}`) + redoTitle(), name: S.name, cls: S.cls, sid: S.sid || '', redo: S.redo || 0 });
 // withRec: mail lần 1 có thêm các dòng ghi âm (cô chấm, file đính kèm); mail lần 2 chỉ so sánh câu chấm điểm
+// Đề của 1 Exercise (gắn vào câu ĐẦU của mỗi bài, trường ctx) → game ôn đầu giờ trong mail tổng kết hiện được
+// tên bài + instruction + khung từ + lựa chọn A–E + audio + hình, không thì học sinh không biết câu đang hỏi gì.
+const absUrl = p => new URL(p, location.href).href;
+function exCtx(e){
+  const c = { t: `Exercise ${exNo(e)} · ${plain(e.title)}`, how: plain(e.how || '') };
+  if (e.box && e.type !== 'label') c.box = e.box.filter(w => !w.startsWith('~')).map(plain);
+  if (e.sents) c.opts = e.sents.map((s, j) => 'ABCDEFGH'[j] + '  ' + plain(s));
+  if (e.track) c.au = absUrl(`audio/${e.track}.mp3`);
+  if (e.img) c.img = absUrl(`img/${e.img}`);
+  return c;
+}
 function itemsOf(R, withRec){
   const out = [];
   LESSON.ex.forEach(e => {
-    QS.filter(q => q.e === e).forEach(q => out.push({ sec: String(exNo(e)), n: q.label, q: qText(q), ans: R.items[q.k].ans, correct: correctText(q), ok: R.items[q.k].ok }));
+    QS.filter(q => q.e === e).forEach((q, j) => out.push(Object.assign({ sec: String(exNo(e)), n: q.label, q: qText(q), ans: R.items[q.k].ans, correct: correctText(q), ok: R.items[q.k].ok }, j ? {} : { ctx: exCtx(e) })));
     if (withRec) RECS.filter(sl => sl.e === e).forEach(sl => {
       const m = S.rec[sl.qk];
       out.push({ sec: String(exNo(e)), n: sl.kind === 'ra' ? '🎙' : 'Q' + (sl.j + 1),
