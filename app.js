@@ -582,7 +582,7 @@ document.addEventListener('pointermove', ev => {
     if (Math.hypot(ev.clientX - DRAG.x, ev.clientY - DRAG.y) < 8) return;
     DRAG.on = true; hidePop();
     const g = DRAG.ghost = document.createElement('div');
-    g.className = 'ghost'; g.textContent = DRAG.chip.classList.contains('schip') ? DRAG.chip.dataset.w + ' · ' + plain(DRAG.chip.textContent.replace(/^⠿\s*[A-H]/, '')).slice(0, 40) + '…' : DRAG.chip.dataset.w;
+    g.className = 'dghost'; g.textContent = DRAG.chip.classList.contains('schip') ? DRAG.chip.dataset.w + ' · ' + plain(DRAG.chip.textContent.replace(/^⠿\s*[A-H]/, '')).slice(0, 40) + '…' : DRAG.chip.dataset.w;
     document.body.appendChild(g); document.body.classList.add('dragging');
     requestAnimationFrame(dragTick);
   }
