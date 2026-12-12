@@ -1228,6 +1228,7 @@ const LESSONS = {
   }, {
   /* ===================== TUẦN 4 · bài 2 – Vocabulary Unit 28 ===================== */
     kind: 'Vocabulary', icon: '🎢', code: 'Unit 28', title: 'Highs and lows',
+    quest: true, // 12/12 cô: làm từng câu như Grammar
     // chép vở: 10 từ chính + từ là đáp án / có trong bài (hiện sau khi nộp)
     newWords: ['ashamed', 'confident', 'disappointed', 'embarrassed', 'guilty', 'jealous', 'proud', 'upset', 'relieved', 'annoyed'],
     newWordsAfter: ['fed up', 'glad', 'scared', 'anxious', 'astonished', 'furious', 'miserable', 'terrified', 'concerned'],
