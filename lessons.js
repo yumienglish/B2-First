@@ -1133,7 +1133,9 @@ const LESSONS = {
   4: [{
     kind: 'Grammar', icon: '📘', code: 'Unit 4', title: 'Past perfect',
     copy: false,
-    newWords: ['ceiling', 'tease', 'odd socks', 'faint', 'held up', 'carpentry', 'cupboard', 'thief', 'booking', 'exhausted',
+    // 12/12 cô: chế độ chơi từng câu giống lớp MS Foundation (bài nghe nguyên bộ = 1 màn), đề bài ngắn kiểu MS
+    quest: true,
+    newWords: ['ceiling', 'faint', 'held up', 'carpentry', 'cupboard', 'thief',
       'suburban', 'detached', 'driveway', 'hedge', 'deserted', 'sceptical', 'genuine', 'ajar', 'scattered'],
     // Ô Grammar đặt SAU 2 bài nghe mở đầu. Ví dụ KHÔNG trùng câu / động từ trong bài tập.
     grammarAfter: 2,
@@ -1155,71 +1157,32 @@ const LESSONS = {
         <li>⚠ Động từ trạng thái (<i>know, believe, want, own…</i>) không dùng -ing: <i>I<b>’d known</b> him for years.</i> (không nói <s>had been knowing</s>)</li>
       </ul>`,
     ex: [
-      /* Bài 1 (Context listening 1–2; bỏ bước đoán theo tranh) – nghe ý chính */
+      /* Bài 1 (Context listening 1–2; bỏ bước đoán theo tranh) – nghe ý chính, nguyên bộ 1 màn */
       { id: 'l2', type: 'list', stack: true, track: 'u4-listening',
-        title: 'Listening: Richard and his mother',
-        how: 'Listen to Richard talking to his mother. Choose the correct answers.',
+        title: 'Listen to Richard and his mother. Choose the correct answers.',
+        how: '👉 Tap ▶ and listen to the whole conversation. Then answer all 3 questions.',
         items: [
           { t: 'How has Richard spent the weekend? ((A. He has been out with his friends./*B. He has been painting his room./C. He has been doing his homework all weekend.))', h: 'Nghe câu trả lời đầu tiên của Richard: “I’ve been…”.' },
           { t: 'How does his mother feel? Why? ((A. Happy, because the room looks great./B. Tired, because she has done all the shopping./*C. Angry, because there is paint on the carpet.))', h: 'Mẹ nói: “But look at the…!”.' },
           { t: 'What else has Richard done? ((A. He has bought his mother some posters./B. He has cooked dinner for his mother./*C. He has painted his mother’s room too.))', h: 'Nghe đoạn cuối: “It was supposed to be a surprise…”.' },
         ] },
 
-      /* Bài 2 (Context listening 3) – nghe lại, điền đúng lời người nói */
-      { id: 'l3', type: 'list', track: 'u4-listening',
-        title: 'Listen again: their exact words',
-        how: 'Listen again and complete their exact words. Stop the recording when you need to.',
-        examples: [ 'Richard: “I [[’d done]] the {{ceiling}}, …”' ],
+      /* Bài 2 (Context listening 3) – 12/12 cô: dictation TỪNG CÂU, mỗi câu 1 file audio (u4-d1…5 cắt từ u4-listening) */
+      { id: 'l3', type: 'list',
+        title: 'Dictation: listen and type the missing words.',
+        how: '👉 Tap ▶ to hear the sentence. Listen as many times as you like. Use short forms: <b>’d</b> = had.',
         items: [
-          { t: 'Richard: “… and I [[’d painted|had painted]] one wall, …”', h: 'Sơn xong 1 bức tường TRƯỚC khi hết sơn. 2 từ.' },
-          { t: 'Richard: “… when I [[ran out of]] paint.”', h: 'Hết (sơn) – cụm 3 từ. Việc này xảy ra SAU.' },
-          { t: 'Richard: “And yesterday afternoon I [[was]] bored.”', h: 'Mốc chính của câu chuyện. 1 từ.' },
-          { t: 'Richard: “I [[’d been|had been]] to town for a few hours – you know, round the centre.”', h: 'Đi phố TRƯỚC lúc thấy chán. 2 từ.' },
-          { t: 'Richard: “I [[’d done|had done]] the shopping – everything on your list –”', h: 'Cũng xảy ra trước lúc thấy chán.' },
-          { t: 'Richard: “… and I [[’d finished|had finished]] all my homework.”', h: 'Làm xong bài TRƯỚC đó.' },
-          { t: 'Mother: “I [[’d been driving|had been driving]] for only an hour …”', h: 'Đang lái xe được một lúc (quá trình) thì có chuyện. 3 từ.' },
-          { t: 'Mother: “… when the car [[broke down]].”', h: 'Xe hỏng giữa đường – cụm động từ 2 từ.' },
+          { snd: 'u4-d1', t: 'Richard: “I’d done the {{ceiling}}, and I [[’d painted|had painted]] one wall when I [[ran out of]] paint.”', h: ['Sơn xong 1 bức tường TRƯỚC khi hết sơn. 2 từ (’d + V3).', 'Hết (sơn) – cụm 3 từ.'] },
+          { snd: 'u4-d2', t: 'Richard: “And yesterday afternoon I [[was]] bored.”', h: 'Mốc chính của câu chuyện. 1 từ.' },
+          { snd: 'u4-d3', t: 'Richard: “I [[’d been|had been]] to town for a few hours – you know, round the centre.”', h: 'Đi phố TRƯỚC lúc thấy chán. 2 từ.' },
+          { snd: 'u4-d4', t: 'Richard: “I [[’d done|had done]] the shopping – everything on your list – and I [[’d finished|had finished]] all my homework.”', h: ['Đi chợ xong TRƯỚC lúc thấy chán. 2 từ.', 'Làm xong bài TRƯỚC đó. 2 từ.'] },
+          { snd: 'u4-d5', t: 'Mother: “I [[’d been driving|had been driving]] for only an hour when the car [[broke down]].”', h: ['Đang lái xe được một lúc (quá trình) thì có chuyện. 3 từ.', 'Xe hỏng giữa đường – cụm động từ 2 từ.'] },
         ] },
 
-      /* Bài 3 (Grammar ex 2) – quá khứ hoàn thành tiếp diễn (bỏ ex 1: dạng đơn đã luyện nhiều ở ex 5, 6) */
-      { id: 'g2', type: 'list',
-        title: 'Past perfect continuous',
-        how: 'Complete the sentences with the past perfect continuous form of the verbs in brackets.',
-        examples: [ 'I [[’d been hoping]] (hope) no one would notice I wasn’t at the meeting.' ],
-        items: [
-          { t: 'What [[had you been eating]] (you / eat) that made you so ill?', h: 'Câu hỏi: had + chủ ngữ + been + V-ing.' },
-          { t: 'The students [[hadn’t been expecting|had not been expecting]] (not expect) a test that day.', h: 'Phủ định: hadn’t been + V-ing.' },
-          { t: 'We couldn’t understand where the cat [[had been living|’d been living]] (live) for the past twelve months.', h: 'Kéo dài suốt 12 tháng tính tới lúc đó.' },
-          { t: 'Alexi gave the wrong answer because he [[hadn’t been paying|had not been paying]] (not pay) attention.', h: 'Phủ định. Cả lúc trước đó cậu ấy không tập trung.' },
-          { t: 'Where [[had Anya’s family been living]] (Anya’s family / live) before they moved to this street?', h: 'Câu hỏi: Where + had + chủ ngữ + been + V-ing?' },
-          { t: 'Nobody [[had been watching]] (watch) the television for some time so I turned it off.', h: '“for some time” → quá trình trước lúc tắt TV.' },
-          { t: 'Why was Jeff in such a bad mood? [[Had the other boys been teasing]] (the other boys / {{tease}}) him again?', h: 'Câu hỏi Yes/No: Had + chủ ngữ + been + V-ing?' },
-          { t: 'We were so disappointed when the hotel closed. We [[’d been going|had been going]] (go) there for holidays since I was a small child.', h: '“since I was a small child” → kéo dài tới lúc khách sạn đóng cửa.' },
-          { t: 'It wasn’t until I got home that I noticed that I [[’d been wearing|had been wearing]] (wear) {{odd socks}} all day.', h: '“all day” → cả ngày, tới lúc về nhà.' },
-        ] },
-
-      /* Bài 4 (Grammar ex 4) – đổi sang tiếp diễn được không? */
-      { id: 'g4', type: 'list',
-        title: 'Simple or continuous?',
-        how: 'Each sentence has a verb in the past perfect simple. Can you change it to the past perfect continuous? Choose Yes or No.',
-        examples: [ 'I’d worked for the company for three months before I realised my neighbour also worked there. ((*Yes/No))' ],
-        items: [
-          { t: 'As soon as George had finished the race, he drank three glasses of water. ((Yes/*No))', h: 'Về đích là việc xảy ra trong chốc lát, không kéo dài.' },
-          { t: 'Everything was white because it had snowed heavily during the night. ((*Yes/No))', h: 'Tuyết rơi suốt đêm → một quá trình.' },
-          { t: 'My parents were delighted when I {{qualified}} because they had always wanted me to be a doctor. ((Yes/*No))', h: '“want” là động từ trạng thái.' },
-          { t: 'She was {{exhausted}} when she got out of the pool because she’d swum three kilometres. ((Yes/*No))', h: 'Có con số “three kilometres” → nói kết quả.' },
-          { t: 'We’d only just sat down at our table when the waitress came to take our order. ((Yes/*No))', h: 'Ngồi xuống chỉ trong chốc lát, lại có “just”.' },
-          { t: 'I could tell immediately from their faces that they had argued about something. ((*Yes/No))', h: 'Cãi nhau một lúc, mặt vẫn còn căng → quá trình.' },
-          { t: 'Our dinner wasn’t cooked because I’d forgotten to switch the oven on. ((Yes/*No))', h: 'Quên là chuyện xảy ra một lần, không kéo dài.' },
-          { t: 'The tourist guide hadn’t spoken loudly enough for all the group to hear what he was saying. ((*Yes/No))', h: 'Suốt buổi ông ấy nói nhỏ → quá trình.' },
-          { t: 'When I got to the café, my friends had already left, so I had to run to catch up with them. ((Yes/*No))', h: 'Rời đi xảy ra trong chốc lát, lại có “already”.' },
-        ] },
-
-      /* Bài 5 (Grammar ex 5) – quá khứ đơn / hoàn thành / hoàn thành tiếp diễn */
-      { id: 'g5', type: 'list',
-        title: 'Three past tenses',
-        how: 'Fill in the gaps with the past simple, past perfect or past perfect continuous form of the verbs in brackets.',
-        examples: [ 'I [[’d never ridden]] (never ride) a bike until I [[went]] (go) to live in Amsterdam.' ],
+      /* Bài 3 (Grammar ex 5) – 12/12 cô: mỗi câu 1 hình minh hoạ (img/ai/u4-past-1…9, ChatGPT); bỏ ex 1–4, 6, Grammar focus */
+      { id: 'g5', type: 'list', pics: [1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => 'u4-past-' + i), picWide: true,
+        title: 'Put the verbs into the <b>past simple</b>, <b>past perfect</b> or <b>past perfect continuous</b>.',
+        how: '👉 Look at the picture. Example: I <b>’d never ridden</b> (never ride) a bike until I <b>went</b> (go) to live in Amsterdam.',
         items: [
           { t: 'When Martin [[came]] (come) into the room, his mother nearly [[fainted]] (faint) because she [[hadn’t seen|had not seen]] (not see) him for nearly 20 years.',
             h: ['Việc chính trong câu chuyện.', 'Phản ứng ngay lúc đó.', 'Kéo dài 20 năm TRƯỚC lúc đó. “see” ở đây không dùng -ing.'] },
@@ -1241,25 +1204,10 @@ const LESSONS = {
             h: ['Hỏi trải nghiệm TRƯỚC một mốc quá khứ. Nhớ vị trí của “ever”.', 'Mốc quá khứ. Bất quy tắc.'] },
         ] },
 
-      /* Bài 6 (Grammar ex 6) – câu chuyện ban nhạc (khung động từ cột bên) */
-      { id: 'g6', type: 'text', side: true,
-        title: 'The band played on …',
-        how: 'Fill in the gaps with the past simple, past perfect or past perfect continuous form of the verbs in the box.',
-        box: ['~agree', 'answer', 'arrange', 'arrive', 'bang', 'come', 'forget', 'have', 'hear', 'move', 'phone', 'play'],
-        paras: [
-          { t: 'I had a rather embarrassing experience last year. At that time I played in a band with some friends of mine and, rather nervously, we <span class="exv">’d agreed</span> to provide the music at a friend’s wedding. We [[’d been playing|had been playing]] together for about three months and it was the first {{booking}} we [[’d ever had|had ever had]] (ever) so we’d been practising really hard. The wedding was on a Saturday.',
-            h: ['Chơi cùng nhau được 3 tháng tính tới lúc đó → quá trình.', 'Lần đầu tiên từ trước tới lúc đó, có “ever”.'] },
-          { t: 'The day before the wedding I had moved to a new flat so I [[’d been moving|had been moving]] furniture all day and gone to bed {{exhausted}}. At nine o’clock on the Saturday morning the rest of the band met, as we [[’d arranged|had arranged]], to practise. They kept phoning me but I [[didn’t answer|did not answer]] (not). So in the end one of them [[came]] round and [[banged]] on my door for fifteen minutes until I woke up.',
-            h: ['Chuyển đồ cả ngày → quá trình (rồi mới đi ngủ).', 'Đã hẹn từ TRƯỚC.', 'Chuyện chính. Phủ định.', 'Chuyện chính (come round = ghé qua). Bất quy tắc.', 'Chuyện chính: đập cửa.'] },
-          { t: 'He told me that they [[’d been phoning|had been phoning]] me all morning. I [[hadn’t heard|had not heard]] (not) anything and I nearly missed the wedding. Then, when I finally [[arrived]] at the wedding, I realised that I [[’d forgotten|had forgotten]] my guitar.',
-            h: ['Gọi suốt buổi sáng → quá trình.', 'Trước lúc đó chưa nghe thấy gì. Phủ định.', 'Chuyện chính.', 'Quên ở nhà từ TRƯỚC.'] },
-        ] },
-
-      /* Bài 7 – Exam practice: Reading and Use of English Part 5 */
-      { id: 'rue5', type: 'list', stack: true, part: 'Exam practice',
-        title: 'Reading and Use of English Part 5: Falicon Park',
-        how: 'Read the extract from a novel. For questions 1–6, choose the answer (A, B, C or D) which you think fits best according to the text.',
-        tip: 'Các câu hỏi theo thứ tự bài đọc, nhưng 1 đoạn có thể có hơn 1 câu hỏi.',
+      /* Bài 4 – Exam practice: Reading and Use of English Part 5. 12/12 cô: bài đọc + câu hỏi song song (split), mỗi bên tự cuộn */
+      { id: 'rue5', type: 'list', stack: true, split: true, part: 'Exam practice',
+        title: 'Reading Part 5: read the story. Choose A, B, C or D.',
+        how: '👉 The questions follow the order of the story. Scroll the story to find the answer.',
         passage: [
           '<b>¶1</b> Falicon Park was a typical English {{suburban}} road, some fifty years old. The individuality of the properties had increased over the years as {{successive}} owners had remodelled and added to their homes. Garages had been converted into kitchen extensions and lawns had become parking spaces while adventurous gardeners had experimented with rocks and olive trees or palm trees. About halfway along the southern side of the road was number 18. It was a {{detached}} house, double-fronted. The paintwork was in good order although it was not fresh. The concrete {{driveway}} was scarred with cracks and oil stains, and the space for parking had been extended with gravel. A yew {{hedge}} straggled across in front of the gravelled area. The curtains were firmly closed and the windows too. The place had an unloved air, unlike the majority of its neighbours.',
           '<b>¶2</b> It was a quiet morning. About eleven o’clock, a car drew up outside number 18. It was a grey saloon, not very new, not very clean. There were two men in it. They had an air of determination about them, with a hint of aggression. They could have been {{debt-collectors}}. The driver got out and walked to the front door. He rang the bell. It echoed and re-echoed inside the house. No one opened the door. The air was still and the house seemed {{deserted}}. The man took out his phone and called a number. He listened, then turned away from the house, went back to the car and drove away.',
@@ -1276,31 +1224,18 @@ const LESSONS = {
           { t: 'In ¶5, what does ‘it’ in “left them to it” refer to? ((A. the tall man’s card/B. the driveway of number 18/C. the house next door/*D. the work they had to do))', h: 'Bà ấy vào nhà, để mặc họ làm…' },
           { t: 'In ¶6, the word ‘scrambled’ is used to emphasise the fact that the men were ((A. trying not to make a noise./*B. in a great hurry./C. out of condition./D. being chased by somebody.))', h: 'Họ chạy ra, leo lên xe trong khi xe đã phóng đi.' },
         ] },
-
-      /* Bài 8 – Grammar focus task (từ bài đọc) */
-      { id: 'gft', type: 'list', side: true,
-        title: 'Grammar focus: from the story',
-        how: 'Complete these extracts from the story with the past simple, past perfect or past perfect continuous form of the verbs in the box. Try without looking back at the text.',
-        box: ['be', 'become', 'decide', 'experiment', 'find', 'force', '~increase', 'play', 'receive', 'remodel'],
-        items: [
-          { t: 'The individuality of the properties <span class="exv">had increased</span> over the years as successive owners [[had remodelled|had remodeled]] their homes.', h: 'Việc sửa nhà xảy ra từ trước, qua nhiều năm.' },
-          { t: 'Lawns [[had become]] parking spaces while adventurous gardeners [[had experimented]] with rocks and olive trees or palm trees.', h: ['Đã thay đổi từ trước lúc câu chuyện bắt đầu.', 'Cũng xảy ra từ trước.'] },
-          { t: 'The children who [[had been playing]] a fairly unenthusiastic game of football therefore [[decided]] to take themselves off.', h: ['Chơi được một lúc rồi (quá trình) trước khi trời đổi gió.', 'Việc chính của câu chuyện.'] },
-          { t: 'The woman at number 20 [[was]] no doubt mindful of a crime prevention circular she [[had received|’d received]] very recently.', h: ['Trạng thái lúc đó.', 'Nhận tờ thông báo TRƯỚC đó.'] },
-          { t: 'Someone [[had forced]] the door on a locked cupboard in the study and the police [[found]] the contents scattered on the floor.', h: ['Phá cửa TRƯỚC khi cảnh sát tới.', 'Việc chính. Bất quy tắc.'] },
-        ] },
     ],
   }, {
   /* ===================== TUẦN 4 · bài 2 – Vocabulary Unit 28 ===================== */
     kind: 'Vocabulary', icon: '🎢', code: 'Unit 28', title: 'Highs and lows',
-    // chép vở: 10 từ chính + 10 từ là đáp án bài 2.1–2.2 (hiện sau khi nộp) = 20 từ
+    // chép vở: 10 từ chính + từ là đáp án / có trong bài (hiện sau khi nộp)
     newWords: ['ashamed', 'confident', 'disappointed', 'embarrassed', 'guilty', 'jealous', 'proud', 'upset', 'relieved', 'annoyed'],
-    newWordsAfter: ['fed up', 'glad', 'scared', 'anxious', 'astonished', 'furious', 'miserable', 'terrified', 'delighted', 'concerned'],
+    newWordsAfter: ['fed up', 'glad', 'scared', 'anxious', 'astonished', 'furious', 'miserable', 'terrified', 'concerned'],
     ex: [
       /* Bài 1 (1.1) – nghe Nick kể, ý chính */
       { id: 'f11', type: 'list', stack: true, track: 'u28-nick',
-        title: 'Listening: Nick’s big match',
-        how: 'Listen to Nick talking about something that happened recently. Choose the correct answers.',
+        title: 'Listen to Nick. Choose the correct answers.',
+        how: '👉 Tap ▶ and listen to Nick’s whole story. Then answer all 3 questions.',
         items: [
           { t: 'Who came to watch Nick’s team play? Why? ((A. His parents, because it was an important match./*B. A {{sports coach|coach}} from the national team, to choose three players./C. A journalist, to write about the best young players.))', h: 'Nghe: “we were told that … was coming from the national team”.' },
           { t: 'What happened after the match? ((A. Nick had an argument with his brother./B. Nick was told he wasn’t good enough./*C. Nick tripped and broke his leg.))', h: '“I didn’t look where I was going…”.' },
@@ -1309,9 +1244,8 @@ const LESSONS = {
 
       /* Bài 2 (1.2) – tích cực hay tiêu cực */
       { id: 'f12', type: 'list',
-        title: 'Positive or negative?',
-        how: 'Is each feeling positive (P) or negative (N)? Tap P or N.',
-        examples: [ 'excited ((*P/N))' ],
+        title: 'Is each feeling <b>positive (P)</b> or <b>negative (N)</b>?',
+        how: '👉 Choose P or N for each word. Example: excited → <b>P</b>',
         items: [
           { t: 'ashamed ((P/*N))', h: 'Cảm giác khi mình làm điều gì sai.' },
           { t: 'confident ((*P/N))', h: 'Tin vào khả năng của mình.' },
@@ -1324,63 +1258,31 @@ const LESSONS = {
           { t: 'upset ((P/*N))', h: 'Khi có chuyện buồn xảy ra.' },
         ] },
 
-      /* Bài 3 (1.3) – nghe lại: Nick cảm thấy thế nào (chọn 3) */
-      { id: 'f13', type: 'list', stack: true, track: 'u28-nick',
-        title: 'How did Nick feel?',
-        how: 'Listen again. How do you think Nick felt? Choose THREE adjectives each time.',
-        items: [
-          { t: 'After he scored the goal, Nick felt … ((ashamed/*confident/disappointed/embarrassed/*excited/guilty/jealous/*proud/relaxed/upset))', h: 'Cậu ghi bàn, biết mình chơi hay và chắc chắn sẽ được chọn.' },
-          { t: 'At the end of the day, Nick felt … ((ashamed/confident/*disappointed/embarrassed/excited/guilty/*jealous/proud/relaxed/*upset))', h: 'Gãy chân, mất cơ hội, còn em trai được đá thay.' },
-        ] },
-
-      /* Bài 4 (1.4) – nghe phần sau câu chuyện (chọn 3) */
+      /* Bài 3 (1.4) – nghe phần sau câu chuyện (chọn 3). 12/12 cô bỏ 1.3 */
       { id: 'f14', type: 'list', stack: true, track: 'u28-nick2',
-        title: 'Nick’s story continues',
-        how: 'Now listen to Nick continue his story. How did he feel at the end of Saturday? Choose THREE adjectives.',
+        title: 'Listen to the end of Nick’s story. How did he feel at the end of Saturday?',
+        how: '👉 Tap ▶ and listen. Choose <b>THREE</b> words.',
         items: [
           { t: 'At the end of Saturday, Nick felt … ((*ashamed/confident/disappointed/*embarrassed/excited/*guilty/jealous/proud/relaxed/upset))', h: 'Cậu không vỗ tay, không chúc mừng em, rồi em lại tặng quà. “All I could think of was how badly I’d behaved…”' },
         ] },
 
-      /* Bài 5 (2.1) – thư của Tina: tính từ gạch chân ↔ từ đồng nghĩa */
+      /* Bài 4 (2.1) – 12/12 cô: KHÔNG dùng thư của Tina; mỗi từ 1 câu ngữ cảnh riêng để đoán nghĩa → chọn từ đồng nghĩa */
       { id: 'f21', type: 'list',
-        title: 'Tina’s day at the seaside',
-        how: 'Read Tina’s email. Each underlined adjective has a similar meaning to one of the words in the options. Choose it.',
-        passage: [
-          'Hi Helga,',
-          'Just wanted to tell you that I went to the seaside last Saturday with my friends. I was really <u>glad</u> that they phoned me because I was feeling <u>fed up</u> and I was relieved to have something to do. But when we got to the seaside I realised they were going to the {{theme park}} and I’ve always been <u>scared</u> of the big rides. I got a bit <u>angry</u> with them because they hadn’t told me. But in the end they {{persuade|persuaded}} me to go with them. As I sat there waiting for the first ride to begin, I could feel my heart beating faster and faster, but as soon as it started I forgot to feel <u>anxious</u> about it because it was such fun. When I got off I was <u>surprised</u> to realise how much I’d enjoyed it and I went on all the other rides too! You must come with me next time.',
-          'Love, Tina',
-        ],
-        examples: [ 'glad ((amazed/annoyed/depressed/frightened/*pleased/worried))' ],
+        title: 'Guess the meaning. Choose the word that means almost the same as the <b>bold</b> word.',
+        how: '👉 Read the sentence and think: how does the person feel?',
+        examples: [ 'I was really <b>glad</b> when my friends phoned and invited me out. ((amazed/annoyed/depressed/frightened/*pleased/worried))' ],
         items: [
-          { t: 'fed up ((amazed/annoyed/*depressed/frightened/pleased/worried))', h: 'Tina đang chán, buồn, không có gì làm.' },
-          { t: 'scared ((amazed/annoyed/depressed/*frightened/pleased/worried))', h: 'Cảm giác với các trò chơi lớn trong công viên.' },
-          { t: 'angry ((amazed/*annoyed/depressed/frightened/pleased/worried))', h: 'Bạn bè không nói trước với cô ấy.' },
-          { t: 'anxious ((amazed/annoyed/depressed/frightened/pleased/*worried))', h: 'Tim đập nhanh khi chờ trò chơi bắt đầu.' },
-          { t: 'surprised ((*amazed/annoyed/depressed/frightened/pleased/worried))', h: 'Không ngờ mình lại thích đến vậy.' },
+          { t: 'Nothing is going right this week. I feel so <b>fed up</b> that I just want to stay in bed all day. ((amazed/annoyed/*depressed/frightened/pleased/worried))', h: 'Buồn chán, chẳng muốn làm gì.' },
+          { t: 'My little brother is <b>scared</b> of the dark, so he always sleeps with the light on. ((amazed/annoyed/depressed/*frightened/pleased/worried))', h: 'Sợ bóng tối.' },
+          { t: 'Dad was really <b>angry</b> with me because I came home two hours late. ((amazed/*annoyed/depressed/frightened/pleased/worried))', h: 'Bố bực vì mình về muộn.' },
+          { t: 'Mia felt <b>anxious</b> the night before the exam because she hadn’t studied enough. ((amazed/annoyed/depressed/frightened/pleased/*worried))', h: 'Lo lắng trước kỳ thi.' },
+          { t: 'We were <b>surprised</b> to see snow in April – nobody had expected it! ((*amazed/annoyed/depressed/frightened/pleased/worried))', h: 'Không ai ngờ tới.' },
         ] },
 
-      /* Bài 6 (2.2) – thêm từ đồng nghĩa + từ mạnh nhất (chỉ lấy 3 nhóm rõ ràng) */
-      { id: 'f22', type: 'list',
-        title: 'More words for feelings',
-        how: 'These adjectives also have similar meanings to the words in the options. Choose the right group. Then choose the STRONGEST word in the last three groups.',
-        items: [
-          { t: 'afraid ((amazed/annoyed/depressed/*frightened/pleased/worried))', h: 'afraid of the dark.' },
-          { t: 'astonished ((*amazed/annoyed/depressed/frightened/pleased/worried))', h: 'Rất ngạc nhiên.' },
-          { t: 'concerned ((amazed/annoyed/depressed/frightened/pleased/*worried))', h: 'concerned about your health.' },
-          { t: 'delighted ((amazed/annoyed/depressed/frightened/*pleased/worried))', h: 'delighted with the present.' },
-          { t: 'miserable ((amazed/annoyed/*depressed/frightened/pleased/worried))', h: 'Rất buồn, khổ sở.' },
-          { t: 'furious ((amazed/*annoyed/depressed/frightened/pleased/worried))', h: 'furious with someone.' },
-          { t: 'terrified ((amazed/annoyed/depressed/*frightened/pleased/worried))', h: 'terrified of spiders.' },
-          { t: 'The strongest word: ((annoyed/angry/*furious))', h: 'Giận đến mức “điên tiết”.' },
-          { t: 'The strongest word: ((frightened/scared/afraid/*terrified))', h: 'Sợ đến mức không cử động được.' },
-          { t: 'The strongest word: ((pleased/glad/*delighted))', h: 'Vui sướng hơn mức “vui” bình thường.' },
-        ] },
-
-      /* Bài 7 (4.1) – -ed hay -ing (bỏ 3.1 tranh + 3.2 tự viết) */
+      /* Bài 5 (4.1) – -ed hay -ing. 12/12 cô bỏ 2.2 */
       { id: 'f41', type: 'list',
-        title: '-ed or -ing?',
-        how: 'Choose the correct adjectives.',
-        tip: '<b>-ed</b> = người CẢM THẤY thế nào (<i>I was bored.</i>) · <b>-ing</b> = người / vật GÂY RA cảm giác đó (<i>The film was boring.</i>)',
+        title: 'Choose the correct adjective: <b>-ed</b> or <b>-ing</b>?',
+        how: '👉 <b>-ed</b> = how a person feels (<i>I was bored.</i>) · <b>-ing</b> = what makes you feel that way (<i>The film was boring.</i>)',
         items: [
           { t: 'I was really ((boring/*bored)) on holiday. There was nothing to do.', h: 'Tôi cảm thấy thế nào?' },
           { t: 'Last night’s show was really ((*disappointing/disappointed)) – we wasted our money.', h: 'Buổi diễn gây ra cảm giác đó.' },
@@ -1391,39 +1293,40 @@ const LESSONS = {
           { t: 'I didn’t find the holiday ((*relaxing/relaxed)) because my friend wanted us to go out all the time.', h: 'find + vật + tính từ: kỳ nghỉ gây ra cảm giác gì?' },
         ] },
 
-      /* Bài 8 (4.2) – họ từ */
-      { id: 'f42', type: 'list',
-        title: 'Word families',
-        how: 'Complete the word families.',
-        examples: [ 'Noun: fear · Verb: [[frighten]] · Adjectives: frightening / frightened' ],
+      /* Bài 6 (4.2) – họ từ. 12/12 cô: dạng BẢNG (Noun / Verb / Adjectives) */
+      { id: 'f42', type: 'table',
+        title: 'Complete the word families.',
+        how: '👉 Type the missing words in the table.',
+        cols: ['Noun', 'Verb', 'Adjective<br>(-ing)', 'Adjective<br>(-ed)'],
+        examples: [ ['fear', '[[frighten]]', 'frightening', 'frightened'] ],
         items: [
-          { t: 'Noun: amazement · Verb: [[amaze]] · Adjectives: [[amazing]] (-ing) / [[amazed]] (-ed)', h: ['Bỏ -ment.', 'Đuôi -ing.', 'Đuôi -ed.'] },
-          { t: 'Noun: [[embarrassment]] · Verb: [[embarrass]] · Adjectives: embarrassing / embarrassed', h: ['Danh từ đuôi -ment.', 'Bỏ đuôi -ing / -ed.'] },
-          { t: 'Noun: [[pleasure]] · Verb: [[please]] · Adjectives: pleasing / pleased', h: ['Danh từ đuôi -ure (niềm vui).', 'Bỏ đuôi -ing / -ed.'] },
-          { t: 'Noun: annoyance · Verb: [[annoy]] · Adjectives: [[annoying]] (-ing) / [[annoyed]] (-ed)', h: ['Bỏ -ance.', 'Đuôi -ing.', 'Đuôi -ed.'] },
-          { t: 'Noun: [[excitement]] · Verb: excite · Adjectives: exciting / excited', h: 'Danh từ đuôi -ment.' },
-          { t: 'Noun: depression · Adjectives: [[depressing]] (-ing) / [[depressed]] (-ed)', h: ['Đuôi -ing.', 'Đuôi -ed.'] },
-          { t: 'Noun: [[anger]] · Adjective: angry', h: 'Bỏ đuôi -y; cũng đổi một chữ cái nhỏ.' },
-          { t: 'Noun: pride · Adjective: [[proud]]', h: 'Cảm thấy tự hào.' },
-          { t: 'Noun: anxiety · Adjective: [[anxious]]', h: 'Đuôi -ous.' },
-          { t: 'Noun: misery · Adjective: [[miserable]]', h: 'Đuôi -able.' },
-          { t: 'Noun: [[jealousy]] · Adjective: jealous', h: 'Thêm đuôi -y.' },
+          { cells: ['amazement', '[[amaze]]', '[[amazing]]', '[[amazed]]'], h: ['Bỏ -ment.', 'Đuôi -ing.', 'Đuôi -ed.'] },
+          { cells: ['[[embarrassment]]', '[[embarrass]]', 'embarrassing', 'embarrassed'], h: ['Danh từ đuôi -ment.', 'Bỏ đuôi -ing / -ed.'] },
+          { cells: ['[[pleasure]]', '[[please]]', 'pleasing', 'pleased'], h: ['Danh từ đuôi -ure (niềm vui).', 'Bỏ đuôi -ing / -ed.'] },
+          { cells: ['annoyance', '[[annoy]]', '[[annoying]]', '[[annoyed]]'], h: ['Bỏ -ance.', 'Đuôi -ing.', 'Đuôi -ed.'] },
+          { cells: ['[[excitement]]', 'excite', 'exciting', 'excited'], h: 'Danh từ đuôi -ment.' },
+          { cells: ['depression', '-', '[[depressing]]', '[[depressed]]'], h: ['Đuôi -ing.', 'Đuôi -ed.'] },
+          { cells: ['[[anger]]', '-', 'angry', '<'], h: 'Bỏ đuôi -y; cũng đổi một chữ cái nhỏ.' },
+          { cells: ['pride', '-', '[[proud]]', '<'], h: 'Cảm thấy tự hào.' },
+          { cells: ['anxiety', '-', '[[anxious]]', '<'], h: 'Đuôi -ous.' },
+          { cells: ['misery', '-', '[[miserable]]', '<'], h: 'Đuôi -able.' },
+          { cells: ['[[jealousy]]', '-', 'jealous', '<'], h: 'Thêm đuôi -y.' },
         ] },
 
-      /* Bài 9 – Exam practice: Listening Part 1 (không lấy Writing) */
-      { id: 'lis1', type: 'list', stack: true, part: 'Exam practice', track: 'u28-exam',
-        title: 'Listening Part 1: eight situations',
-        how: 'You will hear people talking in eight different situations. For questions 1–8, choose the best answer (A, B or C). You hear each one twice.',
+      /* Bài 7 – Exam practice: Listening Part 1. 12/12 cô: mỗi tình huống 1 file audio riêng (u28-q1…8, mỗi file nghe 2 lần như đề thi) */
+      { id: 'lis1', type: 'list', stack: true, part: 'Exam practice',
+        title: 'Listening Part 1: eight situations. Choose A, B or C.',
+        how: '👉 Each question has its own recording (you hear it twice). Tap ▶, listen, then choose.',
         tip: 'Nghe từ <b>đồng nghĩa</b> với từ trong câu hỏi: câu hỏi có <i>frightening</i> → có thể nghe thấy <i>scary, terrifying</i>.',
         items: [
-          { t: 'You hear a woman telling a friend about a conversation she had with her parents. How did her parents feel about her news? ((A. furious that she wouldn’t complete her studies/B. astonished that she hadn’t {{consult|consulted}} them/*C. pleased that she’d made a good decision))', h: 'Cô ấy NGHĨ bố mẹ sẽ giận, nhưng thực tế họ nói gì?' },
-          { t: 'You hear a man talking about an activity holiday. What opinion does he give of the holiday? ((A. It was more suitable for teenagers./*B. The activities were too {{demanding}} for him./C. The teaching was disappointing.))', h: 'Người cùng tuổi ông làm tốt, giáo viên rất nhiệt tình. Vậy vấn đề là ở ai?' },
-          { t: 'You hear two people talking about a film. How did they react to the ending? ((A. They found it frightening./B. It took them by surprise./*C. They felt it was unclear.))', h: '“I couldn’t make out…”, “It wasn’t obvious…”.' },
-          { t: 'You hear a couple talking about their hotel. What are they slightly {{dissatisfied}} with? ((*A. the type of breakfast/B. the view from the room/C. the lack of entertainment))', h: 'Họ khen phòng, định đi xem phim. Bữa nào không no?' },
-          { t: 'You hear two friends talking about a football match. How do they feel? ((*A. concerned about the future/B. astonished at the result/C. upset at their team’s performance))', h: '“Predictable result” – và câu lạc bộ cần gì cho mùa sau?' },
-          { t: 'You hear a voicemail message. What problem does the boy have? ((A. He’s had all his money stolen./*B. He needs {{a lift}} to the shop./C. He needs to borrow some money.))', h: 'Cậu đủ tiền mua đồ ăn, nhưng thiếu tiền cho việc gì?' },
-          { t: 'You hear two people talking about a new colleague. What does the man say about her? ((A. She often misses {{deadlines}}./B. She sometimes {{lose your temper|loses her temper}}./*C. She seems {{distracted}}.))', h: '“something on her mind…”, “hard to concentrate”.' },
-          { t: 'You hear an actor talking about her work. What does she find most difficult about it? ((*A. doing {{publicity}} interviews/B. wearing heavy make-up/C. remembering her words))', h: '“the promotion side of my work…”.' },
+          { snd: 'u28-q1', t: 'You hear a woman telling a friend about a conversation she had with her parents. How did her parents feel about her news? ((A. furious that she wouldn’t complete her studies/B. astonished that she hadn’t {{consult|consulted}} them/*C. pleased that she’d made a good decision))', h: 'Cô ấy NGHĨ bố mẹ sẽ giận, nhưng thực tế họ nói gì?' },
+          { snd: 'u28-q2', t: 'You hear a man talking about an activity holiday. What opinion does he give of the holiday? ((A. It was more suitable for teenagers./*B. The activities were too {{demanding}} for him./C. The teaching was disappointing.))', h: 'Người cùng tuổi ông làm tốt, giáo viên rất nhiệt tình. Vậy vấn đề là ở ai?' },
+          { snd: 'u28-q3', t: 'You hear two people talking about a film. How did they react to the ending? ((A. They found it frightening./B. It took them by surprise./*C. They felt it was unclear.))', h: '“I couldn’t make out…”, “It wasn’t obvious…”.' },
+          { snd: 'u28-q4', t: 'You hear a couple talking about their hotel. What are they slightly {{dissatisfied}} with? ((*A. the type of breakfast/B. the view from the room/C. the lack of entertainment))', h: 'Họ khen phòng, định đi xem phim. Bữa nào không no?' },
+          { snd: 'u28-q5', t: 'You hear two friends talking about a football match. How do they feel? ((*A. concerned about the future/B. astonished at the result/C. upset at their team’s performance))', h: '“Predictable result” – và câu lạc bộ cần gì cho mùa sau?' },
+          { snd: 'u28-q6', t: 'You hear a voicemail message. What problem does the boy have? ((A. He’s had all his money stolen./*B. He needs {{a lift}} to the shop./C. He needs to borrow some money.))', h: 'Cậu đủ tiền mua đồ ăn, nhưng thiếu tiền cho việc gì?' },
+          { snd: 'u28-q7', t: 'You hear two people talking about a new colleague. What does the man say about her? ((A. She often misses {{deadlines}}./B. She sometimes {{lose your temper|loses her temper}}./*C. She seems {{distracted}}.))', h: '“something on her mind…”, “hard to concentrate”.' },
+          { snd: 'u28-q8', t: 'You hear an actor talking about her work. What does she find most difficult about it? ((*A. doing {{publicity}} interviews/B. wearing heavy make-up/C. remembering her words))', h: '“the promotion side of my work…”.' },
         ] },
     ],
   }],

@@ -283,6 +283,8 @@ let QS = [];
 function itemsOfEx(e){
   if (e.type === 'speak') return [];
   if (e.type === 'text') return e.paras.map((p, j) => Object.assign({ n: 'p' + (j + 1) }, p));
+  if (e.type === 'table') return e.items.map((it, j) => Object.assign({ n: String(j + 1), // bảng: mỗi hàng 1 câu; chữ câu (mail, Revenge) = "Cột: ô · …"
+    t: it.cells.map((c, i) => c === '<' ? null : String(e.cols[i]).replace(/<br\s*\/?>/gi, ' ').replace(it.cells[i + 1] === '<' ? /\s*\(.*\)/ : /$^/, '') + ': ' + (c === '-' ? '–' : c)).filter(Boolean).join(' · ') }, it));
   if (e.type !== 'label') return e.items.map((it, j) => Object.assign({ n: String(j + 1) }, it));
   const out = [];
   e.groups.forEach(g => {
@@ -488,7 +490,7 @@ function exHead(e){
     ${e.ai ? aiImg(e.ai) : ''}
     ${e.box && e.type !== 'label' && !e.drag && !e.side ? `<div class="wordbox">${e.box.map(w => w.startsWith('~') ? `<s>${unv(w.slice(1))}</s>` : `<span>${vt(w)}</span>`).join('')}</div>` : ''}
     ${e.img ? `<img class="eximg" src="img/${e.img}" alt="" loading="lazy">` : ''}
-    ${e.passage ? `<div class="passage">${e.passage.map(p => `<p>${vt(p)}</p>`).join('')}</div>` : ''}
+    ${e.passage && !e.split ? `<div class="passage">${e.passage.map(p => `<p>${vt(p)}</p>`).join('')}</div>` : ''}
     ${e.sents && !e.drag ? `<div class="sents">${e.sents.map((s, j) => `<div class="sent"><b>${'ABCDEFGH'[j]}</b><span>${vt(s)}</span></div>`).join('')}</div>` : ''}
 `;
 }
@@ -511,7 +513,7 @@ function bankOf(e){
 // khung từ đứng cạnh bài (side: true) – chỉ để nhìn, học sinh vẫn tự gõ
 const sideBox = e => `<div class="bank sidebox"><div class="bank-h">📦 Words in the box</div><div class="wordbox">${e.box.map(w => w.startsWith('~') ? `<s>${unv(w.slice(1))}</s>` : `<span>${vt(w)}</span>`).join('')}</div></div>`;
 let SEL = null; // thẻ đang chọn: { ex, w }
-const slotOpen = k => !!S && (S.phase === 'work' || (S.phase === 'retry' && S.r1 && !S.r1.items[k].ok));
+const slotOpen = k => !!S && ((S.phase === 'work' && !qLocked(k)) || (S.phase === 'retry' && S.r1 && !S.r1.items[k].ok));
 const slotHtml = (e, v) => !v ? `<span class="sph">${e.sents ? 'Drop a sentence here' : '&nbsp;'}</span>`
   : e.sents ? `<b class="cl">${esc(v)}</b><span>${esc(plain(e.sents[LET.indexOf(v)] || ''))}</span>` : esc(v);
 function paintSlots(){
@@ -611,12 +613,29 @@ document.addEventListener('pointerup', ev => dragEnd(ev, true));
 document.addEventListener('pointercancel', ev => dragEnd(ev, false));
 // nút ✓/✗ (ý kiến riêng, không chấm điểm)
 const tickBtns = k => `<span class="tk" data-tk="${k}"><button type="button" class="tkb" data-v="y" aria-label="Important">✓</button><button type="button" class="tkb" data-v="n" aria-label="Not important">✗</button></span>`;
-const exBody = e => e.type === 'label' ? exLabel(e) : e.type === 'pics' ? exPics(e) : e.type === 'text' ? exText(e) : e.type === 'speak' ? exSpeak(e) : exList(e);
+const exBody = e => e.type === 'label' ? exLabel(e) : e.type === 'pics' ? exPics(e) : e.type === 'text' ? exText(e) : e.type === 'speak' ? exSpeak(e) : e.type === 'table' ? exTable(e) : exList(e);
+// bài đọc dài + câu hỏi đặt song song (split: true), mỗi bên tự cuộn (điện thoại: bài đọc trên, câu hỏi dưới)
+const splitBody = e => `<div class="split"><div class="sp-text passage">${e.passage.map(p => `<p>${vt(p)}</p>`).join('')}</div><div class="sp-q">${exBody(e)}</div></div>`;
+// audio riêng của 1 câu (it.snd → audio/<snd>.mp3): dictation từng câu, Listening Part 1 từng tình huống
+const itSnd = it => it.snd ? `<div class="isnd"><audio controls preload="none" src="audio/${it.snd}.mp3"></audio></div>` : '';
+// bảng (type: 'table'): cols = tiêu đề cột, items[].cells = ô mỗi hàng ([[x]] = ô gõ), examples = hàng mẫu
+function exTable(e){
+  const its = itemsOfEx(e), nc = e.cols.length + 1;
+  // ô '<' = gộp vào ô bên trái (colspan), ô '-' = không có từ
+  const row = (cells, keys, ex) => { let ki = 0; return cells.map((c, ci) => { if (c === '<') return '';
+    let sp = 1; while (cells[ci + sp] === '<') sp++;
+    const n = toks(c).length, ks = keys ? keys.slice(ki, ki += n) : null;
+    return `<td${sp > 1 ? ` colspan="${sp}" class="span"` : ''}>${c && c !== '-' ? renderT(c, ks, ex) : '<span class="dash">–</span>'}</td>`; }).join(''); };
+  return `<div class="tswipe">↔ Swipe the table to see all the columns.</div><div class="tblwrap"><table class="wtab"><thead><tr><th></th>${e.cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>
+    ${(e.examples || []).map(cells => `<tr class="example"><td><span class="cn">▶</span></td>${row(cells, null, true)}</tr>`).join('')}
+    ${its.map(it => `<tr data-item="${e.id}-${it.n}"><td><span class="cn">${it.n}</span></td>${row(it.cells, keysOf(e, it))}</tr><tr class="fixrow" data-fixrow="${e.id}-${it.n}"><td colspan="${nc}">${fixBox(e, it)}</td></tr>`).join('')}
+  </tbody></table></div>`;
+}
 function exList(e){
   const nx = (e.examples || []).length, pic = j => e.pics && e.pics[j] ? `<img class="itpic" src="img/ai/${e.pics[j]}.jpg" alt="" loading="lazy">` : '';
   const ex = (e.examples || []).map((t, j) => `<div class="it example${e.conv ? ' conv' : ''}${e.pics ? ' haspic' : ''}"><span class="cn">▶</span>${pic(j)}<div class="itb">${renderT(t, null, true)}${e.tick ? tickBtns(e.id + '-ex' + (j || '')) : ''}</div></div>`).join('');
-  return `<div class="items">${ex}${itemsOfEx(e).map(it => `<div class="it${e.conv ? ' conv' : ''}${e.pics ? ' haspic' : ''}" data-item="${e.id}-${it.n}">
-      <span class="cn">${it.n}</span>${pic(nx + Number(it.n) - 1)}<div class="itb">${it.vi ? `<div class="tvi">${esc(it.vi)}</div>${it.ph ? `<div class="tph">💬 ${it.ph}</div>` : ''}` : ''}${renderT(it.t, keysOf(e, it))}${it.v ? ` <span class="vb">(${vt(it.v)})</span>` : ''}${e.tick ? tickBtns(e.id + '-' + it.n) : ''}${fixBox(e, it)}</div></div>`).join('')}</div>
+  return `<div class="items">${ex}${itemsOfEx(e).map(it => `<div class="it${e.conv ? ' conv' : ''}${e.pics ? ' haspic' : ''}${e.picWide ? ' pw' : ''}" data-item="${e.id}-${it.n}">
+      <span class="cn">${it.n}</span>${pic(nx + Number(it.n) - 1)}<div class="itb">${itSnd(it)}${it.vi ? `<div class="tvi">${esc(it.vi)}</div>${it.ph ? `<div class="tph">💬 ${it.ph}</div>` : ''}` : ''}${renderT(it.t, keysOf(e, it))}${it.v ? ` <span class="vb">(${vt(it.v)})</span>` : ''}${e.tick ? tickBtns(e.id + '-' + it.n) : ''}${fixBox(e, it)}</div></div>`).join('')}</div>
     ${e.readAloud ? `<div class="recbox"><h3>🎙 Read aloud</h3><p class="how">Now read all the sentences above aloud (with your answers) and record yourself.</p>
       <div class="sq" id="sq-${e.id}-ra"></div></div>` : ''}`;
 }
@@ -689,7 +708,7 @@ function buildLesson(){
         <div id="afterWords"></div></details>` : ''}
         ${LESSON.grammar && !LESSON.grammarAfter ? gramBox() : ''}
       </section>` : ''}
-      ${LESSON.ex.map((e, i) => `${LESSON.grammarAfter && i === LESSON.grammarAfter ? `<section class="card gramcard">${gramBox()}</section>` : ''}${e.part ? `<h2 class="part">${e.part}</h2>` : ''}<section class="card ex${e.stack ? ' stack' : ''}${e.trans ? ' trans' : ''}" id="ex${e.id}">${exHead(e)}${e.drag || e.side
+      ${LESSON.ex.map((e, i) => `${LESSON.grammarAfter && i === LESSON.grammarAfter ? `<section class="card gramcard">${gramBox()}</section>` : ''}${e.part ? `<h2 class="part">${e.part}</h2>` : ''}<section class="card ex${e.stack ? ' stack' : ''}${e.trans ? ' trans' : ''}${e.split ? ' splitex' : ''}" id="ex${e.id}">${exHead(e)}${e.split ? splitBody(e) : e.drag || e.side
         ? `<div class="dz${e.sents ? ' dzs' : ''}${e.side ? ' dzw' : ''}"><div class="dz-work">${exBody(e)}</div><aside class="dz-side">${e.drag ? bankOf(e) : sideBox(e)}</aside></div>` : exBody(e)}</section>`).join('')}
     </div>`;
 
@@ -705,7 +724,9 @@ function buildLesson(){
     el.addEventListener('keydown', ev => {
       if (ev.key !== 'Enter') return; ev.preventDefault();
       const all = $$('input.txt').filter(x => !x.disabled && x.offsetParent !== null), i = all.indexOf(el);
-      if (all[i + 1]) all[i + 1].focus(); else el.blur();
+      if (all[i + 1]) all[i + 1].focus();
+      else if (document.body.classList.contains('quest')) setTimeout(() => { const b = $('#qCheck:not([disabled])') || $('#qNext'); if (b) b.click(); }, 0); // chế độ từng câu: ô cuối → Check
+      else el.blur();
     });
   });
   // chạm lựa chọn
@@ -736,7 +757,7 @@ function buildLesson(){
     if (ev.target.closest('[data-stop]')){ recStop(); return; }
     const b = ev.target.closest('.ch[data-k] .opt'); if (!b || b.disabled) return;
     const k = b.closest('.ch').dataset.k, q = qOf(k), i = Number(b.dataset.i);
-    if (!(S.phase === 'work' || (S.phase === 'retry' && !S.r1.items[k].ok))) return;
+    if (!(S.phase === 'work' || (S.phase === 'retry' && !S.r1.items[k].ok)) || (S.phase === 'work' && qLocked(k))) return;
     let cur = Array.isArray(S.a[k]) ? S.a[k].slice() : [];
     if (q.tok.need <= 1) cur = cur[0] === i ? [] : [i];
     else if (cur.includes(i)) cur = cur.filter(x => x !== i);
@@ -787,8 +808,8 @@ function progress(){
   const bar = $('#bar'); if (!bar) return;
   bar.hidden = S.phase === 'review' || S.phase === 'retry' || $('#work').hidden; // sau lần 1: nút ở thanh ghim đầu màn hình
   if (S.phase === 'done'){
-    const R = S.r2 || S.r1;
-    $('#progT').textContent = `Done · ${R.score}/${R.total} correct`;
+    const R = S.quest ? S.r1 : S.r2 || S.r1;
+    $('#progT').textContent = `Done · ${R.score}/${R.total} correct${S.quest ? ' (first try)' : ''}`;
     $('#progF').style.width = (R.total ? R.score / R.total * 100 : 100) + '%';
     $('#submitBtn').hidden = true;
   } else if (S.phase === 'work'){
@@ -799,6 +820,7 @@ function progress(){
     $('#progF').style.width = (all ? d / all * 100 : 0) + '%';
     $('#submitBtn').textContent = 'Submit ✔'; $('#submitBtn').hidden = false;
   }
+  if (LESSON && LESSON.quest && !Q_FB) qSync(); // chế độ từng câu: nút Check sáng khi đã trả lời
 }
 
 /* ============ CHẤM ĐIỂM ============ */
@@ -879,6 +901,15 @@ function paintChoices(){
   QS.filter(q => q.tok.kind === 'ch').forEach(q => {
     const box = $(`.ch[data-k="${q.k}"]`); if (!box) return;
     const sel = Array.isArray(S.a[q.k]) ? S.a[q.k] : [];
+    if (S.phase === 'work'){ // (chế độ từng câu) đã Check → khoá; hiện đáp án đúng khi đã mở đáp án
+      const lk = qLocked(q.k), rev = !!(S.qv && S.qv[q.k]), whole = isOk(q);
+      box.classList.toggle('open', !lk);
+      $$('.opt', box).forEach(b => { const i = Number(b.dataset.i), on = sel.includes(i), c = q.tok.correct.includes(i), good = rev ? c : whole;
+        b.disabled = lk; b.classList.toggle('on', on);
+        b.classList.toggle('ok', lk && on && good); b.classList.toggle('bad', lk && on && !good);
+        b.classList.toggle('right', lk && rev && !whole && c && !on); });
+      return;
+    }
     const R = S.phase === 'done' ? (S.r2 || S.r1).items[q.k] : S.r1 ? S.r1.items[q.k] : null;
     const open = S.phase === 'work' || (S.phase === 'retry' && !R.ok);
     const showMark = S.phase !== 'work' && (S.phase !== 'retry' || R.ok || sameAns(q.k));
@@ -898,7 +929,12 @@ function paintMarks(){
     const el = $(`input.txt[data-k="${q.k}"], .slot[data-k="${q.k}"]`); if (!el) return;
     el.classList.remove('ok', 'bad');
     const sol = el.parentNode.querySelector('.sol'); if (sol) sol.remove();
-    if (S.phase === 'work'){ el.disabled = false; el.value = S.a[q.k] || ''; return; }
+    if (S.phase === 'work'){
+      el.disabled = qLocked(q.k); el.value = S.a[q.k] || '';
+      if (qLocked(q.k)){ const rev = S.qv && S.qv[q.k], ok = rev ? isOk(q) : !!(S.qok && S.qok[q.k]); el.classList.add(ok ? 'ok' : 'bad');
+        if (rev && !ok) el.insertAdjacentHTML('afterend', `<span class="sol">→ ${esc(q.tok.kind === 'noun' ? (vowelStart(q.tok.sg) ? 'an ' : 'a ') + q.tok.sg : q.tok.alts[0])}</span>`); }
+      return;
+    }
     if (S.phase === 'review' || S.phase === 'retry'){
       const r1 = S.r1.items[q.k];
       el.disabled = r1.ok || S.phase === 'review';
@@ -911,6 +947,7 @@ function paintMarks(){
   });
   // gợi ý (chỉ lúc làm lại) gom theo câu
   $$('[data-fix]').forEach(f => { f.innerHTML = ''; });
+  qHints();
   if (S.phase === 'retry'){
     const by = {};
     wrongKeys().forEach(k => { const q = qOf(k), id = q.e.id + '-' + q.it.n; (by[id] = by[id] || []).push(q); });
@@ -972,17 +1009,186 @@ function renderSummary(){
     return;
   }
   // xong: điểm + cô đã nhận bài + Let's review (đúng hết ngay lần 1 thì vẫn có meme)
-  const R = S.r2 || S.r1;
-  box.innerHTML = `<div class="card summary">${S.r2 ? '' : memeOf(S.r1)}
+  const R = S.quest ? S.r1 : S.r2 || S.r1; // chế độ từng câu: điểm = lần trả lời đầu tiên
+  box.innerHTML = `<div class="card summary">${S.r2 && !S.quest ? '' : memeOf(S.r1)}
     <div class="sumr"><div class="score">${R.score}<span>/${R.total}</span></div>
-    ${S.r2 ? praiseLine2() : ''}
+    ${S.quest ? `<div class="muted small">First try${S.r2 ? ` · 🎧 after listening again: ${S.r2.score}/${S.r2.total}` : ''}</div>` : S.r2 ? praiseLine2() : ''}
     <div class="status" id="sendStatus"></div>
     ${R.score < R.total ? '<div class="big">Let’s review the answers below 👇</div>' : ''}</div></div>`;
   updateStatus();
 }
 function paintAll(){
   ['work', 'review', 'retry', 'done'].forEach(p => document.body.classList.toggle('ph-' + p, S.phase === p)); // CSS ẩn ô New words / Grammar sau khi nộp
-  paintAfterWords(); paintMarks(); paintChoices(); paintTicks(); paintRec(); focusWrong(S.phase === 'retry'); renderTop(); renderSummary(); renderWho(); progress(); }
+  paintAfterWords(); paintMarks(); paintChoices(); paintTicks(); paintRec(); focusWrong(S.phase === 'retry'); renderTop(); renderSummary(); renderWho(); progress(); qSync(); }
+
+/* ============ CHẾ ĐỘ CHƠI TỪNG CÂU (LESSON.quest – cô 12/12, giống lớp MS Foundation) ============
+   1 câu / màn hình → Check (khoá câu, ✅/❌ + đáp án + 💡 ngay) → Continue.
+   Bài nghe nguyên bộ (e.track) và đoạn văn / bảng = 1 màn. Câu có audio riêng (it.snd) = 1 màn.
+   Bài nghe sai → 🎧 Try again 1 lần (mở lại câu sai) → Check → đáp án.
+   Nộp: lần 1 = câu trả lời ĐẦU TIÊN (S.qa1 / S.qok); nghe lại sửa đúng thêm → lần 2 = bài cuối, gửi luôn. Không có bước Fix. */
+const qLocked = k => !!(S && S.ql && S.ql[k]);
+const qOn = () => !!(LESSON && LESSON.quest) && !!S && !!S.startedAt && S.phase === 'work' && !!$('#work') && !$('#work').hidden;
+let Q_FB = null; // kết quả vừa Check: {i, ok, n, t, redo, say}, chờ Continue / Try again
+function qSteps(){
+  const out = [];
+  LESSON.ex.forEach(e => {
+    const sec = $('#ex' + e.id); if (!sec) return;
+    const all = QS.filter(q => q.e === e).map(q => q.k); if (!all.length) return;
+    if (e.track || e.type === 'text' || e.type === 'table'){ out.push({ id: e.id, e, sec, el: sec, keys: all, listen: !!e.track }); return; }
+    itemsOfEx(e).forEach(it => {
+      const keys = keysOf(e, it); if (!keys.length) return;
+      out.push({ id: e.id + '-' + it.n, e, sec, el: $(`[data-item="${e.id}-${it.n}"]`, sec) || sec, keys, listen: !!it.snd });
+    });
+  });
+  return out;
+}
+const qxOf = s => (S.qx || {})[s.id];
+const qStepDone = s => s.keys.every(qLocked) && (!s.listen || qxOf(s) === 'v');
+const qStepReady = s => s.keys.every(k => qLocked(k) || answered(qOf(k)));
+const keyEl = k => $(`[data-k="${k}"]`);
+const Q_RIGHT = ['Awesome!', 'Great job!', 'You got it!', 'Nice one!', 'Perfect!', 'Brilliant!', 'Yes! Keep going!'];
+const Q_WRONG = ['Not quite – see the answer!', 'Almost! Look at the answer.', 'Oops! Check the right answer.', 'No problem – learn it and go on!'];
+const qPick = a => a[Math.floor(Math.random() * a.length)];
+function qSync(){
+  const on = qOn(); document.body.classList.toggle('quest', on);
+  let bar = $('#qbar'), top = $('#qtop');
+  if (!on){
+    if (bar) bar.hidden = true; if (top) top.hidden = true; const c = $('#qend'); if (c) c.remove();
+    $$('.q-cur,.q-hide,.q-ok,.q-bad,.q-show').forEach(x => x.classList.remove('q-cur', 'q-hide', 'q-ok', 'q-bad', 'q-show')); return;
+  }
+  if (!bar){ bar = document.createElement('div'); bar.id = 'qbar'; document.body.appendChild(bar);
+    bar.addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b || b.disabled) return;
+      if (b.id === 'qCheck') qCheck(); if (b.id === 'qNext') qNext(); if (b.id === 'qRedo') qRedo(); if (b.id === 'qSubmit') qSubmit(); }); }
+  if (!top){ top = document.createElement('div'); top.id = 'qtop'; const w = $('#work'); w.insertBefore(top, w.firstChild);
+    top.addEventListener('click', ev => { if (!ev.target.closest('#qGram')) return; const gc = $('.gramcard'); if (!gc) return;
+      gc.dataset.user = 1; gc.classList.add('q-show'); const d = $('details.gram', gc); if (d) d.open = true; gc.scrollIntoView({ behavior: 'smooth', block: 'start' }); }); }
+  bar.hidden = false; top.hidden = false;
+  const steps = qSteps(); if (!steps.length) return;
+  let i = Q_FB ? Q_FB.i : steps.findIndex(s => !qStepDone(s)); const end = i < 0;
+  if (end) i = steps.length - 1;
+  const cur = steps[i];
+  if (!Q_FB && !end && cur.listen && qxOf(cur) === 'w'){ // mở lại trang lúc đang chờ nghe lại
+    const n = cur.keys.filter(k => S.qok && S.qok[k]).length; Q_FB = { i, ok: false, n, t: cur.keys.length, redo: true, say: 'Listen again and fix the ❌ answers.' }; }
+  $$('section.card.ex').forEach(sec => sec.classList.toggle('q-cur', !end && sec === cur.sec));
+  $$('.q-hide').forEach(x => x.classList.remove('q-hide'));
+  const inEx = steps.filter(s => s.sec === cur.sec), pos = inEx.indexOf(cur) + 1;
+  if (!end && cur.el !== cur.sec){
+    $$('[data-item]', cur.sec).forEach(el => { if (el !== cur.el) el.classList.add('q-hide'); });
+    $$('[data-fixrow]', cur.sec).forEach(el => { if (el.dataset.fixrow !== cur.id) el.classList.add('q-hide'); });
+    if (pos > 1) $$('.example', cur.sec).forEach(x => x.classList.add('q-hide')); // câu mẫu chỉ hiện ở câu đầu
+  }
+  // ô Grammar (grammarAfter): hiện từ bài đó trở đi, lần đầu tới thì tự mở; trước đó mở bằng nút 📘
+  const gc = $('.gramcard');
+  if (gc){ const show = !end && !!LESSON.grammarAfter && LESSON.ex.indexOf(cur.e) >= LESSON.grammarAfter;
+    if (show) gc.classList.add('q-show'); else if (!gc.dataset.user) gc.classList.remove('q-show');
+    if (show && !S.qgram){ S.qgram = 1; save(); const d = $('details.gram', gc); if (d) d.open = true; } }
+  const done = steps.filter(qStepDone).length;
+  top.innerHTML = `<div class="qt-row"><span class="qt-ex">${end ? '🏁 Finished' : `Ex ${exNo(cur.e)}${inEx.length > 1 ? ` · ${pos}/${inEx.length}` : ''}`}</span>`
+    + `<span class="qt-fire${(S.qs || 0) >= 2 ? ' hot' : ''}">🔥 ${S.qs || 0}</span>`
+    + (LESSON.grammar && LESSON.grammarAfter ? '<button type="button" class="qt-btn" id="qGram">📘 Grammar</button>' : '') + '</div>'
+    + `<div class="qt-track"><div class="qt-fill" style="width:${done / steps.length * 100}%"></div></div>`;
+  if (end){ qEnd(steps); return; }
+  const c = $('#qend'); if (c) c.remove();
+  if (Q_FB){
+    const fb = Q_FB;
+    bar.className = 'qbar ' + (fb.ok ? 'right' : 'wrong');
+    bar.innerHTML = `<div class="qb-in"><div class="qb-msg">${avHtml(AV || (lsGet(ME_KEY) || {}).av, 'qav')}<div><b>${fb.ok ? '✅ ' : '❌ '}${esc(fb.say)}</b>`
+      + `${fb.t > 1 ? `<div class="qb-sub">${fb.n}/${fb.t} correct</div>` : ''}${fb.ok && (S.qs || 0) >= 3 ? `<div class="qb-sub">🔥 ${S.qs} in a row!</div>` : ''}</div></div>`
+      + (fb.redo ? '<button type="button" class="btn qb-btn" id="qRedo">🎧 Try again</button>' : '<button type="button" class="btn qb-btn" id="qNext">Continue →</button>') + '</div>';
+    if (cur.el !== cur.sec){ cur.el.classList.toggle('q-ok', fb.ok); cur.el.classList.toggle('q-bad', !fb.ok); }
+    return;
+  }
+  const ready = qStepReady(cur), redo = cur.listen && qxOf(cur) === 'r';
+  bar.className = 'qbar';
+  bar.innerHTML = `<div class="qb-in"><div class="qb-msg qb-hint">${redo ? '🎧 Listen again. Fix the answers without ✅, then tap Check.'
+      : cur.listen ? (ready ? 'Ready? Tap Check.' : '🎧 Listen and answer, then tap Check.') : ready ? 'Ready? Tap Check.' : 'Answer, then tap Check.'}</div>`
+    + `<button type="button" class="btn qb-btn" id="qCheck"${ready ? '' : ' disabled'}>Check</button></div>`;
+}
+function qCheck(){
+  const steps = qSteps(), i = steps.findIndex(s => !qStepDone(s)); if (i < 0 || Q_FB) return;
+  const s = steps[i]; if (!qStepReady(s)) return;
+  ['ql', 'qok', 'qa1', 'qv', 'qx'].forEach(f => { S[f] = S[f] || {}; });
+  let n = 0; const t = s.keys.length;
+  if (s.listen && qxOf(s) === 'r'){ // nghe lần 2: khoá, hiện đáp án (không tính chuỗi 🔥)
+    s.keys.forEach(k => { S.ql[k] = 1; S.qv[k] = 1; if (isOk(qOf(k))) n++; });
+    S.qx[s.id] = 'v'; Q_FB = { i, ok: n === t, n, t, say: n === t ? 'All fixed! Well done!' : 'Here are the answers.' };
+  } else {
+    s.keys.forEach(k => { const q = qOf(k), ok = isOk(q); S.ql[k] = 1; S.qok[k] = ok;
+      S.qa1[k] = { ans: ansText(q), v: S.a[k] == null ? null : JSON.parse(JSON.stringify(S.a[k])) }; if (ok) n++; });
+    const ok = n === t;
+    S.qs = ok ? (S.qs || 0) + 1 : 0; S.qbest = Math.max(S.qbest || 0, S.qs);
+    if (!s.listen || ok){ s.keys.forEach(k => { S.qv[k] = 1; }); if (s.listen) S.qx[s.id] = 'v'; } // không phải bài nghe → hiện đáp án ngay
+    else S.qx[s.id] = 'w';
+    Q_FB = { i, ok, n, t, redo: s.listen && !ok, say: s.listen && !ok ? 'Listen again and fix the ❌ answers.' : qPick(ok ? Q_RIGHT : Q_WRONG) };
+  }
+  save(); sfx(Q_FB.ok ? 'ok' : 'bad');
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  paintAll();
+  const w = s.keys.find(k => !isOk(qOf(k))), el = w && keyEl(w); // câu ❌ đầu tiên (đáp án / gợi ý ngay cạnh)
+  setTimeout(() => (el || s.el).scrollIntoView({ behavior: 'smooth', block: 'center' }), 60);
+}
+function qRedo(){ // bài nghe sai → mở lại câu sai, nghe lại rồi Check lần 2
+  if (!Q_FB) return; const s = qSteps()[Q_FB.i]; if (!s || !s.listen) return;
+  S.qx[s.id] = 'r'; S.qr = S.qr || {};
+  s.keys.filter(k => !S.qok[k]).forEach(k => { delete S.ql[k]; S.qr[k] = 1; });
+  Q_FB = null; save(); paintAll();
+  const w = s.keys.find(k => !S.ql[k]), el = w && keyEl(w);
+  if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60);
+}
+function qNext(){
+  if (!Q_FB) return; const steps = qSteps(), prev = steps[Q_FB.i]; Q_FB = null;
+  if (prev) prev.el.classList.remove('q-ok', 'q-bad'); stopAllAudio();
+  const nx = steps.find(s => !qStepDone(s));
+  if (prev && (!nx || nx.sec !== prev.sec)){ confetti(60); toast(`🎉 Exercise ${exNo(prev.e)} done!`, 1600); }
+  if (prev && nx && nx.sec !== prev.sec){ const gc = $('.gramcard'), d = gc && $('details.gram', gc); if (d && LESSON.ex.indexOf(prev.e) >= LESSON.grammarAfter){ d.open = false; delete gc.dataset.user; } } // ô Grammar gập lại khi sang bài mới
+  paintAll();
+  if (nx) setTimeout(() => { const newEx = !prev || nx.sec !== prev.sec, sp = !newEx && nx.e.split && $('.split', nx.sec), t = newEx ? nx.sec : sp || nx.el;
+    t.scrollIntoView({ behavior: 'smooth', block: newEx || sp ? 'start' : 'center' }); // bài đọc song song: giữ cả bài đọc + câu hỏi trong màn
+    const inp = $$('input.txt', nx.el).find(x => !x.disabled); if (inp) inp.focus({ preventScroll: true }); }, 60);
+}
+function qEnd(steps){
+  const keys = steps.flatMap(s => s.keys), ok = keys.filter(k => S.qok && S.qok[k]).length, p = keys.length ? ok / keys.length : 1;
+  const stars = p >= .9 ? 3 : p >= .7 ? 2 : 1, bar = $('#qbar');
+  let card = $('#qend');
+  if (!card){ card = document.createElement('section'); card.id = 'qend'; card.className = 'card'; $('#work').appendChild(card);
+    if (!qEnd.shown){ qEnd.shown = 1; confetti(); sfx('win'); } }
+  card.innerHTML = `<div class="qe-av">${avHtml(AV || (lsGet(ME_KEY) || {}).av, 'qav big')}</div><h2>${stars === 3 ? 'Amazing!' : stars === 2 ? 'Well done!' : 'Good effort!'}</h2>`
+    + `<div class="qe-stars">${'⭐'.repeat(stars)}<span class="dim">${'⭐'.repeat(3 - stars)}</span></div>`
+    + `<div class="qe-st"><div><b>${ok}/${keys.length}</b><span>first try</span></div><div><b>🔥 ${S.qbest || 0}</b><span>best streak</span></div></div>`
+    + `<p class="muted">${ok < keys.length ? 'Submit your homework now.' : 'All correct! Submit your homework.'}</p>`;
+  bar.className = 'qbar right';
+  bar.innerHTML = `<div class="qb-in"><div class="qb-msg">${avHtml(AV || (lsGet(ME_KEY) || {}).av, 'qav')}<b>🏁 All done!</b></div><button type="button" class="btn qb-btn" id="qSubmit">Submit ✔</button></div>`;
+  setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60);
+}
+function qSubmit(){
+  if (S.phase !== 'work' || !qSteps().every(qStepDone)) return;
+  stopAllAudio();
+  const at = new Date().toISOString(), fin = gradeNow(), items = {};
+  QS.forEach(q => { const a = (S.qa1 || {})[q.k] || { ans: ansText(q), v: null }; items[q.k] = { ans: a.ans, v: a.v, ok: !!(S.qok || {})[q.k] }; });
+  const ks = Object.keys(items), score = ks.filter(k => items[k].ok).length;
+  S.r1 = { at, leaves: S.leaves || 0, score, total: ks.length, items }; S.sid = makeSid(); S.quest = 1;
+  if (fin.score > score){ // nghe lại sửa đúng thêm → lần 2 = bài cuối (câu đúng lần 1 giữ nguyên)
+    ks.forEach(k => { if (items[k].ok) fin.items[k] = items[k]; });
+    S.r2 = { at, leaves: S.leaves || 0, score: ks.filter(k => fin.items[k].ok).length, total: ks.length, items: fin.items }; S.retryAt = at;
+  }
+  S.phase = 'done'; save(); paintAll(); window.scrollTo({ top: 0, behavior: 'smooth' });
+  send(); afterSubmit();
+}
+// gợi ý 💡 lúc đang chơi: câu sai đã hiện đáp án, hoặc câu nghe sai đang chờ nghe lại
+function qHints(){
+  if (!LESSON.quest || S.phase !== 'work') return;
+  const by = {};
+  QS.forEach(q => { const k = q.k, rev = S.qv && S.qv[k];
+    const show = (rev && !isOk(q)) || (!rev && S.qok && S.qok[k] === false && (qLocked(k) || (S.qr && S.qr[k])));
+    if (show && q.h){ const id = q.e.id + '-' + q.it.n; (by[id] = by[id] || []).push(q); } });
+  Object.entries(by).forEach(([id, qs]) => { const f = $(`[data-fix="${id}"]`); if (!f) return;
+    f.innerHTML = qs.map(q => `<div class="again">💡 ${toks(q.it.t).length > 1 && q.e.type !== 'text' ? `<b>(${q.ti + 1})</b> ` : ''}${q.h}</div>`).join(''); });
+}
+document.addEventListener('keydown', ev => { // Enter ngoài ô gõ → Continue / Try again / Check
+  if (ev.key !== 'Enter' || ev.isComposing || !document.body.classList.contains('quest') || modalOpen()) return;
+  if (ev.target.closest && ev.target.closest('input,textarea,button,a,summary')) return;
+  const b = $('#qNext') || $('#qRedo') || $('#qCheck:not([disabled])') || $('#qSubmit'); if (b){ ev.preventDefault(); b.click(); }
+});
 
 /* ============ CHỐNG NỘP NHẦM + LINK LÀM LẠI CỦA CÔ ============ */
 // Còn trống quá tỉ lệ này thì không cho nộp lần 1; làm chưa đủ số phút này thì chưa cho nộp.
