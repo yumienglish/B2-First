@@ -252,6 +252,8 @@ body.retrying .part,body.retrying .tip{display:none}
 .ex.stack .opt{text-align:left;padding:6px 12px;line-height:1.45;font-size:16px}
 .ex.stack .it{line-height:1.6}
 .sents{display:flex;flex-direction:column;gap:6px;background:var(--brand-soft);border-radius:12px;padding:10px 12px;margin:6px 0 14px}
+.passage{background:var(--brand-soft);border-radius:12px;padding:12px 14px;margin:6px 0 14px;line-height:1.65}
+.passage p{margin:0 0 9px}.passage p:last-child{margin:0}
 .sent{display:flex;gap:10px;align-items:flex-start;line-height:1.55}
 .sent b{flex:none;width:26px;height:26px;border-radius:8px;background:var(--brand);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:14.5px}
 .ptext .ch .opt{padding:3px 9px;min-width:34px}

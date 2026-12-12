@@ -488,6 +488,7 @@ function exHead(e){
     ${e.ai ? aiImg(e.ai) : ''}
     ${e.box && e.type !== 'label' && !e.drag && !e.side ? `<div class="wordbox">${e.box.map(w => w.startsWith('~') ? `<s>${unv(w.slice(1))}</s>` : `<span>${vt(w)}</span>`).join('')}</div>` : ''}
     ${e.img ? `<img class="eximg" src="img/${e.img}" alt="" loading="lazy">` : ''}
+    ${e.passage ? `<div class="passage">${e.passage.map(p => `<p>${vt(p)}</p>`).join('')}</div>` : ''}
     ${e.sents && !e.drag ? `<div class="sents">${e.sents.map((s, j) => `<div class="sent"><b>${'ABCDEFGH'[j]}</b><span>${vt(s)}</span></div>`).join('')}</div>` : ''}
 `;
 }
