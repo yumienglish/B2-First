@@ -62,7 +62,7 @@ function afterSubmit(){
 
 /* ---------- Số liệu tổng (sao, từ, chuỗi tuần, ôn từ) ---------- */
 function gameData(){
-  const weeks = Object.keys(LESSONS).map(Number).filter(w => w <= OPEN_WEEK).sort((a, b) => a - b);
+  const weeks = Object.keys(LESSONS).map(Number).filter(w => w <= OPEN_WEEK && w >= startWeek()).sort((a, b) => a - b);
   const states = [];
   weeks.forEach(w => lessonsOf(w).forEach((L, i) => states.push({ w, b: i + 1, L, s: lsGet(storeKey(w, i + 1)) || {} })));
   const rev = Object.assign({ plays: 0, best: 0, stars: 0, days: {} }, lsGet(REV_KEY) || {});

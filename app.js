@@ -215,6 +215,8 @@ const YA_OPTS = { mascot: 'img/ui/mascot-1.webp', title: 'B2 First Adventure �
   theme: { bg: 'radial-gradient(900px 520px at 0% -5%,rgba(255,46,136,.28),transparent 60%),radial-gradient(900px 620px at 105% 5%,rgba(34,227,255,.22),transparent 60%),#0b0f1e',
     card: 'linear-gradient(180deg,#1b2246,#141a33)', text: '#e9edff', acc: '#ff2e88', acc2: '#8f6cf6', ring: 'rgba(34,227,255,.28)',
     font: 'Nunito,system-ui,sans-serif', head: 'Rajdhani,"Chakra Petch",Nunito,system-ui,sans-serif', dark: true } };
+// Em vào lớp giữa chừng: máy chủ gửi me.start (START_WEEKS trong Code.gs) → trang chủ chỉ hiện từ tuần đó. Không quá tuần đang mở.
+const startWeek = () => { const m = YA && YA.me(); return Math.min(Number(m && m.start) || 1, OPEN_WEEK); };
 const yaChar = () => { const m = YA && YA.me(); return !!(m && /^teen:\{/.test(m.avatar || '')); }; // đã có nhân vật tủ đồ
 function yaSync(){ // tên + lớp lấy theo tài khoản; có nhân vật thì avatar = nhân vật
   const m = YA && YA.me(); if (!m) return;
