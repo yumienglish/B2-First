@@ -144,6 +144,7 @@ function revengePool(){
       const r1 = s.r1.items[q.k]; if (!r1 || r1.ok) return;
       const id = `w${w}-${i + 1}:${q.k}`; if (st.beaten[id]) return;
       if (q.e.type === 'speak' || q.e.track || (q.e.sents && !q.e.drag)) return;
+      if (q.it.snd && q.tok.kind === 'ch') return; // câu nghe có audio riêng (Listening Part 1…): trong trận không có audio → bỏ (QA 19/12)
       pool.push(Object.assign(q, { id, w, ult: !!(s.r2 && s.r2.items[q.k] && !s.r2.items[q.k].ok) }));
     });
   }));
@@ -192,7 +193,7 @@ function battleSentence(q){
   s = plain(s).replace(/\s+([’'](?:re|s|m|ll|ve|d|t)\b)/g, '$1'); // "we ’re" → "we’re"
   // đoạn văn / câu có nhiều chỗ trống: chỉ lấy câu chứa chỗ đang hỏi
   if (q.e.type === 'text' || toks(q.it.t).length > 1){
-    const ss = s.split(/(?<=[.!?:’])\s+/), j = ss.findIndex(x => x.includes('\u0001'));
+    const ss = s.split(/(?<=[.!?:]|[.!?]’)\s+/) /* ’ chỉ tách khi là dấu đóng ngoặc sau . ! ? (không tách “years’ time”) */, j = ss.findIndex(x => x.includes('\u0001'));
     if (j >= 0) s = (j > 0 && ss[j].trim().startsWith('\u0001') ? ss[j - 1] + ' ' : '') + ss[j];
   }
   const only = s.replace(/\u0002[^\u0003]*\u0003/, '').replace('\u0001', '').trim() === '';

@@ -534,6 +534,7 @@ function paintSlots(){
     c.classList.toggle('off', !(S.phase === 'work' || S.phase === 'retry'));
   });
 }
+const trv = s => `<small class="tr">${s}</small>`; // dòng dịch nhỏ trong toast (QA 19/12: trước đây chưa khai báo → lỗi JS khi chuyển thẻ)
 function setSlot(k, v){
   if (!slotOpen(k)) return;
   const moved = [];
