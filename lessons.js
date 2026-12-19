@@ -1481,7 +1481,7 @@ const LESSONS = {
         ] },
 
       /* Bài 5 (Grammar ex 4): nhìn tranh (ảnh sách, cắt từng ô img/ai/u5-pic-1…8). Thêm động từ gợi ý trong ngoặc cho rõ. Bỏ ex 3 */
-      { id: 'g4', type: 'list', pics: [1, 2, 3, 4, 5, 6, 7, 8].map(i => 'u5-pic-' + i),
+      { id: 'g4', type: 'list', pics: [1, 2, 3, 4, 5, 6, 7, 8].map(i => 'u5-pic-' + i), picWide: true,
         title: 'Look at the pictures. Use the <b>present continuous</b>, <b>will</b> or <b>will be + -ing</b>.',
         how: '👉 Look at each picture first.',
         examples: [ 'I expect my parents [[will give]] (give) me books again for my birthday.' ],
