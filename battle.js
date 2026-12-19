@@ -144,7 +144,7 @@ function revengePool(){
       const r1 = s.r1.items[q.k]; if (!r1 || r1.ok) return;
       const id = `w${w}-${i + 1}:${q.k}`; if (st.beaten[id]) return;
       if (q.e.type === 'speak' || q.e.track || (q.e.sents && !q.e.drag)) return;
-      if (q.it.snd && q.tok.kind === 'ch') return; // câu nghe có audio riêng (Listening Part 1…): trong trận không có audio → bỏ (QA 19/12)
+      if (q.it.snd) return; // câu có audio riêng (Listening Part 1, dictation…) cần nghe mới làm được, trong trận không có audio → bỏ như bài nghe (QA 19–20/12)
       pool.push(Object.assign(q, { id, w, ult: !!(s.r2 && s.r2.items[q.k] && !s.r2.items[q.k].ok) }));
     });
   }));

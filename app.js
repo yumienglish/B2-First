@@ -545,7 +545,7 @@ function setSlot(k, v){
   if (v && el){ sfx('pop'); el.classList.remove('popin'); void el.offsetWidth; el.classList.add('popin'); }
   moved.forEach(q => {
     const w = qOf(k).e.sents ? 'Sentence' : 'Word';
-    toast(`↪️ ${w} ${esc(v)} moved from gap ${esc(q.label)}${trv(`Câu ${esc(v)} đã chuyển khỏi chỗ trống ${esc(q.label)} – chỗ đó giờ trống.`)}`, 3000);
+    toast(`↪️ ${w} ${esc(v)} moved from gap ${esc(q.label)}${trv(`${qOf(k).e.sents ? 'Câu' : 'Từ'} ${esc(v)} đã chuyển khỏi chỗ trống ${esc(q.label)} – chỗ đó giờ trống.`)}`, 3000);
     const o = $(`.slot[data-k="${q.k}"]`); if (o){ o.classList.remove('flash'); void o.offsetWidth; o.classList.add('flash'); }
   });
 }
