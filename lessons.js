@@ -20,12 +20,12 @@
      box = khung từ (~ = từ đã dùng ở ví dụ) · only = chỉ chấp nhận từ trong khung · sents = câu A–G (Reading Part 6)
      track = audio trong audio/ · img = ảnh trong img/ · tip = mẹo làm bài
    ===================================================================== */
-// tuần 2 = Grammar Unit 2 (mở 24/11) · tuần 3 = Grammar Unit 3 + Vocabulary Unit 27 (mở 1/12)
+// tuần 2 = Grammar Unit 2 (mở 24/11) · tuần 3 = Grammar Unit 3 + Vocabulary Unit 27 (mở 1/12) · tuần 4 = G4 + V28 (13/12) · tuần 5 = G5 + V29 (26/12)
 /* ---- MỞ TUẦN ----
    OPEN_WEEK_SET = tuần mở tay (như trước đây). OPEN_DATES = ngày TỰ MỞ từng tuần (0h giờ Việt Nam), VD { 3: '2026-12-01', 4: '2026-12-08' }:
    đến ngày đó tuần tự mở, không cần sửa số. Chỉ tự mở khi tuần đó đã có bài. Tuần chưa mở vẫn xem trước được bằng ?preview. */
 const OPEN_WEEK_SET = 3;
-const OPEN_DATES = { 4: '2026-12-13' }; // cô duyệt OK 12/12 → tuần 4 (G4 + V28) + Boss 1 tự mở 0h 13/12
+const OPEN_DATES = { 4: '2026-12-13', 5: '2026-12-26' }; // tuần 4 (G4 + V28) + Boss 1 tự mở 0h 13/12 · cô chọn 19/12: tuần 5 (G5 + V29) tự mở 0h 26/12
 
 // Máy chủ nhận bài (Code.gs dùng chung với các trang BTVN khác)
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyAom9bBpL0ms0VD7_bz5w691011llkFzttYSjKDyRyMCjLLeUZ4EZGGJLtLMFWuiV4sA/exec';
@@ -359,6 +359,59 @@ const VOCAB = {
   'lose your temper': { w: 'lose your temper', ipa: '/luːz jɔː ˈtempə/', vi: 'nổi nóng, mất bình tĩnh' },
   'distracted':     { w: 'distracted', ipa: '/dɪˈstræktɪd/', vi: 'mất tập trung, đầu óc để đâu đâu' },
   'publicity':      { w: 'publicity', ipa: '/pʌbˈlɪsəti/', vi: 'quảng bá (cho phim, sản phẩm…)' },
+  /* ---- tuần 5: Grammar Unit 5 (Future 1) ---- */
+  'conference':     { w: 'conference', ipa: '/ˈkɒnfərəns/', vi: 'hội nghị, hội thảo' },
+  'youth hostel':   { w: 'youth hostel', ipa: '/ˈjuːθ hɒstl/', vi: 'nhà nghỉ giá rẻ cho thanh niên, khách du lịch' },
+  'enquiries':      { w: 'enquiries', ipa: '/ɪnˈkwaɪəriz/', vi: 'câu hỏi, yêu cầu thông tin' },
+  'ladder':         { w: 'ladder', ipa: '/ˈlædə/', vi: 'cái thang' },
+  'purse':          { w: 'purse', ipa: '/pɜːs/', vi: 'ví tiền (thường của nữ)' },
+  'ferry':          { w: 'ferry', ipa: '/ˈferi/', vi: 'phà, tàu chở khách qua sông / biển' },
+  'field trip':     { w: 'field trip', ipa: '/ˈfiːld trɪp/', vi: 'chuyến đi thực tế (học ngoài lớp)' },
+  'tutor':          { w: 'tutor', ipa: '/ˈtjuːtə/', vi: 'giảng viên hướng dẫn, gia sư' },
+  'rural':          { w: 'rural', ipa: '/ˈrʊərəl/', vi: 'thuộc nông thôn' },
+  'remote':         { w: 'remote', ipa: '/rɪˈməʊt/', vi: 'xa xôi, hẻo lánh' },
+  'cliff':          { w: 'cliff', ipa: '/klɪf/', vi: 'vách đá (dốc đứng, thường ven biển)' },
+  'repellent':      { w: 'repellent', ipa: '/rɪˈpelənt/', vi: 'thuốc xua côn trùng (insect repellent)' },
+  'accommodation':  { w: 'accommodation', ipa: '/əˌkɒməˈdeɪʃn/', vi: 'chỗ ở' },
+  'concentrate':    { w: 'concentrate', ipa: '/ˈkɒnsntreɪt/', vi: 'tập trung (vào việc gì)' },
+  /* ---- tuần 5: Vocabulary Unit 29 (Looking back – the past, time) ---- */
+  'historian':      { w: 'historian', ipa: '/hɪˈstɔːriən/', vi: 'nhà sử học' },
+  'archaeology':    { w: 'archaeology', ipa: '/ˌɑːkiˈɒlədʒi/', vi: 'khảo cổ học' },
+  'archaeological': { w: 'archaeological', ipa: '/ˌɑːkiəˈlɒdʒɪkl/', vi: 'thuộc khảo cổ học' },
+  'archaeologist':  { w: 'archaeologist', ipa: '/ˌɑːkiˈɒlədʒɪst/', vi: 'nhà khảo cổ học' },
+  'prehistoric':    { w: 'prehistoric', ipa: '/ˌpriːhɪˈstɒrɪk/', vi: 'thời tiền sử (trước khi có chữ viết)' },
+  'prehistory':     { w: 'prehistory', ipa: '/ˌpriːˈhɪstri/', vi: 'thời tiền sử' },
+  'civilisation':   { w: 'civilisation', ipa: '/ˌsɪvəlaɪˈzeɪʃn/', vi: 'nền văn minh' },
+  'invade':         { w: 'invade', ipa: '/ɪnˈveɪd/', vi: 'xâm lược' },
+  'invasion':       { w: 'invasion', ipa: '/ɪnˈveɪʒn/', vi: 'cuộc xâm lược' },
+  'survive':        { w: 'survive', ipa: '/səˈvaɪv/', vi: 'sống sót, tồn tại' },
+  'survival':       { w: 'survival', ipa: '/səˈvaɪvl/', vi: 'sự sống còn, sự tồn tại' },
+  'evidence':       { w: 'evidence', ipa: '/ˈevɪdəns/', vi: 'bằng chứng' },
+  'monument':       { w: 'monument', ipa: '/ˈmɒnjumənt/', vi: 'đài tưởng niệm, công trình cổ' },
+  'records':        { w: 'records', ipa: '/ˈrekɔːdz/', vi: 'ghi chép, tài liệu lưu lại' },
+  'population':     { w: 'population', ipa: '/ˌpɒpjuˈleɪʃn/', vi: 'dân số; toàn bộ người dân một vùng' },
+  'inhabitants':    { w: 'inhabitants', ipa: '/ɪnˈhæbɪtənts/', vi: 'cư dân, người sống ở một nơi' },
+  'tribes':         { w: 'tribes', ipa: '/traɪbz/', vi: 'bộ lạc' },
+  'ancestors':      { w: 'ancestors', ipa: '/ˈænsestəz/', vi: 'tổ tiên' },
+  'settle down':    { w: 'settle down', ipa: '/ˌsetl ˈdaʊn/', vi: 'định cư, ổn định một chỗ' },
+  'beliefs':        { w: 'beliefs', ipa: '/bɪˈliːfs/', vi: 'niềm tin, tín ngưỡng' },
+  'historic':       { w: 'historic', ipa: '/hɪˈstɒrɪk/', vi: 'mang tính lịch sử, quan trọng (a historic day)' },
+  'historical':     { w: 'historical', ipa: '/hɪˈstɒrɪkl/', vi: 'thuộc về lịch sử, về quá khứ (a historical novel)' },
+  'in no time':     { w: 'in no time', ipa: '/ɪn ˈnəʊ taɪm/', vi: 'rất nhanh, ngay thôi' },
+  'from time to time': { w: 'from time to time', ipa: '/frəm ˌtaɪm tə ˈtaɪm/', vi: 'thỉnh thoảng' },
+  'kill time':      { w: 'kill time', ipa: '/ˌkɪl ˈtaɪm/', vi: 'giết thời gian (làm gì đó trong lúc chờ)' },
+  'take your time': { w: 'take your time', ipa: '/ˌteɪk jɔː ˈtaɪm/', vi: 'cứ từ từ, không cần vội' },
+  'cave paintings': { w: 'cave paintings', ipa: '/ˈkeɪv ˌpeɪntɪŋz/', vi: 'tranh vẽ trong hang động' },
+  'border':         { w: 'border', ipa: '/ˈbɔːdə/', vi: 'biên giới' },
+  'precise':        { w: 'precise', ipa: '/prɪˈsaɪs/', vi: 'chính xác' },
+  'gathering':      { w: 'gathering', ipa: '/ˈɡæðərɪŋ/', vi: 'hái lượm, thu gom' },
+  'crops':          { w: 'crops', ipa: '/krɒps/', vi: 'cây trồng, mùa màng' },
+  'sophisticated':  { w: 'sophisticated', ipa: '/səˈfɪstɪkeɪtɪd/', vi: 'phức tạp, tinh vi, phát triển cao' },
+  'orally':         { w: 'orally', ipa: '/ˈɔːrəli/', vi: 'bằng lời nói, truyền miệng' },
+  'trace':          { w: 'trace', ipa: '/treɪs/', vi: 'dấu vết' },
+  'generations':    { w: 'generations', ipa: '/ˌdʒenəˈreɪʃnz/', vi: 'thế hệ' },
+  'accounts':       { w: 'accounts', ipa: '/əˈkaʊnts/', vi: 'bản tường thuật, ghi chép về sự việc' },
+  'administration': { w: 'administration', ipa: '/ədˌmɪnɪˈstreɪʃn/', vi: 'bộ máy cai trị, chính quyền' },
 };
 
 /* ---------- BÀI HỌC THEO TUẦN ---------- */
@@ -1328,6 +1381,253 @@ const LESSONS = {
           { snd: 'u28-q6', t: 'You hear a voicemail message. What problem does the boy have? ((A. He’s had all his money stolen./*B. He needs {{a lift}} to the shop./C. He needs to borrow some money.))', h: 'Cậu đủ tiền mua đồ ăn, nhưng thiếu tiền cho việc gì?' },
           { snd: 'u28-q7', t: 'You hear two people talking about a new colleague. What does the man say about her? ((A. She often misses {{deadlines}}./B. She sometimes {{lose your temper|loses her temper}}./*C. She seems {{distracted}}.))', h: '“something on her mind…”, “hard to concentrate”.' },
           { snd: 'u28-q8', t: 'You hear an actor talking about her work. What does she find most difficult about it? ((*A. doing {{publicity}} interviews/B. wearing heavy make-up/C. remembering her words))', h: '“the promotion side of my work…”.' },
+        ] },
+    ],
+  }],
+
+  /* ===================== TUẦN 5 · bài 1 – Grammar Unit 5 Future (1) (soạn 19/12, tự mở 26/12) ===================== */
+  5: [{
+    kind: 'Grammar', icon: '📘', code: 'Unit 5', title: 'Future (1)',
+    copy: false,
+    quest: true, // chơi từng câu như tuần 4
+    newWords: ['conference', 'youth hostel', 'enquiries', 'ladder', 'purse', 'ferry',
+      'field trip', 'tutor', 'rural', 'remote', 'cliff', 'repellent', 'accommodation'],
+    // Ô Grammar đặt SAU 2 bài nghe mở đầu. Ví dụ KHÔNG trùng câu / động từ trong bài tập.
+    grammarAfter: 2,
+    grammar: `
+      <h4>1. Hiện tại đơn → lịch trình, thời gian biểu</h4>
+      <ul>
+        <li>Giờ tàu xe, phim, lớp học, trận đấu… đã in trên lịch: <i>The museum <b>opens</b> at 9 tomorrow.</i> · <i>Our English course <b>finishes</b> next Friday.</i></li>
+      </ul>
+      <h4>2. Hiện tại tiếp diễn → kế hoạch ĐÃ sắp xếp</h4>
+      <p class="fml">am / is / are + V-ing</p>
+      <ul>
+        <li>Đã hẹn, đã đặt vé, đã lên lịch với người khác: <i>I<b>’m meeting</b> Lan at the café tonight.</i> · <i>What <b>are</b> you <b>doing</b> on Sunday?</i></li>
+      </ul>
+      <h4>3. will + V</h4>
+      <p class="fml">(+) will / ’ll + V &nbsp;·&nbsp; (−) won’t + V &nbsp;·&nbsp; (?) Will … + V?</p>
+      <ul>
+        <li><b>Quyết định ngay lúc nói</b>: <i>The phone’s ringing – I<b>’ll answer</b> it.</i></li>
+        <li><b>Đoán, không chắc</b> (hay đi với <i>probably, maybe, I think, I expect, I hope</i>): <i>I think it<b>’ll rain</b> later.</i></li>
+        <li>⚠ <i>probably</i> đứng SAU <i>will</i> nhưng TRƯỚC <i>won’t</i>: <i>She<b>’ll probably</b> call.</i> · <i>She <b>probably won’t</b> call.</i></li>
+        <li>Điều chắc chắn sẽ tới, mình không quyết được: <i>I<b>’ll be</b> 16 next month.</i></li>
+      </ul>
+      <h4>4. Tương lai tiếp diễn</h4>
+      <p class="fml">will be + V-ing</p>
+      <ul>
+        <li>Việc <b>đang diễn ra</b> tại một thời điểm trong tương lai: <i>This time tomorrow I<b>’ll be sitting</b> in the exam room.</i></li>
+        <li>So sánh: <i>I<b>’m watching</b> the match at 8.</i> (hẹn bắt đầu lúc 8) ≠ <i>I<b>’ll be watching</b> the match at 8.</i> (lúc 8 giờ thì đang xem rồi)</li>
+      </ul>`,
+    ex: [
+      /* Bài 1 (Context listening 1–2): nghe nguyên 4 đoạn, ghép với tranh A–D (ảnh sách, img/u5-tom.jpg) */
+      { id: 'l2', type: 'list', track: 'u5-listening', img: 'u5-tom.jpg',
+        title: 'Listen to Tom’s four conversations. Which picture matches each conversation?',
+        how: '👉 Tap ▶ and listen to all four conversations. Then answer all 5 questions.',
+        items: [
+          { t: 'What is Tom’s job? ((a pilot/*a journalist/a hotel manager))', h: 'Claire hỏi Tom có đưa tin về hội nghị không; cuối bài Tom viết bài cho tờ báo.' },
+          { t: 'Conversation 1 → picture ((A/B/*C/D))', h: 'Tom nói chuyện điện thoại với Claire.' },
+          { t: 'Conversation 2 → picture ((A/*B/C/D))', h: 'Steve gặp Tom ngoài đường, Tom đang vội đi chơi cầu lông.' },
+          { t: 'Conversation 3 → picture ((A/B/C/*D))', h: 'Tom nhận phòng khách sạn.' },
+          { t: 'Conversation 4 → picture ((*A/B/C/D))', h: 'Gọi đồ uống với người phục vụ.' },
+        ] },
+
+      /* Bài 2 (Context listening 3): dictation TỪNG CÂU, mỗi câu 1 file audio (u5-d1…8 cắt từ u5-listening) */
+      { id: 'l3', type: 'list',
+        title: 'Dictation: listen and type the missing words.',
+        how: '👉 Tap ▶ to hear the sentence. Listen as many times as you like. Use short forms: <b>’m</b> = am, <b>’ll</b> = will.',
+        items: [
+          { snd: 'u5-d1', t: 'Tom: “… and my plane leaves Edinburgh on Tuesday at 11.05. It [[arrives]] at Amsterdam airport at 13.40.”', h: 'Giờ máy bay đến – theo lịch bay. 1 từ.' },
+          { snd: 'u5-d2', t: 'Tom: “It [[starts]] on Wednesday at 9.30, so you need to get there on Tuesday.”', h: 'Giờ hội nghị bắt đầu – theo chương trình. 1 từ.' },
+          { snd: 'u5-d3', t: 'Tom: “I [[’m playing|am playing]] badminton in a few minutes with Paul.”', h: 'Đã hẹn với Paul. 2 từ.' },
+          { snd: 'u5-d4', t: 'Tom: “Oh, sorry. I [[’ll be working|will be working]] then. I [[’m flying|am flying]] to a conference in Amsterdam tomorrow morning.”', h: ['Lúc đó (7 giờ tối mai) đang làm việc. 3 từ.', 'Đã đặt vé máy bay. 2 từ.'] },
+          { snd: 'u5-d5', t: 'Tom: “I’m not working then. I [[’m having|am having]] my eyes tested on Saturday afternoon, but I’m free the rest of the weekend.”', h: 'Đã có lịch hẹn khám mắt. 2 từ.' },
+          { snd: 'u5-d6', t: 'Tom: “I haven’t decided yet. I’m interviewing someone at 6.30 so I probably [[won’t be|will not be]] back in time. I think I [[’ll get|will get]] a meal in town.”', h: ['Đoán, không chắc (probably). Phủ định. 2 từ.', '“I think” → chưa chắc. 2 từ.'] },
+          { snd: 'u5-d7', t: 'Tom: “Oh, in the dining room, I think… no, actually, I [[’ll have|will have]] breakfast in my room, please.”', h: 'Đổi ý ngay lúc nói. 2 từ.' },
+          { snd: 'u5-d8', t: 'Tom: “In a hundred years’ time the world [[will be]] a very different place. There’ll be millions more people but there [[won’t be|will not be]] much oil available for energy. And people [[will live]] much longer.”', h: ['Dự đoán chung về tương lai. 2 từ.', 'Dự đoán, phủ định. 2 từ.', 'Dự đoán. 2 từ.'] },
+        ] },
+
+      /* Bài 3 (Grammar ex 1): email – chọn hiện tại đơn (lịch trình) hay hiện tại tiếp diễn (kế hoạch) */
+      { id: 'g1', type: 'text',
+        title: 'Choose the correct verb forms.',
+        how: '👉 Timetable → <b>present simple</b> · Arranged plan → <b>present continuous</b>.',
+        paras: [
+          { t: 'Hi Mark,' },
+          { t: 'Why don’t you come with us to Yorkshire? It’s all arranged. Jo <span class="exv">is coming</span> to my house at six so we can go to the station together. The train ((*doesn’t leave/isn’t leaving)) until 6.45 but we don’t want to be late. It ((*stops/is stopping)) a lot on the way so it ((*doesn’t arrive/isn’t arriving)) until three in the afternoon.',
+            h: ['Giờ tàu chạy – theo lịch.', 'Tàu dừng nhiều ga – theo lịch.', 'Giờ tàu đến – theo lịch.'] },
+          { t: 'We ((stay/*are staying)) in a {{youth hostel}} and we ((spend/*are spending)) five days there. We can catch a bus some of the way from the station but it ((*doesn’t go/isn’t going)) all the way so we have to walk the last two miles from the village.',
+            h: ['Đã đặt chỗ – kế hoạch của nhóm.', 'Kế hoạch đã sắp xếp.', 'Tuyến xe buýt cố định – theo lịch.'] },
+          { t: 'We ((have/*are having)) breakfast and our evening meal at the youth hostel. It’s in a beautiful spot with lots to see. On the way back we need to set off early as there’s only one bus and it ((*leaves/is leaving)) at 8.30. The train back is faster so it ((*arrives/is arriving)) just after lunch.',
+            h: ['Đã đặt bữa ăn – kế hoạch.', 'Giờ xe buýt – theo lịch.', 'Giờ tàu đến – theo lịch.'] },
+          { t: 'Let us know if you can come.<br>Leo' },
+        ] },
+
+      /* Bài 4 (Grammar ex 2): hội thoại – hiện tại tiếp diễn hay will */
+      { id: 'g2', type: 'list',
+        title: 'Complete the dialogues. Use the <b>present continuous</b> or <b>will</b>.',
+        how: '👉 Arranged plan → <b>’m / ’re / ’s + -ing</b> · Decided now / not sure → <b>will</b>.',
+        examples: [ '<b>Tim:</b> To the cinema. Wait for me. I think I [[’ll come]] (come) with you.' ],
+        items: [
+          { t: 'From next week all {{enquiries}} should be sent to Mary because Frances [[is leaving|’s leaving]] (leave) on Friday.', h: 'Việc nghỉ đã được sắp xếp.' },
+          { t: '<b>Rachel:</b> I [[’m giving|am giving]] (give) Sophie a CD for her birthday. What [[are you giving]] (you / give) her?<br><b>Fiona:</b> I [[’ll probably get|will probably get]] (probably get) her a new {{purse}}. She keeps losing money from her old one.',
+            h: ['Đã mua quà rồi – kế hoạch.', 'Hỏi về kế hoạch của Fiona.', 'Chưa chắc (probably). Nhớ vị trí của “probably”.'] },
+          { t: '<b>John:</b> I need to finish packing today because we [[’re moving|are moving]] (move) tomorrow and there’s still lots to do.<br><b>Peter:</b> Don’t worry. I [[’ll come|will come]] (come) round tonight and help you.',
+            h: ['Chuyển nhà ngày mai – đã sắp xếp.', 'Peter quyết định ngay lúc nói.'] },
+          { t: '<b>James:</b> Never walk under a {{ladder}} or you [[’ll have|will have]] (have) ten years’ bad luck.<br><b>Kay:</b> Rubbish!', h: 'Một lời dự đoán (mê tín).' },
+          { t: 'Details of the president’s visit are now confirmed. He [[’s staying|is staying]] (stay) at the Castle Hotel for two days.', h: '“now confirmed” → đã sắp xếp.' },
+          { t: '<b>Assistant:</b> We have milk chocolate, plain chocolate, with nuts, with fruit.<br><b>Man:</b> Er … what a lot of choice! I [[’ll have|will have]] (have) a bar of milk chocolate, please.', h: 'Quyết định ngay lúc nói.' },
+          { t: '<b>Sarah:</b> [[Are you doing]] (you / do) anything special next Saturday?<br><b>Lee:</b> Yes, I am. My cousin [[is arriving|’s arriving]] (arrive) from Italy so I [[’m driving|am driving]] (drive) to the airport in the afternoon to meet him.',
+            h: ['Hỏi về kế hoạch. Lee trả lời “Yes, I am.”', 'Lịch đến đã biết.', 'Kế hoạch đã sắp xếp.'] },
+          { t: '<b>Carol:</b> Have you finished that book I lent you?<br><b>Sam:</b> Oh, sorry. I forgot all about it. I [[’ll get|will get]] (get) it now.', h: 'Quyết định ngay lúc nói.' },
+        ] },
+
+      /* Bài 5 (Grammar ex 4): nhìn tranh (ảnh sách, cắt từng ô img/ai/u5-pic-1…8). Thêm động từ gợi ý trong ngoặc cho rõ. Bỏ ex 3 */
+      { id: 'g4', type: 'list', pics: [1, 2, 3, 4, 5, 6, 7, 8].map(i => 'u5-pic-' + i),
+        title: 'Look at the pictures. Use the <b>present continuous</b>, <b>will</b> or <b>will be + -ing</b>.',
+        how: '👉 Look at each picture first.',
+        examples: [ 'I expect my parents [[will give]] (give) me books again for my birthday.' ],
+        items: [
+          { t: 'Sam [[is seeing|’s seeing|is visiting|’s visiting]] (see) the doctor tomorrow morning at ten o’clock, so he can’t meet us then.', h: 'Đã có lịch hẹn bác sĩ → hiện tại tiếp diễn.' },
+          { t: 'My grandfather [[will be|’ll be]] (be) eighty on his next birthday.', h: 'Chắc chắn sẽ tới, không ai quyết được.' },
+          { t: 'I think I [[’ll be|will be|’ll become|will become]] (be) a teacher when I grow up.', h: '“I think” → chưa chắc.' },
+          { t: 'At midday tomorrow I [[’ll be flying|will be flying]] (fly) over the Atlantic.', h: 'Lúc 12 giờ trưa mai đang ở trên máy bay → đang diễn ra.' },
+          { t: 'This time next week we [[’ll be skiing|will be skiing]] (ski) in Austria.', h: '“This time next week” → đang diễn ra lúc đó.' },
+          { t: 'We [[’re going|are going|’re travelling|are travelling|’re traveling|are traveling|’re sailing|are sailing]] (go) to Ireland by {{ferry}} this summer.', h: 'Đã đặt vé – kế hoạch.' },
+          { t: 'Maybe my father [[will lend|’ll lend|will give|’ll give]] (lend) me the money I need.', h: '“Maybe” → chưa chắc.' },
+        ] },
+
+      /* Bài 6 – Exam practice: Listening Part 2 (G&VFirst_08 cắt bỏ phần giới thiệu, giữ 1 lần nghe; em tự nghe lại tuỳ ý). Bỏ Grammar focus task */
+      { id: 'lis2', type: 'list', track: 'u5-exam', part: 'Exam practice',
+        title: 'Listening Part 2: a {{tutor}} talks about a geography {{field trip}} to New Zealand. Complete the sentences.',
+        how: '👉 Tap ▶ and listen. Write a word or short phrase in each gap.',
+        tip: 'Nghe từ <b>đồng nghĩa</b> với các từ quanh chỗ trống: câu hỏi có <i>most students</i> → bài nghe có thể nói <i>our students usually…</i>',
+        items: [
+          { t: 'New Zealand was chosen because of the range of [[landscapes]] which can be seen.', h: 'Không chỉ có núi mà còn núi lửa, biển… Danh từ số nhiều.' },
+          { t: 'The first week {{concentrate|concentrates}} on changes in [[agriculture]] over the last thirty years.', h: 'Ngành vẫn là nơi tạo nhiều việc làm nhất: nuôi cừu → bò, hươu.' },
+          { t: 'The second week is spent studying the [[beaches]] on the west coast.', h: '“our main focus will be…”.' },
+          { t: 'There is a limited chance of seeing a particular kind of [[penguin|penguins]] on the boat trip.', h: '“You might be lucky and catch sight of…”.' },
+          { t: 'People are often not prepared for the [[insects]] on the west coast.', h: '“What they don’t expect is…” – cần thuốc xua.' },
+          { t: 'Students should try to take a photograph of the [[sunset|sunsets]] if possible.', h: '“I hope you’ll get some good shots of…”.' },
+          { t: 'Students need to write a [[questionnaire]] before they leave for New Zealand.', h: '“make sure you prepare that this week” – bảng câu hỏi.' },
+          { t: 'Most students choose to go [[walking]] on their free weekend.', h: 'Rẻ hơn và ngắm cảnh được nhiều hơn.' },
+          { t: 'Everyone needs to bring at least one [[notebook|note book]] with them.', h: '“a minimum of one…” – loại có bìa cứng.' },
+          { t: '{{accommodation|Accommodation}} will be in [[tents]] for most of the trip.', h: '“the majority of which will be spent in…” – 4 người mỗi cái.' },
+        ] },
+    ],
+  }, {
+  /* ===================== TUẦN 5 · bài 2 – Vocabulary Unit 29 Looking back ===================== */
+    kind: 'Vocabulary', icon: '🏛️', code: 'Unit 29', title: 'Looking back',
+    quest: true,
+    // chép vở: từ chính + từ là đáp án (hiện sau khi nộp)
+    newWords: ['historian', 'archaeology', 'prehistoric', 'civilisation', 'invade', 'survive', 'evidence', 'monument'],
+    newWordsAfter: ['records', 'population', 'inhabitants', 'tribes', 'ancestors', 'settle down', 'beliefs', 'archaeologist',
+      'invasion', 'survival', 'historic', 'historical', 'in no time', 'from time to time', 'kill time', 'take your time'],
+    ex: [
+      /* Bài 1 (1.1 + 1.2): nghe thầy giáo nói về 2 bức ảnh (ảnh sách img/u29-photos.jpg) */
+      { id: 'v12', type: 'list', track: 'u29-teacher', img: 'u29-photos.jpg',
+        title: 'Listen to a teacher talking about the photos. Complete the information.',
+        how: '👉 Tap ▶ and listen. Then answer all 5 questions.',
+        examples: [ 'A – Location: [[France]]' ],
+        items: [
+          { t: 'A – Age: about [[17,000|17000|seventeen thousand]] years', h: 'Nghe “at least … years ago”. Viết số.' },
+          { t: 'A – Why did people paint these animals? ((They wanted to decorate their homes./*Animals were the means of their survival./They wanted to teach children to draw.))', h: 'Người xưa sống nhờ săn bắt thú.' },
+          { t: 'B – Location: [[China]]', h: 'The Great Wall of …' },
+          { t: 'B – Age: about [[2,000|2000|two thousand]] years', h: '“which was built about … years ago”. Viết số.' },
+          { t: 'B – Why was it built? ((to show the emperor’s power/*to protect the border and stop invasion/as a road for traders))', h: '“originally built to protect…”.' },
+        ] },
+
+      /* Bài 2 (2.1): bài đọc Brittany – chọn từ đúng */
+      { id: 'v21', type: 'text',
+        title: 'The early history of Brittany (France): choose the correct words.',
+        how: '👉 Read the whole text first.',
+        tip: '<b>history</b> = mọi việc đã xảy ra trong quá khứ · <b>story</b> = câu chuyện (kể để giải trí), hoặc một bản tin.',
+        paras: [
+          { t: 'We have {{archaeological}} <span class="exv">evidence</span> that people were living in Brittany, in north-western France, about 12,000 years ago. This period is known as {{prehistory}}, and there are no written ((catalogues/*records)) which go back this far, although the stone circles and {{monument|monuments}} that the people built are still standing today in places like Carnac. The ((*population/community)) must have been very small in these {{prehistoric}} times. Historians have no {{precise}} ((scores/*figures)), but there were certainly far fewer ((residents/*inhabitants)) than there are today. They belonged to different Celtic ((*tribes/teams)) and they are the ((*ancestors/relatives)) of modern French people. They survived by ((*hunting/chasing)) animals and {{gathering}} berries and fruit in the wild.',
+            h: ['Tài liệu ghi chép bằng chữ.', 'Toàn bộ số người sống ở vùng đó.', 'Con số (thống kê).', 'Người sống ở một nơi (thời xưa, không phải “người thuê nhà”).', 'Nhóm người cùng gốc thời xưa.', 'Tổ tiên (rất xa xưa), không phải họ hàng.', 'Bắt thú để ăn.'] },
+          { t: 'About 4,000 years ago, people in Brittany began to ((keep/*settle)) down rather than constantly moving around, and farming techniques improved. People began to grow {{crops}} and keep animals to provide meat, wool and milk. They also made ((*tools/gadgets)) out of iron, and this period is known as the Iron Age. The people of this time had quite {{sophisticated}} ((*beliefs/opinions)) and a strong tradition of telling ((histories/*stories)) {{orally}}, but they left no {{trace}} of a written language behind.',
+            h: ['… down = định cư một chỗ.', 'Dụng cụ làm bằng sắt (gadgets = đồ điện tử nhỏ).', 'Niềm tin, tín ngưỡng.', 'Kể chuyện truyền miệng.'] },
+        ] },
+
+      /* Bài 3 (2.2, phần danh từ): họ từ – người + tính từ */
+      { id: 'v22a', type: 'table',
+        title: 'Word building: complete the table.',
+        how: '👉 Type the missing words. <b>-</b> = no word.',
+        cols: ['Noun', 'Person', 'Adjective'],
+        examples: [ ['history', 'historian', 'historical / historic'] ],
+        items: [
+          { cells: ['prehistory', '-', '[[prehistoric]]'], h: 'Giống “historic”, thêm tiền tố.' },
+          { cells: ['archaeology', '[[archaeologist]]', '[[archaeological]]'], h: ['Đuôi -ist.', 'Đuôi -ical.'] },
+          { cells: ['evidence', '-', '[[evident]]'], h: 'Đổi đuôi -ence → -ent.' },
+          { cells: ['politics', '[[politician]]', '[[political]]'], h: ['Đuôi -ian (chính trị gia).', 'Đuôi -al.'] },
+          { cells: ['presidency', '[[president]]', '[[presidential]]'], h: ['Bỏ -cy, thêm -t.', 'Đuôi -tial.'] },
+        ] },
+
+      /* Bài 4 (2.2, phần động từ): danh từ + người. 19/12: bỏ ô “civilian” (đáp án sách có nhưng không phải “người đi khai hoá”) */
+      { id: 'v22b', type: 'table',
+        title: 'Word building: from verb to noun and person.',
+        how: '👉 Type the missing words. <b>-</b> = no word.',
+        cols: ['Verb', 'Noun', 'Person'],
+        examples: [ ['populate', '[[population]]', '-'] ],
+        items: [
+          { cells: ['civilise', '[[civilisation|civilization]]', '-'], h: 'Đuôi -isation (nền văn minh).' },
+          { cells: ['invade', '[[invasion]]', '[[invader]]'], h: ['Đổi -de → -sion.', 'Đuôi -er.'] },
+          { cells: ['reside', '[[residence]]', '[[resident]]'], h: ['Đuôi -ence (nơi ở).', 'Đuôi -ent (cư dân).'] },
+          { cells: ['believe', '[[belief]]', '[[believer]]'], h: ['Đổi -ve → -f.', 'Đuôi -er.'] },
+          { cells: ['survive', '[[survival]]', '[[survivor]]'], h: ['Đuôi -al.', 'Đuôi -or.'] },
+        ] },
+
+      /* Bài 5 (Error warning historic / historical) – thêm 4 câu luyện */
+      { id: 'v22c', type: 'list',
+        title: 'Choose <b>historic</b> or <b>historical</b>.',
+        how: '👉 <b>historic</b> = very important (a historic day) · <b>historical</b> = about the past (a historical novel).',
+        items: [
+          { t: 'Today is a ((*historic/historical)) day for our school – we won the national cup for the first time!', h: 'Một ngày rất quan trọng, sẽ được nhớ mãi.' },
+          { t: 'My sister loves reading ((historic/*historical)) novels about kings and queens.', h: 'Tiểu thuyết lấy bối cảnh quá khứ.' },
+          { t: 'The museum keeps ((historic/*historical)) documents from the 18th century.', h: 'Tài liệu liên quan tới quá khứ.' },
+          { t: 'Hội An is famous for its ((*historic/historical)) old town – thousands of tourists visit it every day.', h: 'Khu phố cổ quan trọng, có giá trị.' },
+        ] },
+
+      /* Bài 6 (3.1): last / pass / spend / take */
+      { id: 'v31', type: 'list', side: true,
+        title: 'Complete the sentences with the correct form of <b>last</b>, <b>pass</b>, <b>spend</b> or <b>take</b>.',
+        how: '👉 Some verbs are used more than once.',
+        tip: '<b>last</b> = kéo dài bao lâu · <b>spend</b> time doing sth = dành thời gian làm gì · <b>pass</b> = thời gian trôi qua · <b>take</b> = cần bao nhiêu thời gian để làm gì.',
+        box: ['last', 'pass', 'spend', 'take'],
+        examples: [ 'Several years have [[passed]] since I saw my friend Jenna.' ],
+        items: [
+          { t: 'Driving lessons usually [[last]] for about an hour.', h: 'Buổi học kéo dài bao lâu. Chủ ngữ số nhiều.' },
+          { t: 'I [[spent]] last weekend camping with friends.', h: 'Dành thời gian làm gì. Quá khứ, bất quy tắc.' },
+          { t: 'If I travel during the rush hour, it [[takes]] me an hour to get to the city centre.', h: 'it … me + thời gian + to V. Chủ ngữ “it”.' },
+          { t: 'Food [[lasts]] longer if you keep it in the fridge.', h: 'Đồ ăn để được lâu. Chủ ngữ số ít.' },
+          { t: 'I [[spent]] three hours writing the report for today’s meeting.', h: 'Dành thời gian làm gì. Quá khứ.' },
+        ] },
+
+      /* Bài 7 (4.1): cụm từ với “time” */
+      { id: 'v41', type: 'list', stack: true,
+        title: 'What does the <b>bold</b> expression mean?',
+        how: '👉 Read the whole sentence, then choose.',
+        examples: [ 'The party started at eight, and we arrived <b>on time</b>. ((*not early or late/very soon/for quite a long period/sometimes but not often))' ],
+        items: [
+          { t: 'We’ve lived here <b>for some time</b>. ((not early or late/very soon/*for quite a long period/sometimes but not often))', h: 'Sống ở đây được một thời gian dài rồi.' },
+          { t: 'I’m just getting off the bus so I’ll be there <b>in no time</b>. ((not early or late/*very soon/for quite a long period/sometimes but not often))', h: 'Sắp xuống xe buýt rồi…' },
+          { t: 'Ellie doesn’t live near me now but I still see her <b>from time to time</b>. ((not early or late/very soon/for quite a long period/*sometimes but not often))', h: 'Không ở gần nhau nữa nhưng vẫn gặp…' },
+          { t: 'I <b>have no time for</b> Lisa – she’s so rude and negative! ((to do something while waiting/to do something without hurrying/*to have no respect for someone/to leave enough time to do something))', h: 'Lisa thô lỗ, tiêu cực → mình nghĩ gì về cô ấy?' },
+          { t: 'I try to <b>make time for</b> sport at least three times a week. ((to do something while waiting/to do something without hurrying/to have no respect for someone/*to leave enough time to do something))', h: 'Sắp xếp để có thời gian chơi thể thao.' },
+          { t: 'I <b>killed time</b> playing on the computer until you got here. ((*to do something while waiting/to do something without hurrying/to have no respect for someone/to leave enough time to do something))', h: '“until you got here” → trong lúc chờ.' },
+          { t: '<b>Take your time</b> deciding which course you want to study. ((to do something while waiting/*to do something without hurrying/to have no respect for someone/to leave enough time to do something))', h: 'Đừng vội quyết định.' },
+        ] },
+
+      /* Bài 8 – Exam practice: Reading and Use of English Part 1 */
+      { id: 'rue1', type: 'text', part: 'Exam practice',
+        title: 'Reading Part 1: The first people of Britain. Choose A, B, C or D.',
+        how: '👉 Read the whole text. There is an example at the beginning (0).',
+        tip: 'Đọc từ đứng TRƯỚC và SAU chỗ trống, chọn từ rồi đọc lại cả câu.',
+        paras: [
+          { t: 'The time from the arrival of the first modern humans to the beginning of recorded history was a <span class="exv">period</span> of about 100 centuries, or 400 {{generations}}. We know little about what ((*went on/passed out/went through/passed by)) then because these {{ancient}} people left no written records. What we know about them comes from the ((claim/proof/*evidence/sign)) that archaeologists have found at different ((*sites/positions/settings/grounds)).',
+            h: ['Điều gì đã … (xảy ra) – cụm động từ.', 'Đồ vật nhà khảo cổ tìm thấy = bằng chứng (không đếm được).', 'Nơi khai quật khảo cổ.'] },
+          { t: 'Throughout prehistoric times there were many different ((families/descendants/*tribes/classes)) living in the British islands. These groups were often in ((contest/fight/battle/*conflict)) with their neighbours and frequently attacked each other. However, they also had contact with people in other parts of Europe and ((*traded/dealt/exchanged/bargained)) with them regularly.',
+            h: ['Các nhóm người thời tiền sử (giống bài 2).', 'be in … with sb = xung đột, bất hoà với ai.', '… with sb = buôn bán với ai (không cần tân ngữ).'] },
+          { t: 'The first written {{accounts}} of Britain ((belong/exist/begin/*date)) from the time when Julius Caesar and his army invaded over 2,000 years ago. Interestingly, the Romans did not increase the number of people in Britain by any great extent. To a population of three million, Caesar’s army and {{administration}} ((grew/*added/developed/raised)) only about 150,000.',
+            h: ['… from = có từ (thời điểm nào).', '… (số lượng) to sth = thêm vào.'] },
         ] },
     ],
   }],
