@@ -905,11 +905,12 @@ function paintChoices(){
     const box = $(`.ch[data-k="${q.k}"]`); if (!box) return;
     const sel = Array.isArray(S.a[q.k]) ? S.a[q.k] : [];
     if (S.phase === 'work'){ // (chế độ từng câu) đã Check → khoá; hiện đáp án đúng khi đã mở đáp án
-      const lk = qLocked(q.k), rev = !!(S.qv && S.qv[q.k]), whole = isOk(q);
+      const lk = qLocked(q.k), rev = !!(S.qv && S.qv[q.k]), whole = isOk(q),
+        many = !rev && !whole && q.tok.need > 1; // chọn nhiều từ: sai 1 từ thì không tô đỏ cả từ đúng (thanh dưới báo mấy từ đúng)
       box.classList.toggle('open', !lk);
       $$('.opt', box).forEach(b => { const i = Number(b.dataset.i), on = sel.includes(i), c = q.tok.correct.includes(i), good = rev ? c : whole;
         b.disabled = lk; b.classList.toggle('on', on);
-        b.classList.toggle('ok', lk && on && good); b.classList.toggle('bad', lk && on && !good);
+        b.classList.toggle('ok', lk && on && good); b.classList.toggle('bad', lk && on && !good && !many);
         b.classList.toggle('right', lk && rev && !whole && c && !on); });
       return;
     }
@@ -1122,7 +1123,9 @@ function qCheck(){
     S.qs = ok ? (S.qs || 0) + 1 : 0; S.qbest = Math.max(S.qbest || 0, S.qs);
     if (!s.listen || ok){ s.keys.forEach(k => { S.qv[k] = 1; }); if (s.listen) S.qx[s.id] = 'v'; } // không phải bài nghe → hiện đáp án ngay
     else S.qx[s.id] = 'w';
-    Q_FB = { i, ok, n, t, redo: s.listen && !ok, say: s.listen && !ok ? 'Listen again and fix the ❌ answers.' : qPick(ok ? Q_RIGHT : Q_WRONG) };
+    const mq = t === 1 && !ok && s.listen && qOf(s.keys[0]).tok.need > 1 ? qOf(s.keys[0]) : null; // chọn nhiều từ: báo số từ đúng
+    const mn = mq ? (S.a[mq.k] || []).filter(x => mq.tok.correct.includes(x)).length : 0;
+    Q_FB = { i, ok, n, t, redo: s.listen && !ok, say: mq ? `${mn} of ${mq.tok.need} words ${mn === 1 ? 'is' : 'are'} right. Listen again.` : s.listen && !ok ? 'Listen again and fix the ❌ answers.' : qPick(ok ? Q_RIGHT : Q_WRONG) };
   }
   save(); sfx(Q_FB.ok ? 'ok' : 'bad');
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();

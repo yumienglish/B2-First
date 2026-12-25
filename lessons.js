@@ -1497,7 +1497,7 @@ const LESSONS = {
 
       /* Bài 6 – Exam practice: Listening Part 2 (G&VFirst_08 cắt bỏ phần giới thiệu, giữ 1 lần nghe; em tự nghe lại tuỳ ý). Bỏ Grammar focus task */
       { id: 'lis2', type: 'list', track: 'u5-exam', part: 'Exam practice',
-        title: 'Listening Part 2: a {{tutor}} talks about a geography {{field trip}} to New Zealand. Complete the sentences.',
+        title: 'Listening Part 2: a tutor talks about a geography field trip to New Zealand. Complete the sentences.',
         how: '👉 Tap ▶ and listen. Write a word or short phrase in each gap.',
         tip: 'Nghe từ <b>đồng nghĩa</b> với các từ quanh chỗ trống: câu hỏi có <i>most students</i> → bài nghe có thể nói <i>our students usually…</i>',
         items: [
