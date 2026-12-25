@@ -25,7 +25,7 @@
    OPEN_WEEK_SET = tuần mở tay (như trước đây). OPEN_DATES = ngày TỰ MỞ từng tuần (0h giờ Việt Nam), VD { 3: '2026-12-01', 4: '2026-12-08' }:
    đến ngày đó tuần tự mở, không cần sửa số. Chỉ tự mở khi tuần đó đã có bài. Tuần chưa mở vẫn xem trước được bằng ?preview. */
 const OPEN_WEEK_SET = 3;
-const OPEN_DATES = { 4: '2026-12-13', 5: '2026-12-26' }; // tuần 4 (G4 + V28) + Boss 1 tự mở 0h 13/12 · cô chọn 19/12: tuần 5 (G5 + V29) tự mở 0h 26/12
+const OPEN_DATES = { 4: '2026-12-13' }; // cô 25/12 (Duyệt 47 a): tuần 5 CHƯA mở tới khi Huy, Khánh, Hoàn xong tuần 4 – bot kiểm rồi thêm lại 5: '<ngày>' // tuần 4 (G4 + V28) + Boss 1 tự mở 0h 13/12 · cô chọn 19/12: tuần 5 (G5 + V29) tự mở 0h 26/12
 
 // Máy chủ nhận bài (Code.gs dùng chung với các trang BTVN khác)
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyAom9bBpL0ms0VD7_bz5w691011llkFzttYSjKDyRyMCjLLeUZ4EZGGJLtLMFWuiV4sA/exec';
