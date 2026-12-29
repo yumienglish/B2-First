@@ -134,7 +134,14 @@ const QP = new URLSearchParams(location.search);
 const WEEK_NO = parseInt(QP.get('w'), 10);
 const PART_NO = parseInt(QP.get('b'), 10) || 1;
 // ?w=2&preview: cô xem trước bài chưa mở (học sinh không thấy link này trên trang chủ)
-const PREVIEW = QP.has('preview');
+// ?sua=1.2,3.4 : 🖍️ sửa bài trên lớp (link trong mail tổng kết + Mia) → /sua.js; không đăng nhập, không lưu, không gửi
+const SUA = new URLSearchParams(location.search).get('sua');
+function suaBoot(){
+  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '/sua.css?v=1'; document.head.appendChild(css);
+  const go = () => { const s = document.createElement('script'); s.src = '/sua.js?v=1'; document.body.appendChild(s); };
+  css.onload = css.onerror = go;
+}
+const PREVIEW = QP.has('preview') || SUA !== null;
 const lessonsOf = w => [].concat(LESSONS[w] || []);
 // ?sq=<id>: Side quest (video cô làm + câu hỏi), lưu riêng, mail ghi "Side quest"
 const SQ_ID = QP.get('sq');
@@ -320,7 +327,7 @@ function qText(q){
 let S = null;
 // phase: work → (Submit) review: xem đúng/sai, khoá hết → (Làm lại câu sai) retry: chỉ hiện câu sai + gợi ý → (Nộp lần 2) done
 const blank = () => ({ name: '', cls: '', startedAt: null, leaves: 0, a: {}, tick: {}, rec: {}, phase: 'work', r1: null, r2: null, sid: '', sent1: false, sent2: false, retryAt: null });
-const save = () => lsSet(myKey(), S);
+const save = () => { if (SUA === null) lsSet(myKey(), S); };
 
 /* ============ GHI ÂM (giống KET; lưu IndexedDB để không mất khi đóng trang) ============ */
 // RECS = các ô ghi âm của bài: đọc to (1 file/bài) và bài nói (1 file/câu)
@@ -1397,7 +1404,7 @@ async function payload1(){
       text: rows.map(([k, t]) => (S.tick[k] === 'y' ? '✓ ' : S.tick[k] === 'n' ? '✗ ' : '– ') + filled(t)).join('\n') };
   });
   return Object.assign(base(), {
-    attempt: 1, canRetry: S.r1.score < S.r1.total,
+    attempt: 1, canRetry: S.quest ? !!S.r2 : S.r1.score < S.r1.total, // chế độ từng câu: không có bước sửa riêng
     startedAt: S.startedAt, submittedAt: S.r1.at, timeTakenSec: secsBetween(S.startedAt, S.r1.at), leaves: S.r1.leaves,
     score: S.r1.score, total: S.r1.total, sections: sectionsOf(items, true), items, extras, audios, wantsAudio: RECS.length > 0, audio: null,
   });
@@ -1450,6 +1457,7 @@ window.addEventListener('focus', comeBack);
 /* ============ KHỞI ĐỘNG ============ */
 function boot(){
   if (window.IN_ZALO) return;
+  if (SUA !== null && LESSON) return suaBoot();
   if (YA && !YA.me()){ YA.require(YA_OPTS).then(() => { yaSync(); boot(); }); return; } // bắt đăng nhập trước
   yaSync();
   migrateB2();
