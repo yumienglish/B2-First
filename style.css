@@ -1093,3 +1093,10 @@ table.wtab{table-layout:fixed}
 .it.haspic.pw{flex-wrap:wrap;align-items:flex-start}
 .it.pw .itpic{order:-1;flex-basis:100%;width:min(100%,520px);max-width:520px;aspect-ratio:3/2;margin:0 0 4px}
 @media (max-width:520px){.it.pw .itpic{width:100%}}
+/* Trang chủ: chữ nhỏ nhất 14px (cô 29/12) */
+.st .slab b,.st .sst{font-size:14px!important}
+.rkname small,.rkx,.twks{font-size:14px}
+.hero p{font-size:14px;letter-spacing:.06em}
+details.badges .bgrid{grid-template-columns:repeat(2,1fr)}
+details.badges .bdg b,details.badges .bdg small{font-size:14px}
+@media (min-width:700px){details.badges .bgrid{grid-template-columns:repeat(4,1fr)}}
