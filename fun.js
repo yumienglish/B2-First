@@ -89,10 +89,7 @@ function rankHtml(stars){
   let i = 0; RANKS.forEach((r, j) => { if (stars >= r.min) i = j; });
   const r = RANKS[i], nx = RANKS[i + 1];
   const pct = nx ? Math.round((stars - r.min) / (nx.min - r.min) * 100) : 100;
-  return `<div class="rank"><img class="rkimg" src="img/ui/rank-${i + 1}.webp" alt="${r.e}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'rkemo',textContent:'${r.e}'}))">
-    <div class="rkinfo"><div class="rkname">${r.n} <small>RANK</small></div>
-      <div class="lvbar"><i style="width:${pct}%"></i></div>
-      <div class="rkx">${nx ? `⭐ ${stars}/${nx.min} to <b>${nx.n}</b>` : '⭐ ' + stars + ' · Top rank! 👑'}</div></div></div>`;
+  return `<div class="lvl"><span class="lvn">${r.n}</span><div class="lvbar"><i style="width:${pct}%"></i></div><span class="lvx">${nx ? `${stars}/${nx.min} stars` : stars + ' stars'}</span></div>`;
 }
 
 const rankIdx = stars => { let i = 0; RANKS.forEach((r, j) => { if (stars >= r.min) i = j; }); return i; };
@@ -103,7 +100,7 @@ function applyRankFrame(){ try { const i = rankIdx(gameData().stars) + 1; docume
 /* ---------- Side quest (video cô làm) ---------- */
 function sideQuestCard(){
   const qs = SIDEQUESTS.filter(x => x.week <= OPEN_WEEK || PREVIEW); if (!qs.length) return '';
-  return `<section class="card sqc"><h2>🎬 Side quests <small>Watch · answer · copy new words</small></h2><div class="sqgrid">${qs.map(x => {
+  return `<section class="card sqc"><h2>Side quests <small>Watch · answer · copy new words</small></h2><div class="sqgrid">${qs.map(x => {
     const s = lsGet('b2-sq-' + x.id) || {}, r = s.r2 || s.r1;
     const tag = s.phase === 'done' ? `<span class="sst">${starRow(starsOf(s))} ${r ? r.score + '/' + r.total : ''}</span>` : s.startedAt ? '<span class="sst warn">⏳ In progress</span>' : '<span class="sst new">🆕 New</span>';
     return `<a class="sqi" href="?sq=${encodeURIComponent(x.id)}${PREVIEW ? '&preview' : ''}"><span class="sqth" style="background-image:url('https://drive.google.com/thumbnail?id=${encodeURIComponent(x.video)}&sz=w480')"><i>▶</i>${x.mins ? `<em>${x.mins} min</em>` : ''}</span><b>${esc(x.title)}</b>${tag}</a>`; }).join('')}</div></section>`;
@@ -149,10 +146,9 @@ const ZONES = [['🌴', '🌊'], ['🌲', '🍄'], ['🏔️', '🦅'], ['🌵',
 const XS = [50, 76, 50, 24];
 function mapHtml(d){
   const me = lsGet(ME_KEY) || {};
-  // PLAY + avatar ở TUẦN ĐANG MỞ (không phải tuần cũ nhất chưa xong); tuần cũ chưa làm → nhãn "Missed"
+  // tuần đã xong: xám nhỏ · chưa làm: có màu · mọi bài của tuần đang mở: nhãn THIS WEEK cạnh nút (home-clean.css)
   const wk = d.states.filter(x => x.w === OPEN_WEEK);
   const cur = wk.find(x => x.s.phase === 'review' || x.s.phase === 'retry') || wk.find(x => x.s.phase !== 'done') || null;
-  const here = cur || wk[wk.length - 1] || d.states[d.states.length - 1];
   const rows = d.states.map(x => ({ x }));
   if (LESSONS[OPEN_WEEK + 1]) rows.push({ lock: OPEN_WEEK + 1 });
   // Boss: đã mở → đứng sau tuần B.after; chưa mở → hiện Boss kế tiếp (khoá) trước đích
@@ -163,26 +159,24 @@ function mapHtml(d){
     else if (!nextShown){ nextShown = true; rows.push(row); }
   });
   rows.push({ exam: true });
-  return `<section class="map" id="map"><h2 class="maph">🎮 Season map</h2><svg class="mpath" id="mpath" aria-hidden="true"></svg>
+  return `<section class="map" id="map"><h2 class="maph">My homework</h2><svg class="mpath" id="mpath" aria-hidden="true"></svg>
     ${rows.map((r, i) => {
       const z = ZONES[i % ZONES.length], X = XS[i % XS.length], deco = '';
-      if (r.exam) return `<div class="mrow">${deco}<div class="st lock exam" style="left:${X}%"><span class="node"><img src="img/ui/node-4.webp" alt=""></span><span class="slab"><b>FINAL BOSS</b><span>B2 First exam 🎓</span></span></div></div>`;
+      if (r.exam) return `<div class="mrow">${deco}<div class="st lock exam" style="left:${X}%"><span class="node"><img src="img/ui/node-4.webp" alt=""></span><span class="slab"><b>Final stop</b><span>B2 First exam</span></span></div></div>`;
       if (r.boss){ const B = r.boss, n = BOSSES.indexOf(B) + 1, win = r.rec && r.rec.win;
         return `<div class="mrow">${deco}<a class="st boss${r.open ? '' : ' lock'}${win ? ' done' : ''}${r.open && !win ? ' cur' : ''}" style="left:${X}%" href="#" data-boss="${B.id}">
-          <span class="node"><img src="img/ui/${B.img}.webp" alt="🐉" onerror="this.src='img/ui/node-4.webp'">${r.open && !win ? '<em class="go">⚔️ Fight</em>' : ''}</span>
+          <span class="node"><img src="img/ui/${B.img}.webp" alt="🐉" onerror="this.src='img/ui/node-4.webp'">${r.open && !win ? '<em class="go">Fight</em>' : ''}</span>
           <span class="slab"><b>BOSS ${n} · ${esc(B.name)}</b><span>${r.open ? (win ? '✔ Defeated' : r.rec ? 'Try again!' : 'Mini mock test') : 'Opens after Week ' + B.after}</span>${r.rec ? `<span class="sst">Best ${r.rec.best}/${B.qs.length}</span>` : ''}</span></a></div>`; }
-      if (r.lock) return `<div class="mrow">${deco}<div class="st lock" style="left:${X}%"><span class="node"><img src="img/ui/node-3.webp" alt=""></span><span class="slab"><b>STAGE ${r.lock}</b><span>Unlocks soon!</span></span></div></div>`;
+      if (r.lock) return `<div class="mrow">${deco}<div class="st lock" style="left:${X}%"><span class="node"><img src="img/ui/node-3.webp" alt=""></span><span class="slab"><b>Week ${r.lock}</b><span>Unlocks soon!</span></span></div></div>`;
       const { w, b, L, s } = r.x, res = s.r2 || s.r1;
-      const tag = s.phase === 'done' ? `<span class="sst">${starRow(starsOf(s))}${res ? ' ' + res.score + '/' + res.total : ''}</span>`
-        : s.phase === 'retry' || s.phase === 'review' ? '<span class="sst warn">✏️ Fix mistakes</span>'
-        : w < OPEN_WEEK ? '<span class="sst miss">Missed</span>'
-        : s.startedAt ? '<span class="sst">⏳ In progress</span>' : '<span class="sst new">🆕 New</span>';
-      const isHere = here === r.x;
-      // avatar đứng cạnh nút (phía giữa bản đồ), không đè lên nhãn của chặng trước
-      return `<div class="mrow">${deco}<a class="st${s.phase === 'done' ? ' done' : ''}${cur === r.x ? ' cur' : ''}" style="left:${X}%" href="?w=${w}&b=${b}">
-        ${isHere ? `<span class="me${X > 50 ? ' l' : ''}">${avHtml(me.av || AVATARS[0], 'av')}</span>` : ''}
-        <span class="node k-${esc(String(L.kind).toLowerCase())}"><img src="img/ui/node-${/vocab/i.test(L.kind) ? 2 : 1}.webp" alt="${esc(L.icon || '')}">${cur === r.x ? '<em class="go">▶ Play</em>' : ''}</span>
-        <span class="slab"><b>STAGE ${w} · ${esc(String(L.kind).toUpperCase())}</b><span>${esc(L.title)}</span>${tag}</span></a></div>`;
+      const tag = s.phase === 'done' ? `<span class="sst">${res ? res.score + '/' + res.total : 'Done'}</span>`
+        : s.phase === 'retry' || s.phase === 'review' ? '<span class="sst warn">Fix mistakes</span>'
+        : s.startedAt ? '<span class="sst warn">In progress</span>' : '';
+      const now = w === OPEN_WEEK;
+      return `<div class="mrow">${deco}<a class="st${s.phase === 'done' ? ' done' : ''}${cur === r.x ? ' cur' : ''}${now ? ' now' : ''}" style="left:${X}%" href="?w=${w}&b=${b}">
+        ${now ? `<span class="wkb${X > 50 ? ' l' : ''}">This week</span>` : ''}
+        <span class="node k-${esc(String(L.kind).toLowerCase())}"><img src="img/ui/node-${/vocab/i.test(L.kind) ? 2 : 1}.webp" alt="${esc(L.icon || '')}"></span>
+        <span class="slab"><b>Week ${w} · ${esc(L.kind)}</b><span>${esc(L.title)}</span>${tag}</span></a></div>`;
     }).join('')}</section>`;
 }
 // vẽ đường đi nối các chặng (sau khi trang đã hiện)
@@ -280,10 +274,16 @@ function startReview(){
 }
 
 /* ---------- Gắn vào trang chủ ---------- */
+// Bỏ nút "This week" to (cô 29/12) → mở trang mà tuần này nằm dưới màn hình thì cuộn tới đó 1 lần
+let WK_SEEN = false;
+function showThisWeek(){
+  if (WK_SEEN) return; WK_SEEN = true;
+  const st = document.querySelector('#map .st.now:not(.done)') || document.querySelector('#map .st.now'); if (!st || scrollY > 0) return;
+  if (st.getBoundingClientRect().bottom > innerHeight - 12) scrollTo(0, st.getBoundingClientRect().top + scrollY - innerHeight / 3);
+}
 function afterHome(){
-  drawMap(); setTimeout(drawMap, 300); // vẽ lại khi font/ảnh avatar tải xong
+  drawMap(); setTimeout(() => { drawMap(); showThisWeek(); }, 300); // vẽ lại khi font/ảnh avatar tải xong
   const b = $('#qrBtn'); if (b) b.onclick = () => { sfx('tick'); startReview(); };
-  // (không tự cuộn xuống bản đồ nữa: nút "This week" ở đầu trang đã mở thẳng bài)
   setTimeout(checkBadges, 600);
   applyRankFrame();
   if (typeof afterHomeBattle === 'function') afterHomeBattle();

@@ -242,33 +242,17 @@ function yaHome(){
   else done();
 }
 
-// Nút bài tuần đang mở (tuần mới nhất đã mở theo ngày): còn câu sai chưa sửa → "Fix wrong answers"; xong hết → Review
-function thisWeekBtn(d){
-  const wk = d.states.filter(x => x.w === OPEN_WEEK); if (!wk.length) return '';
-  const fix = wk.find(x => x.s.phase === 'review' || x.s.phase === 'retry');
-  const todo = fix || wk.find(x => x.s.phase !== 'done');
-  const nd = wk.filter(x => x.s.phase === 'done').length;
-  const sub = wk.length > 1 ? `<div class="twks">${nd}/${wk.length} done this week</div>` : '';
-  if (!todo) return `<a class="btn twk twdone" href="?w=${OPEN_WEEK}&b=1">✅ This week done – Review</a>${sub}`;
-  const nm = `${todo.L.kind} · ${todo.L.title}`;
-  return `<a class="btn orange twk" href="?w=${todo.w}&b=${todo.b}">${fix ? '🔁 Fix wrong answers: ' : '▶ This week: '}${esc(nm)}</a>${sub}`;
-}
 function renderHome(){
   migrateB2();
-  document.title = 'B2 First Adventure 🚀';
-  $('#heroSub').textContent = 'Train hard · Rank up · Beat the final boss 🎮'; document.body.classList.add('home');
+  document.title = 'B2 First Adventure';
+  document.documentElement.classList.add('hc-home', 'hc-dark'); document.body.classList.add('home');
   const me = lsGet(ME_KEY) || {};
   const first = (typeof YA !== 'undefined' && YA && YA.me()) ? YA.me().name : String(me.name || '').trim().split(/\s+/).pop(); // đăng nhập → nguyên nickname
   const d = gameData(), { stars, words, done } = d; // fun.js
-  const lv = 1 + Math.floor(stars / 6), xp = stars % 6;
-  // bài tập lên đầu: nút to "This week" ngay dưới lời chào → bản đồ → game (thẻ đang khoá thì ẩn) → huy hiệu thu gọn
-  $('#app').innerHTML = `<section class="card hi">
-      <img class="hmas" src="img/ui/mascot-1.webp" alt="">
+  // thẻ chào 1 hàng → bản đồ bài tập (tuần này có nhãn THIS WEEK, cô 29/12) → game (thẻ đang khoá thì ẩn) → huy hiệu thu gọn
+  $('#app').innerHTML = `<section class="card hi hc">
       ${me.av ? `<div class="hiav">${avHtml(me.av, 'av big')}</div>` : ''}
-      <h2>Hi ${first ? esc(first) : 'superstar'}! 🌟</h2>
-      ${thisWeekBtn(d)}
-      <p class="hiline">${hiLine()}</p>
-      ${rankHtml(stars)}
+      <div class="hc-id"><h2>Hi ${first ? esc(first) : 'there'}!</h2>${rankHtml(stars)}</div>
     </section>
     ${mapHtml(d)}
     ${revengeCard()}
