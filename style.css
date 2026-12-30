@@ -152,7 +152,7 @@ body.retrying #summaryBox,body.retrying #whoBar,body.retrying .guide>h2,body.ret
 .gw{display:inline-block;position:relative;vertical-align:middle}
 input.txt.gap{width:5.2em;text-align:center;padding:2px 6px;line-height:1.4}
 input.txt.noun{width:12em;max-width:100%;padding:3px 8px}
-.sol{font-size:15px;font-weight:800;color:var(--ok);margin-left:6px;white-space:nowrap}
+.sol{font-size:15px;font-weight:800;color:var(--ok);margin-left:6px}
 .gw[data-n]::before,.ch[data-n]::before{content:attr(data-n);position:absolute;top:-9px;left:-7px;background:var(--accent);color:#fff;font-size:11px;font-weight:800;border-radius:999px;width:17px;height:17px;display:flex;align-items:center;justify-content:center;line-height:1;z-index:1}
 .ch[data-n]{position:relative}
 .fix{font-size:15px;line-height:1.5;margin-top:4px}

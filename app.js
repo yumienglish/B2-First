@@ -327,7 +327,7 @@ function qText(q){
 let S = null;
 // phase: work → (Submit) review: xem đúng/sai, khoá hết → (Làm lại câu sai) retry: chỉ hiện câu sai + gợi ý → (Nộp lần 2) done
 const blank = () => ({ name: '', cls: '', startedAt: null, leaves: 0, a: {}, tick: {}, rec: {}, phase: 'work', r1: null, r2: null, sid: '', sent1: false, sent2: false, retryAt: null });
-const save = () => { if (SUA === null) lsSet(myKey(), S); };
+const save = () => { if (SUA === null && !window.T_VIEW) lsSet(myKey(), S); };
 
 /* ============ GHI ÂM (giống KET; lưu IndexedDB để không mất khi đóng trang) ============ */
 // RECS = các ô ghi âm của bài: đọc to (1 file/bài) và bài nói (1 file/câu)
@@ -1022,7 +1022,7 @@ function paintAll(){
    Bài nghe sai → 🎧 Try again 1 lần (mở lại câu sai) → Check → đáp án.
    Nộp: lần 1 = câu trả lời ĐẦU TIÊN (S.qa1 / S.qok); nghe lại sửa đúng thêm → lần 2 = bài cuối, gửi luôn. Không có bước Fix. */
 const qLocked = k => !!(S && S.ql && S.ql[k]);
-const qOn = () => !!(LESSON && LESSON.quest) && !!S && !!S.startedAt && S.phase === 'work' && !!$('#work') && !$('#work').hidden;
+const qOn = () => !IS_TESTER && !!(LESSON && LESSON.quest) && !!S && !!S.startedAt && S.phase === 'work' && !!$('#work') && !$('#work').hidden;
 let Q_FB = null; // kết quả vừa Check: {i, ok, n, t, redo, say}, chờ Continue / Try again
 function qSteps(){
   const out = [];
@@ -1265,6 +1265,7 @@ function toast(html, ms = 4000, bottom){ // bottom: góc dưới, không chặn 
 // Lần 1: chặn khi làm quá ít / quá nhanh, rồi hỏi lại
 async function guard1(left, total){
   if (modalOpen()) return false;
+  if (IS_TESTER) return S.phase === 'work'; // tester: nộp lúc nào cũng được
   if (left > total * MAX_EMPTY){
     await modal(`📝 ${tease('empty', { x: total - left, n: total, e: left })}`, '', 'OK, keep working 😅');
     return false;
@@ -1281,6 +1282,7 @@ async function guard1(left, total){
 // Lần 2: phải sửa ít nhất 1 câu sai
 async function guard2(){
   if (modalOpen()) return false;
+  if (IS_TESTER) return S.phase === 'retry';
   const w = wrongKeys().length, c = fixedCount();
   if (!c){ await modal(`✏️ ${tease('nofix')}<br>Fix the wrong answers first, then submit again.<small class="tr">Sửa các câu sai rồi mới nộp lần 2 nhé!</small>`, '', 'OK, I’ll fix them 😅'); return false; }
   const go = await modal(`You fixed <b>${c}/${w}</b>.<br>Submit try 2? Then you’ll see the answers.<small class="tr">Em đã sửa ${c}/${w} câu sai. Nộp lần 2 cho cô nhé? Nộp xong sẽ hiện đáp án, không sửa được nữa.</small>`, 'Submit again', 'Keep fixing ✏️');
@@ -1307,7 +1309,7 @@ const REDO_MSG_EN = '✅ Your teacher let you redo this lesson.<small class="tr"
 async function onSubmit(){
   if (REC){ alert('Em đang ghi âm. Bấm ⏹ Stop trước nhé.'); return; }
   if (S.phase === 'work'){
-    const noRec = RECS.filter(sl => !S.rec[sl.qk]);
+    const noRec = IS_TESTER ? [] : RECS.filter(sl => !S.rec[sl.qk]);
     if (noRec.length){
       alert('Em chưa ghi âm: ' + noRec.map(sl => sl.label).join('; ') + '.\nPhải ghi âm đủ mới nộp được nhé.');
       const box = $('#sq-' + noRec[0].qk); if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1455,11 +1457,18 @@ window.addEventListener('blur', goAway);
 window.addEventListener('focus', comeBack);
 
 /* ============ KHỞI ĐỘNG ============ */
+/* 👁 tester (cô 30/12): thấy mọi câu từ đầu đến cuối, không từng câu, không khoá, có nút Show answers (/tester.js) */
+function testerBoot(){
+  const m = YA && YA.me(); if (!m || !TESTERS_OPEN_ALL.includes(String(m.user || '').toLowerCase())) return false;
+  if (!IS_TESTER && !sessionStorage.getItem('t-reload')){ sessionStorage.setItem('t-reload', '1'); location.reload(); return true; } // vừa đăng nhập: nạp lại để mở hết tuần
+  setTimeout(() => { const s = document.createElement('script'); s.src = '/tester.js?v=1'; document.body.appendChild(s); }, 0);
+  return false;
+}
 function boot(){
   if (window.IN_ZALO) return;
   if (SUA !== null && LESSON) return suaBoot();
   if (YA && !YA.me()){ YA.require(YA_OPTS).then(() => { yaSync(); boot(); }); return; } // bắt đăng nhập trước
-  yaSync();
+  yaSync(); if (testerBoot()) return;
   migrateB2();
   if (!LESSON){
     $('#bar').hidden = true;
