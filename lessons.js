@@ -1390,9 +1390,24 @@ const LESSONS = {
     kind: 'Grammar', icon: '📘', code: 'Unit 5', title: 'Future (1)',
     copy: false,
     quest: true, // chơi từng câu như tuần 4
-    newWords: ['conference', 'youth hostel', 'enquiries', 'ladder', 'purse', 'ferry',
+    // Cô 2/1/2027 (Duyệt hoi05 a): bài ≤ 30' + 8 câu ôn tuần 2–4 ở đầu + học từng từ một. Bỏ: chép chính tả câu 2, 3, 5 · hội thoại 1, 4, 5 · tranh 2, 8 (bản đủ: git 8075f06)
+    learn: 'cards',
+    newWords: ['conference', 'youth hostel', 'purse', 'ferry',
       'field trip', 'tutor', 'rural', 'remote', 'cliff', 'repellent', 'accommodation'],
-    // Ô Grammar đặt SAU 2 bài nghe mở đầu. Ví dụ KHÔNG trùng câu / động từ trong bài tập.
+    wordEx: {
+      'conference': 'Two hundred doctors went to the conference in Hà Nội.',
+      'youth hostel': 'A bed in a youth hostel is much cheaper than a hotel room.',
+      'purse': 'She opened her purse and took out some coins.',
+      'ferry': 'We took the ferry to Phú Quốc island.',
+      'field trip': 'Our class went on a field trip to Cúc Phương forest.',
+      'tutor': 'My tutor helps me with maths on Mondays.',
+      'rural': 'Life is quiet in rural areas.',
+      'remote': 'They live in a remote village, far from any town.',
+      'cliff': 'Don’t stand too near the edge of the cliff!',
+      'repellent': 'Put on some insect repellent, or you’ll get bitten.',
+      'accommodation': 'We found cheap accommodation near the beach.',
+    },
+    // Ô Grammar đặt SAU phần ôn + 2 bài nghe mở đầu. Ví dụ KHÔNG trùng câu / động từ trong bài tập.
     grammarAfter: 2,
     grammar: `
       <h4>1. Hiện tại đơn → lịch trình, thời gian biểu</h4>
@@ -1419,28 +1434,29 @@ const LESSONS = {
         <li>So sánh: <i>I<b>’m watching</b> the match at 8.</i> (hẹn bắt đầu lúc 8) ≠ <i>I<b>’ll be watching</b> the match at 8.</i> (lúc 8 giờ thì đang xem rồi)</li>
       </ul>`,
     ex: [
-      /* Bài 1 (Context listening 1–2): nghe nguyên 4 đoạn, ghép với tranh A–D (ảnh sách, img/u5-tom.jpg) */
-      { id: 'l2', type: 'list', track: 'u5-listening', img: 'u5-tom.jpg',
-        title: 'Listen to Tom’s four conversations. Which picture matches each conversation?',
-        how: '👉 Tap ▶ and listen to all four conversations. Then answer all 5 questions.',
+      /* Ôn lại: câu MỚI cho điểm đã học (tuần 2: thì quá khứ · tuần 3: hiện tại hoàn thành · tuần 4: quá khứ hoàn thành) */
+      { id: 'R', type: 'list',
+        title: 'Warm-up: do you remember?',
+        how: '👉 Eight quick questions from Weeks 2, 3 and 4.',
         items: [
-          { t: 'What is Tom’s job? ((a pilot/*a journalist/a hotel manager))', h: 'Claire hỏi Tom có đưa tin về hội nghị không; cuối bài Tom viết bài cho tờ báo.' },
-          { t: 'Conversation 1 → picture ((A/B/*C/D))', h: 'Tom nói chuyện điện thoại với Claire.' },
-          { t: 'Conversation 2 → picture ((A/*B/C/D))', h: 'Steve gặp Tom ngoài đường, Tom đang vội đi chơi cầu lông.' },
-          { t: 'Conversation 3 → picture ((A/B/C/*D))', h: 'Tom nhận phòng khách sạn.' },
-          { t: 'Conversation 4 → picture ((*A/B/C/D))', h: 'Gọi đồ uống với người phục vụ.' },
+          { t: 'I [[lost]] (lose) my phone on the bus yesterday.', h: '“yesterday” → quá khứ đơn.' },
+          { t: '((*Have you ever eaten/Did you ever eaten/Have you ever ate)) snails?', h: 'Hỏi về trải nghiệm: Have + S + ever + V3.' },
+          { t: 'We [[haven’t had|have not had]] (not have) a maths test so far this month.', h: '“so far” → hiện tại hoàn thành. Phủ định.' },
+          { t: 'While I [[was cooking]] (cook) dinner, the lights went out.', h: 'Việc đang diễn ra thì có việc khác xen vào.' },
+          { t: 'When we got to the station, our train ((*had already left/has already left/already leaves)).', h: 'Tàu chạy TRƯỚC khi mình tới, cả hai đều ở quá khứ.' },
+          { t: 'By the time I was ten, I [[had begun|’d begun]] (begin) to learn English.', h: 'Việc xảy ra trước một mốc ở quá khứ: had + V3 của “begin”.' },
+          { t: 'Nam was hungry because he [[hadn’t eaten|had not eaten]] (not eat) anything all day.', h: 'Chưa ăn TRƯỚC khi thấy đói. Phủ định.' },
+          { t: 'My aunt ((*has worked/worked/is working)) at this hospital since 2015.', h: '“since 2015” → từ đó tới bây giờ.' },
         ] },
 
+      /* Bỏ bài nghe nối tranh l2 (track u5-listening) cho bài ≤ 30 phút, 2/1/2027; bản đủ: git 8075f06 */
       /* Bài 2 (Context listening 3): dictation TỪNG CÂU, mỗi câu 1 file audio (u5-d1…8 cắt từ u5-listening) */
       { id: 'l3', type: 'list',
         title: 'Dictation: listen and type the missing words.',
-        how: '👉 Tap ▶ to hear the sentence. Listen as many times as you like. Use short forms: <b>’m</b> = am, <b>’ll</b> = will.',
+        how: '👉 Tom is a journalist. He is going to a conference in Amsterdam. Tap ▶ and listen. Use short forms: <b>’m</b> = am, <b>’ll</b> = will.',
         items: [
           { snd: 'u5-d1', t: 'Tom: “… and my plane leaves Edinburgh on Tuesday at 11.05. It [[arrives]] at Amsterdam airport at 13.40.”', h: 'Giờ máy bay đến – theo lịch bay. 1 từ.' },
-          { snd: 'u5-d2', t: 'Tom: “It [[starts]] on Wednesday at 9.30, so you need to get there on Tuesday.”', h: 'Giờ hội nghị bắt đầu – theo chương trình. 1 từ.' },
-          { snd: 'u5-d3', t: 'Tom: “I [[’m playing|am playing]] badminton in a few minutes with Paul.”', h: 'Đã hẹn với Paul. 2 từ.' },
           { snd: 'u5-d4', t: 'Tom: “Oh, sorry. I [[’ll be working|will be working]] then. I [[’m flying|am flying]] to a conference in Amsterdam tomorrow morning.”', h: ['Lúc đó (7 giờ tối mai) đang làm việc. 3 từ.', 'Đã đặt vé máy bay. 2 từ.'] },
-          { snd: 'u5-d5', t: 'Tom: “I’m not working then. I [[’m having|am having]] my eyes tested on Saturday afternoon, but I’m free the rest of the weekend.”', h: 'Đã có lịch hẹn khám mắt. 2 từ.' },
           { snd: 'u5-d6', t: 'Tom: “I haven’t decided yet. I’m interviewing someone at 6.30 so I probably [[won’t be|will not be]] back in time. I think I [[’ll get|will get]] a meal in town.”', h: ['Đoán, không chắc (probably). Phủ định. 2 từ.', '“I think” → chưa chắc. 2 từ.'] },
           { snd: 'u5-d7', t: 'Tom: “Oh, in the dining room, I think… no, actually, I [[’ll have|will have]] breakfast in my room, please.”', h: 'Đổi ý ngay lúc nói. 2 từ.' },
           { snd: 'u5-d8', t: 'Tom: “In a hundred years’ time the world [[will be]] a very different place. There’ll be millions more people but there [[won’t be|will not be]] much oil available for energy. And people [[will live]] much longer.”', h: ['Dự đoán chung về tương lai. 2 từ.', 'Dự đoán, phủ định. 2 từ.', 'Dự đoán. 2 từ.'] },
@@ -1467,13 +1483,10 @@ const LESSONS = {
         how: '👉 Arranged plan → <b>’m / ’re / ’s + -ing</b> · Decided now / not sure → <b>will</b>.',
         examples: [ '<b>Tim:</b> To the cinema. Wait for me. I think I [[’ll come]] (come) with you.' ],
         items: [
-          { t: 'From next week all {{enquiries}} should be sent to Mary because Frances [[is leaving|’s leaving]] (leave) on Friday.', h: 'Việc nghỉ đã được sắp xếp.' },
           { t: '<b>Rachel:</b> I [[’m giving|am giving]] (give) Sophie a CD for her birthday. What [[are you giving]] (you / give) her?<br><b>Fiona:</b> I [[’ll probably get|will probably get]] (probably get) her a new {{purse}}. She keeps losing money from her old one.',
             h: ['Đã mua quà rồi – kế hoạch.', 'Hỏi về kế hoạch của Fiona.', 'Chưa chắc (probably). Nhớ vị trí của “probably”.'] },
           { t: '<b>John:</b> I need to finish packing today because we [[’re moving|are moving]] (move) tomorrow and there’s still lots to do.<br><b>Peter:</b> Don’t worry. I [[’ll come|will come]] (come) round tonight and help you.',
             h: ['Chuyển nhà ngày mai – đã sắp xếp.', 'Peter quyết định ngay lúc nói.'] },
-          { t: '<b>James:</b> Never walk under a {{ladder}} or you [[’ll have|will have]] (have) ten years’ bad luck.<br><b>Kay:</b> Rubbish!', h: 'Một lời dự đoán (mê tín).' },
-          { t: 'Details of the president’s visit are now confirmed. He [[’s staying|is staying]] (stay) at the Castle Hotel for two days.', h: '“now confirmed” → đã sắp xếp.' },
           { t: '<b>Assistant:</b> We have milk chocolate, plain chocolate, with nuts, with fruit.<br><b>Man:</b> Er … what a lot of choice! I [[’ll have|will have]] (have) a bar of milk chocolate, please.', h: 'Quyết định ngay lúc nói.' },
           { t: '<b>Sarah:</b> [[Are you doing]] (you / do) anything special next Saturday?<br><b>Lee:</b> Yes, I am. My cousin [[is arriving|’s arriving]] (arrive) from Italy so I [[’m driving|am driving]] (drive) to the airport in the afternoon to meet him.',
             h: ['Hỏi về kế hoạch. Lee trả lời “Yes, I am.”', 'Lịch đến đã biết.', 'Kế hoạch đã sắp xếp.'] },
@@ -1481,18 +1494,16 @@ const LESSONS = {
         ] },
 
       /* Bài 5 (Grammar ex 4): nhìn tranh (ảnh sách, cắt từng ô img/ai/u5-pic-1…8). Thêm động từ gợi ý trong ngoặc cho rõ. Bỏ ex 3 */
-      { id: 'g4', type: 'list', pics: [1, 2, 3, 4, 5, 6, 7, 8].map(i => 'u5-pic-' + i), picWide: true,
+      { id: 'g4', type: 'list', pics: [1, 3, 4, 5, 6, 7].map(i => 'u5-pic-' + i), picWide: true,
         title: 'Look at the pictures. Use the <b>present continuous</b>, <b>will</b> or <b>will be + -ing</b>.',
         how: '👉 Look at each picture first.',
         examples: [ 'I expect my parents [[will give]] (give) me books again for my birthday.' ],
         items: [
-          { t: 'Sam [[is seeing|’s seeing|is visiting|’s visiting]] (see) the doctor tomorrow morning at ten o’clock, so he can’t meet us then.', h: 'Đã có lịch hẹn bác sĩ → hiện tại tiếp diễn.' },
           { t: 'My grandfather [[will be|’ll be]] (be) eighty on his next birthday.', h: 'Chắc chắn sẽ tới, không ai quyết được.' },
           { t: 'I think I [[’ll be|will be|’ll become|will become]] (be) a teacher when I grow up.', h: '“I think” → chưa chắc.' },
           { t: 'At midday tomorrow I [[’ll be flying|will be flying]] (fly) over the Atlantic.', h: 'Lúc 12 giờ trưa mai đang ở trên máy bay → đang diễn ra.' },
           { t: 'This time next week we [[’ll be skiing|will be skiing]] (ski) in Austria.', h: '“This time next week” → đang diễn ra lúc đó.' },
           { t: 'We [[’re going|are going|’re travelling|are travelling|’re traveling|are traveling|’re sailing|are sailing]] (go) to Ireland by {{ferry}} this summer.', h: 'Đã đặt vé – kế hoạch.' },
-          { t: 'Maybe my father [[will lend|’ll lend|will give|’ll give]] (lend) me the money I need.', h: '“Maybe” → chưa chắc.' },
         ] },
 
       /* Bài 6 – Exam practice: Listening Part 2 (G&VFirst_08 cắt bỏ phần giới thiệu, giữ 1 lần nghe; em tự nghe lại tuỳ ý). Bỏ Grammar focus task */
@@ -1518,10 +1529,37 @@ const LESSONS = {
     kind: 'Vocabulary', icon: '🏛️', code: 'Unit 29', title: 'Looking back',
     quest: true,
     // chép vở: từ chính + từ là đáp án (hiện sau khi nộp)
+    // Cô 2/1/2027 (Duyệt hoi05 a): ≤ 20 từ mới (24 → 20) + 8 câu ôn Unit 25–28 ở đầu + học từng từ một. Bỏ: reside, for some time, have no time for (bản đủ: git 8075f06)
+    learn: 'cards',
     newWords: ['historian', 'archaeology', 'prehistoric', 'civilisation', 'invade', 'survive', 'evidence', 'monument'],
-    newWordsAfter: ['records', 'population', 'inhabitants', 'tribes', 'ancestors', 'settle down', 'beliefs', 'archaeologist',
-      'invasion', 'survival', 'historic', 'historical', 'in no time', 'from time to time', 'kill time', 'take your time'],
+    newWordsAfter: ['records', 'population', 'inhabitants', 'tribes', 'ancestors', 'beliefs',
+      'invasion', 'historic', 'historical', 'from time to time', 'kill time', 'take your time'],
+    wordEx: {
+      'historian': 'The historian wrote a book about old Huế.',
+      'archaeology': 'She studies archaeology because she loves finding very old things.',
+      'prehistoric': 'You can see prehistoric animals, like mammoths, in this museum.',
+      'civilisation': 'We learned about the civilisation of ancient Egypt.',
+      'invade': 'The army invaded the country in the spring.',
+      'survive': 'Plants can’t survive without water.',
+      'evidence': 'The police found evidence in the thief’s car.',
+      'monument': 'This monument helps us remember the soldiers.',
+    },
     ex: [
+      /* Ôn lại: câu MỚI cho từ của Unit 25–28 */
+      { id: 'R', type: 'list',
+        title: 'Warm-up: do you remember?',
+        how: '👉 Eight quick questions about words from Weeks 1 to 4.',
+        items: [
+          { t: 'The path up the hill is very ((*steep/shallow/frozen)), so walk slowly.', h: 'Đường dốc đứng.' },
+          { t: 'The water here is ((*shallow/steep/misty)), so small children can play in it safely.', h: 'Nước nông, không sâu.' },
+          { t: 'You eat too many sweets. You should cut [[down]] on sugar.', h: 'cut … on sth = ăn / dùng ít lại.' },
+          { t: 'My dad has put [[on]] weight since he stopped playing football.', h: 'put … weight = tăng cân.' },
+          { t: 'This song is so ((*catchy/sore/shallow)) that I can’t get it out of my head.', h: 'Dễ nhớ, nghe là thuộc.' },
+          { t: 'My uncle ((*snores/sneezes/barks)) so loudly at night that nobody can sleep.', h: 'Ngáy.' },
+          { t: 'I felt ((*guilty/proud/relieved)) because I had lied to my best friend.', h: 'Cảm thấy có lỗi.' },
+          { t: 'We were ((*relieved/jealous/ashamed)) when the doctor said that Grandma was fine.', h: 'Nhẹ nhõm, hết lo.' },
+        ] },
+
       /* Bài 1 (1.1 + 1.2): nghe thầy giáo nói về 2 bức ảnh (ảnh sách img/u29-photos.jpg) */
       { id: 'v12', type: 'list', track: 'u29-teacher', img: 'u29-photos.jpg',
         title: 'Listen to a teacher talking about the photos. Complete the information.',
@@ -1570,7 +1608,6 @@ const LESSONS = {
         items: [
           { cells: ['civilise', '[[civilisation|civilization]]', '-'], h: 'Đuôi -isation (nền văn minh).' },
           { cells: ['invade', '[[invasion]]', '[[invader]]'], h: ['Đổi -de → -sion.', 'Đuôi -er.'] },
-          { cells: ['reside', '[[residence]]', '[[resident]]'], h: ['Đuôi -ence (nơi ở).', 'Đuôi -ent (cư dân).'] },
           { cells: ['believe', '[[belief]]', '[[believer]]'], h: ['Đổi -ve → -f.', 'Đuôi -er.'] },
           { cells: ['survive', '[[survival]]', '[[survivor]]'], h: ['Đuôi -al.', 'Đuôi -or.'] },
         ] },
@@ -1607,10 +1644,8 @@ const LESSONS = {
         how: '👉 Read the whole sentence, then choose.',
         examples: [ 'The party started at eight, and we arrived <b>on time</b>. ((*not early or late/very soon/for quite a long period/sometimes but not often))' ],
         items: [
-          { t: 'We’ve lived here <b>for some time</b>. ((not early or late/very soon/*for quite a long period/sometimes but not often))', h: 'Sống ở đây được một thời gian dài rồi.' },
           { t: 'I’m just getting off the bus so I’ll be there <b>in no time</b>. ((not early or late/*very soon/for quite a long period/sometimes but not often))', h: 'Sắp xuống xe buýt rồi…' },
           { t: 'Ellie doesn’t live near me now but I still see her <b>from time to time</b>. ((not early or late/very soon/for quite a long period/*sometimes but not often))', h: 'Không ở gần nhau nữa nhưng vẫn gặp…' },
-          { t: 'I <b>have no time for</b> Lisa – she’s so rude and negative! ((to do something while waiting/to do something without hurrying/*to have no respect for someone/to leave enough time to do something))', h: 'Lisa thô lỗ, tiêu cực → mình nghĩ gì về cô ấy?' },
           { t: 'I try to <b>make time for</b> sport at least three times a week. ((to do something while waiting/to do something without hurrying/to have no respect for someone/*to leave enough time to do something))', h: 'Sắp xếp để có thời gian chơi thể thao.' },
           { t: 'I <b>killed time</b> playing on the computer until you got here. ((*to do something while waiting/to do something without hurrying/to have no respect for someone/to leave enough time to do something))', h: '“until you got here” → trong lúc chờ.' },
           { t: '<b>Take your time</b> deciding which course you want to study. ((to do something while waiting/*to do something without hurrying/to have no respect for someone/to leave enough time to do something))', h: 'Đừng vội quyết định.' },

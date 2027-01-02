@@ -1044,9 +1044,47 @@ const keyEl = k => $(`[data-k="${k}"]`);
 const Q_RIGHT = ['Awesome!', 'Great job!', 'You got it!', 'Nice one!', 'Perfect!', 'Brilliant!', 'Yes! Keep going!'];
 const Q_WRONG = ['Not quite – see the answer!', 'Almost! Look at the answer.', 'Oops! Check the right answer.', 'No problem – learn it and go on!'];
 const qPick = a => a[Math.floor(Math.random() * a.length)];
+/* ---------- HỌC TỪNG TỪ TRƯỚC KHI LÀM BÀI (LESSON.learn = 'cards', cô 2/1/2027, giống PET tuần 4) ----------
+   Mỗi màn 1 từ (đọc · nghĩa · 1 câu LESSON.wordEx), rồi màn chép vở (copy: false = chỉ xem lại).
+   Lưu: S.lp = đang ở từ thứ mấy, S.lcDone = đã học xong. */
+const lcWords = () => (LESSON.newWords || []).filter(k => VOCAB[k]);
+const lcOn = () => qOn() && LESSON.learn === 'cards' && !S.lcDone && !Object.keys(S.ql || {}).length && lcWords().length > 0;
+const lcBold = (x, w) => esc(x).replace(new RegExp('\\b' + w.replace(/e$/, 'e?') + '\\w*', 'i'), m => `<b>${m}</b>`);
+function lcSync(){
+  const on = lcOn(); document.body.classList.toggle('q-learn', on); let c = $('#lcard');
+  if (!on){ if (c) c.remove(); return false; }
+  const ws = lcWords(), p = Math.max(0, Math.min(S.lp || 0, ws.length)), list = p === ws.length;
+  if (c && c.dataset.p === String(p)) return true; // vẽ lại trang mà vẫn ở từ đó → để yên
+  const fresh = !c;
+  if (!c){ c = document.createElement('section'); c.id = 'lcard'; c.className = 'card'; $('#work').insertBefore(c, $('#work').firstChild); }
+  c.dataset.p = p;
+  const go = d => { S.lp = p + d; save(); sfx('tick'); lcSync(); window.scrollTo({ top: 0 }); };
+  const head = (l, r, w) => `<div class="lc-top"><b>${l}</b><span>${r}</span></div><div class="qt-track"><div class="qt-fill" style="width:${w}%"></div></div>`;
+  if (!list){
+    const v = VOCAB[ws[p]], x = (LESSON.wordEx || {})[ws[p]];
+    c.innerHTML = head('📖 New words', `${p + 1}/${ws.length}`, (p + 1) / ws.length * 100)
+      + `<div class="lc-w">${esc(v.w)} <button type="button" class="say" id="lcSay" aria-label="Listen">🔊</button></div><div class="lc-ipa">${esc(v.ipa || '')}</div><div class="lc-vi">${esc(v.vi)}</div>${x ? `<div class="lc-ex">${lcBold(x, v.w)}</div>` : ''}`
+      + `<div class="lc-nav"><button type="button" class="btn lite" id="lcBack" aria-label="Previous word"${p ? '' : ' disabled'}>◀</button><button type="button" class="btn" id="lcNext">Next ▶</button></div>`;
+    $('#lcSay').onclick = () => say(v.w); if (!fresh) say(v.w);
+    const b = $('#lcNext'); b.disabled = true; setTimeout(() => { b.disabled = false; }, 700); // không bấm lướt qua từ
+    b.onclick = () => go(1);
+  } else {
+    const copy = LESSON.copy !== false;
+    c.innerHTML = head(copy ? '✍️ Copy the words' : '📖 Your new words', `${ws.length} words`, 100)
+      + `<div class="lc-list">${ws.map((k, i) => `<button type="button" data-i="${i}"><b>${esc(VOCAB[k].w)}</b><span>${esc(VOCAB[k].vi)}</span></button>`).join('')}</div>`
+      + (copy ? `<label class="lc-ck"><input type="checkbox" id="lcCk"> I have copied all ${ws.length} words into my notebook.</label>` : '')
+      + `<div class="lc-nav"><button type="button" class="btn lite" id="lcBack" aria-label="Back to the words">◀</button><button type="button" class="btn" id="lcNext"${copy ? ' disabled' : ''}>Start ▶</button></div>`;
+    $$('.lc-list button', c).forEach(b => { b.onclick = () => say(VOCAB[ws[+b.dataset.i]].w); });
+    if (copy) $('#lcCk').onchange = ev => { $('#lcNext').disabled = !ev.target.checked; };
+    $('#lcNext').onclick = () => { S.lcDone = 1; save(); sfx('ok'); paintAll(); window.scrollTo({ top: 0 }); };
+  }
+  $('#lcBack').onclick = () => go(-1);
+  return true;
+}
 function qSync(){
   const on = qOn(); document.body.classList.toggle('quest', on);
   let bar = $('#qbar'), top = $('#qtop');
+  if (lcSync()){ if (bar) bar.hidden = true; if (top) top.hidden = true; $$('.q-cur').forEach(x => x.classList.remove('q-cur')); return; }
   if (!on){
     if (bar) bar.hidden = true; if (top) top.hidden = true; const c = $('#qend'); if (c) c.remove();
     $$('.q-cur,.q-hide,.q-ok,.q-bad,.q-show').forEach(x => x.classList.remove('q-cur', 'q-hide', 'q-ok', 'q-bad', 'q-show')); return;
